@@ -1,0 +1,25 @@
+{
+  "query": "SELECT mlt.token, u.email, u.role FROM magicLinkTokens mlt JOIN users u ON mlt.userId = u.id WHERE u.email IN ('student@schrool.com', 'parent@schrool.com', 'teacher@schrool.com', 'admin@schrool.com') AND mlt.used = 0 LIMIT 4;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT mlt.token, u.email, u.role FROM magicLinkTokens mlt JOIN users u ON mlt.userId = u.id WHERE u.email IN ('student@schrool.com', 'parent@schrool.com', 'teacher@schrool.com', 'admin@schrool.com') AND mlt.used = 0 LIMIT 4;",
+  "rows": [
+    {
+      "token": "demo_student_0",
+      "email": "student@schrool.com",
+      "role": "student"
+    },
+    {
+      "token": "demo_parent_1",
+      "email": "parent@schrool.com",
+      "role": "parent"
+    },
+    {
+      "token": "demo_teacher_1",
+      "email": "teacher@schrool.com",
+      "role": "teacher"
+    }
+  ],
+  "messages": [],
+  "stdout": "token\temail\trole\ndemo_student_0\tstudent@schrool.com\tstudent\ndemo_parent_1\tparent@schrool.com\tparent\ndemo_teacher_1\tteacher@schrool.com\tteacher\n",
+  "stderr": "",
+  "execution_time_ms": 1594
+}

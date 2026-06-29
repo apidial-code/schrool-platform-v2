@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 23: Multiplication by Two Digits</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f5; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 8px; margin-bottom: 30px; }
+        .header h1 { font-size: 28px; margin-bottom: 10px; }
+        .level-selector { display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .level-btn { padding: 12px 24px; border: 2px solid #ddd; background: white; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .level-btn.active { background: #667eea; color: white; border-color: #667eea; }
+        .level-btn.locked { opacity: 0.5; cursor: not-allowed; }
+        .progress-bar { width: 100%; height: 8px; background: #e0e0e0; border-radius: 4px; margin-bottom: 30px; overflow: hidden; }
+        .progress-fill { height: 100%; background: #667eea; transition: width 0.3s; }
+        .question-container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .question-text { font-size: 18px; margin-bottom: 25px; }
+        .options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 25px; }
+        .option { padding: 15px; border: 2px solid #e0e0e0; border-radius: 6px; cursor: pointer; }
+        .option:hover { border-color: #667eea; background: #f9f9ff; }
+        .option.selected { border-color: #667eea; background: #f0f4ff; }
+        .option.correct { border-color: #28a745; background: #d4edda; }
+        .option.incorrect { border-color: #dc3545; background: #f8d7da; }
+        .buttons { display: flex; gap: 12px; margin-top: 25px; }
+        .btn { padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-secondary { background: #28a745; color: white; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; align-items: center; justify-content: center; }
+        .modal.active { display: flex; }
+        .modal-content { background: white; border-radius: 8px; width: 90%; max-width: 800px; position: relative; }
+        .modal-close { position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 24px; cursor: pointer; }
+        .video-container { width: 100%; padding-bottom: 56.25%; position: relative; background: #000; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Multiplication by Two Digits</h1>
+            <p>Master multiplication by two-digit numbers through progressive exercises</p>
+        </div>
+        <div class="level-selector">
+            <button class="level-btn active" onclick="selectLevel('easy')">Easy (Q1-10)</button>
+            <button class="level-btn locked" onclick="selectLevel('medium')">🔒 Medium (Q11-20)</button>
+            <button class="level-btn locked" onclick="selectLevel('challenging')">🔒 Challenging (Q21-30)</button>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width: 0%"></div></div>
+        <div class="question-container" id="questionContainer"></div>
+    </div>
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div id="videoPlayer"></div>
+        </div>
+    </div>
+    <script>
+        const videoIds = {intro:"3916da3d-78aa-46c2-8893-68b5ebb47bcf",solutions:{1:"185e6e2e-b3c4-4aab-a2ed-7d6a8b67549d",2:"1fe71997-41d3-448d-8f73-3558a3d48bf3",3:"9af06456-5dd5-4a2e-87b5-aed7d13d6948",4:"46fe4197-99e4-4f76-aa13-ddea86fbabd3",5:"c2050e15-94a3-4015-b1fe-5ff599ecb28d",6:"755871d1-7862-4fa3-96bc-22e0188664ae",7:"56c04ac9-0d03-45b7-90c4-0edcf809875a",8:"92ad7dde-cab5-4d25-b877-a3b3652178bc",9:"b87e1c24-4749-4382-88c5-7aea7e5d0522",10:"6b17ab84-ea4f-4874-aa65-f5227d475461",11:"fd1f4379-7e86-4732-8952-d6d4e2ff6b2b",12:"0521f3ec-980e-4a24-b4a8-e9bbf916b7d6",13:"5a25c348-9a99-47ed-ac4d-5469a9ec6552",14:"50fd2842-b385-4c28-8e19-40eba6792ac0",15:"30bf0de1-2c09-4917-96e8-876544c1061c",16:"b21c15c9-9c56-456d-9975-72260b327e29",17:"bb8f0def-457d-4865-af5f-3a6d58e1137c",18:"c1e7271e-219d-46cb-b76e-1181fc8e7267",19:"1f0667c0-37b3-4523-a50b-404104dcff73",20:"9ec1b9e3-8488-42e5-81ee-8f3e4090d6ff",21:"c7e6de0b-e71e-4fb9-94ab-a7e7995f7c6a",22:"3c0d632f-be5d-4c37-a145-dea8bc03af63",23:"90db7c24-de14-46b7-8048-7b323e065016",24:"e000afc7-a7e8-4ac2-a2e5-b112316afa73",25:"1c60ff26-26f2-4bff-bbf9-bd6b3c52fc06",26:"c5a01fc2-9553-484b-8030-649a1df8b965",27:"296c32be-5f46-4505-89e9-338de4ee2adf",28:"97c21dd4-4b97-4687-8f51-6c8d2ce317c2",29:"04f11ab5-f868-481c-af05-cb43c436d246",30:"8245227a-f62c-481f-b328-606d0dd7743f"}};
+        const questions = [{id:1,difficulty:"easy",text:"What is 12 × 10?",correct:"120",options:["120","110","130","22","102"]},{id:2,difficulty:"easy",text:"What is 15 × 10?",correct:"150",options:["150","140","160","25","105"]},{id:3,difficulty:"easy",text:"What is 20 × 11?",correct:"220",options:["220","210","230","31","201"]},{id:4,difficulty:"easy",text:"What is 25 × 10?",correct:"250",options:["250","240","260","35","205"]},{id:5,difficulty:"easy",text:"What is 12 × 11?",correct:"132",options:["132","122","142","23","112"]},{id:6,difficulty:"easy",text:"What is 13 × 10?",correct:"130",options:["130","120","140","23","103"]},{id:7,difficulty:"easy",text:"What is 14 × 10?",correct:"140",options:["140","130","150","24","104"]},{id:8,difficulty:"easy",text:"What is 16 × 10?",correct:"160",options:["160","150","170","26","106"]},{id:9,difficulty:"easy",text:"What is 18 × 10?",correct:"180",options:["180","170","190","28","108"]},{id:10,difficulty:"easy",text:"What is 19 × 10?",correct:"190",options:["190","180","200","29","109"]},{id:11,difficulty:"medium",text:"What is 12 × 12?",correct:"144",options:["144","132","156","24","122"]},{id:12,difficulty:"medium",text:"What is 15 × 12?",correct:"180",options:["180","168","192","27","152"]},{id:13,difficulty:"medium",text:"What is 13 × 11?",correct:"143",options:["143","132","154","24","131"]},{id:14,difficulty:"medium",text:"What is 14 × 12?",correct:"168",options:["168","156","180","26","142"]},{id:15,difficulty:"medium",text:"What is 16 × 11?",correct:"176",options:["176","165","187","27","161"]},{id:16,difficulty:"medium",text:"What is 17 × 12?",correct:"204",options:["204","192","216","29","172"]},{id:17,difficulty:"medium",text:"What is 18 × 11?",correct:"198",options:["198","187","209","29","181"]},{id:18,difficulty:"medium",text:"What is 19 × 12?",correct:"228",options:["228","216","240","31","192"]},{id:19,difficulty:"medium",text:"What is 20 × 12?",correct:"240",options:["240","228","252","32","202"]},{id:20,difficulty:"medium",text:"What is 21 × 11?",correct:"231",options:["231","220","242","32","211"]},{id:21,difficulty:"challenging",text:"What is 23 × 12?",correct:"276",options:["276","264","288","35","232"]},{id:22,difficulty:"challenging",text:"What is 24 × 13?",correct:"312",options:["312","300","324","37","241"]},{id:23,difficulty:"challenging",text:"What is 25 × 14?",correct:"350",options:["350","336","364","39","251"]},{id:24,difficulty:"challenging",text:"What is 26 × 15?",correct:"390",options:["390","375","405","41","261"]},{id:25,difficulty:"challenging",text:"What is 27 × 16?",correct:"432",options:["432","416","448","43","271"]},{id:26,difficulty:"challenging",text:"What is 28 × 17?",correct:"476",options:["476","459","493","45","281"]},{id:27,difficulty:"challenging",text:"What is 29 × 18?",correct:"522",options:["522","504","540","47","291"]},{id:28,difficulty:"challenging",text:"What is 30 × 19?",correct:"570",options:["570","551","589","49","301"]},{id:29,difficulty:"challenging",text:"What is 31 × 20?",correct:"620",options:["620","600","640","51","310"]},{id:30,difficulty:"challenging",text:"What is 32 × 21?",correct:"672",options:["672","651","693","53","321"]}];
+        let currentLevel = "easy", currentQuestionIndex = 0, levelScores = {easy:0,medium:0,challenging:0}, selectedAnswer = null;
+        function getQuestionsForLevel(level) { return questions.filter(q => q.difficulty === level); }
+        function selectLevel(level) { if (level === "medium" && levelScores.easy < 8) return; if (level === "challenging" && levelScores.medium < 8) return; currentLevel = level; currentQuestionIndex = 0; selectedAnswer = null; renderQuestion(); }
+        function renderQuestion() { const levelQuestions = getQuestionsForLevel(currentLevel); if (currentQuestionIndex >= levelQuestions.length) { showResults(); return; } const question = levelQuestions[currentQuestionIndex]; const progress = ((currentQuestionIndex + 1) / levelQuestions.length) * 100; document.getElementById("progressFill").style.width = progress + "%"; let html = `<div><span>Q${currentQuestionIndex + 1}/${levelQuestions.length}</span></div><div class="question-text">${question.text}</div><div class="options">`; question.options.forEach((option) => { const isSelected = selectedAnswer === option; const isCorrect = option === question.correct; let className = "option"; if (isSelected && selectedAnswer !== null) { className += isCorrect ? " correct" : " incorrect"; } else if (isSelected) { className += " selected"; } html += `<div class="${className}" onclick="selectOption('${option}')">${option}</div>`; }); html += `</div><div class="buttons">`; if (selectedAnswer === null) { html += `<button class="btn btn-primary" onclick="submitAnswer()">Submit</button>`; } else { html += `<button class="btn btn-secondary" onclick="watchSolution(${question.id})">▶ Video</button><button class="btn btn-primary" onclick="nextQuestion()">Next →</button>`; } html += `</div>`; document.getElementById("questionContainer").innerHTML = html; }
+        function selectOption(option) { if (selectedAnswer === null) { selectedAnswer = option; renderQuestion(); } }
+        function submitAnswer() { const levelQuestions = getQuestionsForLevel(currentLevel); const question = levelQuestions[currentQuestionIndex]; if (selectedAnswer === question.correct) { levelScores[currentLevel]++; } renderQuestion(); }
+        function watchSolution(questionId) { const videoId = videoIds.solutions[questionId]; if (videoId) { document.getElementById("videoPlayer").innerHTML = `<div class="video-container"><iframe src="https://iframe.mediadelivery.net/embed/360729/${videoId}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe></div>`; document.getElementById("videoModal").classList.add("active"); } }
+        function closeModal() { document.getElementById("videoModal").classList.remove("active"); }
+        function nextQuestion() { currentQuestionIndex++; selectedAnswer = null; renderQuestion(); }
+        function showResults() { const score = levelScores[currentLevel]; const total = getQuestionsForLevel(currentLevel).length; document.getElementById("questionContainer").innerHTML = `<div style="text-align:center;padding:40px"><h2>Complete!</h2><div style="font-size:48px;color:#667eea;margin:20px 0">${score}/${total}</div><button class="btn btn-primary" onclick="retryLevel()">Retry</button>${score >= 8 ? `<button class="btn btn-secondary" onclick="nextLevel()">Next →</button>` : ""}</div>`; }
+        function retryLevel() { currentQuestionIndex = 0; selectedAnswer = null; levelScores[currentLevel] = 0; renderQuestion(); }
+        function nextLevel() { if (currentLevel === "easy") { selectLevel("medium"); } else if (currentLevel === "medium") { selectLevel("challenging"); } }
+        renderQuestion();
+    </script>
+</body>
+</html>

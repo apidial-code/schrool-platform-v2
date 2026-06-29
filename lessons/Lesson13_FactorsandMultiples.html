@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 13: Factors and Multiples</title>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; background: #f5f5f5; color: #333; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 8px; margin-bottom: 30px; }
+        .header h1 { font-size: 28px; margin-bottom: 10px; }
+        .header p { font-size: 14px; opacity: 0.9; }
+        .level-selector { display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .level-btn { padding: 12px 24px; border: 2px solid #ddd; background: white; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.3s; }
+        .level-btn.active { background: #667eea; color: white; border-color: #667eea; }
+        .level-btn.locked { opacity: 0.5; cursor: not-allowed; }
+        .progress-bar { width: 100%; height: 8px; background: #e0e0e0; border-radius: 4px; margin-bottom: 30px; overflow: hidden; }
+        .progress-fill { height: 100%; background: #667eea; transition: width 0.3s; }
+        .question-container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .question-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .question-number { font-size: 14px; color: #666; }
+        .difficulty-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .difficulty-badge.easy { background: #d4edda; color: #155724; }
+        .difficulty-badge.medium { background: #fff3cd; color: #856404; }
+        .difficulty-badge.challenging { background: #f8d7da; color: #721c24; }
+        .question-text { font-size: 18px; margin-bottom: 25px; line-height: 1.6; }
+        .options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 25px; }
+        .option { padding: 15px; border: 2px solid #e0e0e0; border-radius: 6px; cursor: pointer; transition: all 0.3s; background: white; }
+        .option:hover { border-color: #667eea; background: #f9f9ff; }
+        .option.selected { border-color: #667eea; background: #f0f4ff; }
+        .option.correct { border-color: #28a745; background: #d4edda; }
+        .option.incorrect { border-color: #dc3545; background: #f8d7da; }
+        .buttons { display: flex; gap: 12px; margin-top: 25px; }
+        .btn { padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.3s; }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-primary:hover { background: #5568d3; }
+        .btn-secondary { background: #28a745; color: white; }
+        .btn-secondary:hover { background: #218838; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; align-items: center; justify-content: center; }
+        .modal.active { display: flex; }
+        .modal-content { background: white; border-radius: 8px; width: 90%; max-width: 800px; max-height: 90vh; overflow-y: auto; position: relative; }
+        .modal-close { position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 24px; cursor: pointer; color: #666; z-index: 10; }
+        .video-container { width: 100%; padding-bottom: 56.25%; position: relative; background: #000; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        .results-screen { text-align: center; padding: 40px; }
+        .results-screen h2 { font-size: 24px; margin-bottom: 20px; }
+        .results-screen .score { font-size: 48px; font-weight: bold; color: #667eea; margin-bottom: 20px; }
+        .results-screen .message { font-size: 16px; margin-bottom: 30px; }
+        .results-screen .btn { margin: 0 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Factors and Multiples</h1>
+            <p>Master factors and multiples through progressive exercises</p>
+        </div>
+
+        <div class="level-selector">
+            <button class="level-btn active" onclick="selectLevel('easy')">Easy (Q1-10)</button>
+            <button class="level-btn locked" onclick="selectLevel('medium')">🔒 Medium (Q11-20)</button>
+            <button class="level-btn locked" onclick="selectLevel('challenging')">🔒 Challenging (Q21-30)</button>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+
+        <div class="question-container" id="questionContainer">
+            <!-- Questions will be loaded here -->
+        </div>
+    </div>
+
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div id="videoPlayer"></div>
+        </div>
+    </div>
+
+    <script>
+        const LESSON_ID = 13;
+        const LESSON_TITLE = "Factors and Multiples";
+        
+        const videoIds = {
+            intro: "e9e61563-4825-44b5-9dbc-fe2073c95e51",
+            solutions: {
+                1: "022ecf43-df92-4b9c-a754-63de3de795d4",
+                2: "b37c89ff-b1a6-4259-9176-63bf6d96ae0c",
+                3: "1d0dce80-781e-422e-b478-127fd3c6ba78",
+                4: "e9fb48dc-98aa-4353-827b-91699796d4c6",
+                5: "9ccf4161-d18c-404b-aae0-0b5f51b3fe44",
+                6: "c0edfee4-aa79-4eb7-886d-e203e9263862",
+                7: "9c133096-8594-4ddd-bea2-65c5c9b3bdc4",
+                8: "8d600c81-0fc3-46ad-b25a-bb57956ed9a2",
+                9: "c4fc954f-f4a6-4939-882d-3c650f6be46c",
+                10: "967080df-f96f-4945-9683-5986d47558cb",
+                11: "eb692c18-224d-49af-8d12-be698bfc3143",
+                12: "797a16c2-6f48-4172-9de5-bfa7397cf8a5",
+                13: "09ff82f5-4603-4c0e-b572-420e287015fb",
+                14: "4e452bf6-e8e7-43ec-bc57-f0b0398f2e0f",
+                15: "ab9ad664-28d7-488f-aaa3-2461a8fc072d",
+                16: "85e506b6-5590-4e01-8b78-77d33d58c33b",
+                17: "5ea3580b-db7b-4d82-a9b5-ad2134ce0572",
+                18: "12f814d5-bfe9-480f-97e5-cfd3fee844e4",
+                19: "28a60b48-1dfe-4052-a5c9-a8425e7ea257",
+                20: "5697792d-cbb6-451b-a599-222b79b4a789",
+                21: "794dedb5-eea3-4c1d-b5cf-2a5d697818e4",
+                22: "a39f8422-02ee-4e29-830a-314b9a13a8e7",
+                23: "b0a04dee-1550-4444-a864-4ef4f7ae734d",
+                24: "993e7c64-1d5e-4922-8cdc-b32eec296454",
+                25: "725719fa-8903-4cab-9adf-9eb33fdce4bf",
+                26: "97226ba5-6b03-4c0f-9f52-f63cb5fb5edc",
+                27: "32d6a093-10cd-4961-b80f-6d2d74aaef57",
+                28: "3bb47666-3c4b-413a-83ee-f89146b80db0",
+                29: "768b0d26-5881-4bcf-ad50-f2cb109f497f",
+                30: "13adbdfe-9935-4180-9f6c-9a71c70f9950"
+            }
+        };
+
+        const questions = [
+            { id: 1, difficulty: "easy", text: "Which number is a factor of 12?", correct: "3", options: ["3", "5", "7", "8", "11"] },
+            { id: 2, difficulty: "easy", text: "Which number is a factor of 20?", correct: "5", options: ["5", "3", "7", "9", "11"] },
+            { id: 3, difficulty: "easy", text: "Which number is a multiple of 4?", correct: "16", options: ["16", "13", "15", "17", "19"] },
+            { id: 4, difficulty: "easy", text: "Which number is a multiple of 5?", correct: "25", options: ["25", "23", "24", "26", "27"] },
+            { id: 5, difficulty: "easy", text: "How many factors does 10 have?", correct: "4", options: ["4", "2", "3", "5", "6"] },
+            { id: 6, difficulty: "easy", text: "How many factors does 12 have?", correct: "6", options: ["6", "4", "5", "7", "8"] },
+            { id: 7, difficulty: "easy", text: "Is 7 a factor of 28?", correct: "Yes", options: ["Yes", "No", "Maybe", "Sometimes", "Always"] },
+            { id: 8, difficulty: "easy", text: "Is 6 a multiple of 3?", correct: "Yes", options: ["Yes", "No", "Maybe", "Sometimes", "Always"] },
+            { id: 9, difficulty: "easy", text: "What is the smallest factor of any number?", correct: "1", options: ["1", "0", "2", "3", "5"] },
+            { id: 10, difficulty: "easy", text: "What is the largest factor of 15?", correct: "15", options: ["15", "10", "5", "3", "1"] },
+            { id: 11, difficulty: "medium", text: "List all factors of 24", correct: "1, 2, 3, 4, 6, 8, 12, 24", options: ["1, 2, 3, 4, 6, 8, 12, 24", "1, 2, 3, 4, 6, 8, 12", "1, 2, 4, 6, 8, 12, 24", "1, 2, 3, 4, 8, 12, 24", "2, 3, 4, 6, 8, 12, 24"] },
+            { id: 12, difficulty: "medium", text: "List all factors of 18", correct: "1, 2, 3, 6, 9, 18", options: ["1, 2, 3, 6, 9, 18", "1, 2, 3, 6, 9", "1, 2, 3, 9, 18", "2, 3, 6, 9, 18", "1, 2, 6, 9, 18"] },
+            { id: 13, difficulty: "medium", text: "Which is a multiple of 6?", correct: "42", options: ["42", "40", "41", "43", "44"] },
+            { id: 14, difficulty: "medium", text: "Which is a multiple of 7?", correct: "49", options: ["49", "47", "48", "50", "51"] },
+            { id: 15, difficulty: "medium", text: "How many multiples of 5 are there between 1 and 50?", correct: "10", options: ["10", "9", "11", "8", "12"] },
+            { id: 16, difficulty: "medium", text: "How many multiples of 3 are there between 1 and 30?", correct: "10", options: ["10", "9", "11", "8", "12"] },
+            { id: 17, difficulty: "medium", text: "Is 48 a multiple of 6?", correct: "Yes", options: ["Yes", "No", "Maybe", "Sometimes", "Always"] },
+            { id: 18, difficulty: "medium", text: "Is 35 a multiple of 7?", correct: "Yes", options: ["Yes", "No", "Maybe", "Sometimes", "Always"] },
+            { id: 19, difficulty: "medium", text: "What are the first 5 multiples of 4?", correct: "4, 8, 12, 16, 20", options: ["4, 8, 12, 16, 20", "4, 8, 12, 16, 24", "4, 8, 12, 20, 24", "4, 8, 16, 20, 24", "8, 12, 16, 20, 24"] },
+            { id: 20, difficulty: "medium", text: "What are the first 5 multiples of 6?", correct: "6, 12, 18, 24, 30", options: ["6, 12, 18, 24, 30", "6, 12, 18, 24, 36", "6, 12, 18, 30, 36", "6, 12, 24, 30, 36", "12, 18, 24, 30, 36"] },
+            { id: 21, difficulty: "challenging", text: "Find all common factors of 12 and 18", correct: "1, 2, 3, 6", options: ["1, 2, 3, 6", "1, 2, 3", "1, 2, 6", "2, 3, 6", "1, 3, 6"] },
+            { id: 22, difficulty: "challenging", text: "Find all common factors of 20 and 30", correct: "1, 2, 5, 10", options: ["1, 2, 5, 10", "1, 2, 5", "1, 2, 10", "2, 5, 10", "1, 5, 10"] },
+            { id: 23, difficulty: "challenging", text: "What is the greatest common factor of 24 and 36?", correct: "12", options: ["12", "6", "8", "10", "18"] },
+            { id: 24, difficulty: "challenging", text: "What is the greatest common factor of 15 and 25?", correct: "5", options: ["5", "3", "10", "15", "25"] },
+            { id: 25, difficulty: "challenging", text: "Find the least common multiple of 4 and 6", correct: "12", options: ["12", "10", "8", "24", "6"] },
+            { id: 26, difficulty: "challenging", text: "Find the least common multiple of 5 and 8", correct: "40", options: ["40", "35", "30", "45", "50"] },
+            { id: 27, difficulty: "challenging", text: "Is 72 divisible by both 8 and 9?", correct: "Yes", options: ["Yes", "No", "Maybe", "Sometimes", "Always"] },
+            { id: 28, difficulty: "challenging", text: "What is the least common multiple of 6 and 9?", correct: "18", options: ["18", "12", "15", "24", "36"] },
+            { id: 29, difficulty: "challenging", text: "Find all factors of 36", correct: "1, 2, 3, 4, 6, 9, 12, 18, 36", options: ["1, 2, 3, 4, 6, 9, 12, 18, 36", "1, 2, 3, 4, 6, 9, 12, 18", "1, 2, 3, 4, 6, 12, 18, 36", "2, 3, 4, 6, 9, 12, 18, 36", "1, 2, 3, 6, 9, 12, 18, 36"] },
+            { id: 30, difficulty: "challenging", text: "What is the least common multiple of 12 and 15?", correct: "60", options: ["60", "45", "50", "55", "75"] }
+        ];
+
+        let currentLevel = "easy";
+        let currentQuestionIndex = 0;
+        let levelScores = { easy: 0, medium: 0, challenging: 0 };
+        let levelAnswered = { easy: 0, medium: 0, challenging: 0 };
+        let selectedAnswer = null;
+
+        function getQuestionsForLevel(level) {
+            return questions.filter(q => q.difficulty === level);
+        }
+
+        function selectLevel(level) {
+            if (level === "medium" && levelScores.easy < 8) return;
+            if (level === "challenging" && levelScores.medium < 8) return;
+            currentLevel = level;
+            currentQuestionIndex = 0;
+            selectedAnswer = null;
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const levelQuestions = getQuestionsForLevel(currentLevel);
+            if (currentQuestionIndex >= levelQuestions.length) {
+                showResults();
+                return;
+            }
+
+            const question = levelQuestions[currentQuestionIndex];
+            const progress = ((currentQuestionIndex + 1) / levelQuestions.length) * 100;
+            document.getElementById("progressFill").style.width = progress + "%";
+
+            let html = `
+                <div class="question-header">
+                    <span class="question-number">Question ${currentQuestionIndex + 1} of ${levelQuestions.length}</span>
+                    <span class="difficulty-badge ${currentLevel}">${currentLevel.charAt(0).toUpperCase() + currentLevel.slice(1)}</span>
+                </div>
+                <div class="question-text">${question.text}</div>
+                <div class="options">
+            `;
+
+            question.options.forEach((option, index) => {
+                const isSelected = selectedAnswer === option;
+                const isCorrect = option === question.correct;
+                let className = "option";
+                if (isSelected && selectedAnswer !== null) {
+                    className += isCorrect ? " correct" : " incorrect";
+                } else if (isSelected) {
+                    className += " selected";
+                }
+                html += `<div class="${className}" onclick="selectOption('${option}')">${option}</div>`;
+            });
+
+            html += `</div><div class="buttons">`;
+
+            if (selectedAnswer === null) {
+                html += `<button class="btn btn-primary" onclick="submitAnswer()">Submit Answer</button>`;
+            } else {
+                const isCorrect = selectedAnswer === question.correct;
+                html += `<button class="btn btn-secondary" onclick="watchSolution(${question.id})">▶ Watch Solution</button>`;
+                html += `<button class="btn btn-primary" onclick="nextQuestion()">Next Question →</button>`;
+            }
+
+            html += `</div>`;
+            document.getElementById("questionContainer").innerHTML = html;
+        }
+
+        function selectOption(option) {
+            if (selectedAnswer === null) {
+                selectedAnswer = option;
+                renderQuestion();
+            }
+        }
+
+        function submitAnswer() {
+            const levelQuestions = getQuestionsForLevel(currentLevel);
+            const question = levelQuestions[currentQuestionIndex];
+            
+            if (selectedAnswer === question.correct) {
+                levelScores[currentLevel]++;
+            }
+            levelAnswered[currentLevel]++;
+            renderQuestion();
+        }
+
+        function watchSolution(questionId) {
+            const videoId = videoIds.solutions[questionId];
+            if (videoId) {
+                document.getElementById("videoPlayer").innerHTML = `
+                    <div class="video-container">
+                        <iframe src="https://iframe.mediadelivery.net/embed/360729/${videoId}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                    </div>
+                `;
+                document.getElementById("videoModal").classList.add("active");
+            }
+        }
+
+        function closeModal() {
+            document.getElementById("videoModal").classList.remove("active");
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            selectedAnswer = null;
+            renderQuestion();
+        }
+
+        function showResults() {
+            const score = levelScores[currentLevel];
+            const total = getQuestionsForLevel(currentLevel).length;
+            const percentage = Math.round((score / total) * 100);
+            let message = "";
+
+            if (score >= 8) {
+                message = "🎉 Excellent! You've mastered this level!";
+            } else if (score >= 6) {
+                message = "👍 Good effort! Review and try again.";
+            } else {
+                message = "📚 Keep practicing! You'll improve.";
+            }
+
+            document.getElementById("questionContainer").innerHTML = `
+                <div class="results-screen">
+                    <h2>Level Complete!</h2>
+                    <div class="score">${score}/${total}</div>
+                    <div class="message">${message}</div>
+                    <div class="buttons">
+                        <button class="btn btn-primary" onclick="retryLevel()">Retry Level</button>
+                        ${score >= 8 ? `<button class="btn btn-secondary" onclick="nextLevel()">Next Level →</button>` : ""}
+                    </div>
+                </div>
+            `;
+        }
+
+        function retryLevel() {
+            currentQuestionIndex = 0;
+            selectedAnswer = null;
+            levelScores[currentLevel] = 0;
+            levelAnswered[currentLevel] = 0;
+            renderQuestion();
+        }
+
+        function nextLevel() {
+            if (currentLevel === "easy") {
+                selectLevel("medium");
+            } else if (currentLevel === "medium") {
+                selectLevel("challenging");
+            }
+        }
+
+        // Initialize
+        renderQuestion();
+    </script>
+</body>
+</html>

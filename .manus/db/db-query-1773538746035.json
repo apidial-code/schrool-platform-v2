@@ -1,0 +1,13 @@
+{
+  "query": "\n-- Create teacher profile for Sarah Mitchell (userId = 7)\nINSERT INTO teacherProfiles (userId, specializations, timezone, bio, qualifications, status, approvedAt, approvedBy, isActive, experience, createdAt, updatedAt)\nVALUES (\n  7,\n  '[\"Year 5/6\", \"Year 7\", \"Year 8\"]',\n  'Australia/Sydney',\n  'Sarah Mitchell is a dedicated mathematics educator with 12 years of experience in secondary education. She specializes in the 5QHackMath methodology and has helped over 500 students achieve excellence in mathematics.',\n  'Bachelor of Mathematics, Master of Education, SCHROOL Training Certified (95% score)',\n  'approved',\n  NOW(),\n  1,\n  1,\n  '12 years of secondary mathematics education, 5QHackMath specialist, SCHROOL certified tutor',\n  NOW(),\n  NOW()\n);\n\n-- Get the teacher profile ID\nSELECT LAST_INSERT_ID() as teacherId;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute \n-- Create teacher profile for Sarah Mitchell (userId = 7)\nINSERT INTO teacherProfiles (userId, specializations, timezone, bio, qualifications, status, approvedAt, approvedBy, isActive, experience, createdAt, updatedAt)\nVALUES (\n  7,\n  '[\"Year 5/6\", \"Year 7\", \"Year 8\"]',\n  'Australia/Sydney',\n  'Sarah Mitchell is a dedicated mathematics educator with 12 years of experience in secondary education. She specializes in the 5QHackMath methodology and has helped over 500 students achieve excellence in mathematics.',\n  'Bachelor of Mathematics, Master of Education, SCHROOL Training Certified (95% score)',\n  'approved',\n  NOW(),\n  1,\n  1,\n  '12 years of secondary mathematics education, 5QHackMath specialist, SCHROOL certified tutor',\n  NOW(),\n  NOW()\n);\n\n-- Get the teacher profile ID\nSELECT LAST_INSERT_ID() as teacherId;\n",
+  "rows": [
+    {
+      "teacherId": "360001"
+    }
+  ],
+  "messages": [],
+  "stdout": "teacherId\n360001\n",
+  "stderr": "",
+  "execution_time_ms": 1847
+}

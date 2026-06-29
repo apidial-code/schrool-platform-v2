@@ -1,0 +1,220 @@
+{
+  "query": "SELECT id as questionId, difficulty, question, correctAnswer, options FROM exercises WHERE lessonId = 3 ORDER BY difficulty, id LIMIT 30;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT id as questionId, difficulty, question, correctAnswer, options FROM exercises WHERE lessonId = 3 ORDER BY difficulty, id LIMIT 30;",
+  "rows": [
+    {
+      "questionId": "90091",
+      "difficulty": "easy",
+      "question": "Simplify: 2/3 + 5/9",
+      "correctAnswer": "1 2/9",
+      "options": "[\"2 2/9\", \"2 1/9\", \"1 2/9\", \"1 1/9\", \"2 3/9\"]"
+    },
+    {
+      "questionId": "90092",
+      "difficulty": "easy",
+      "question": "Solve: 1 4/7 + 2 5/21",
+      "correctAnswer": "3 17/21",
+      "options": "[\"1 17/21\", \"2 13/21\", \"3 15/21\", \"2 17/21\", \"3 17/21\"]"
+    },
+    {
+      "questionId": "90093",
+      "difficulty": "easy",
+      "question": "Simplify: 7/12 - 4/12",
+      "correctAnswer": "1/4",
+      "options": "[\"1/4\", \"1/3\", \"1/5\", \"2/3\", \"2/5\"]"
+    },
+    {
+      "questionId": "90094",
+      "difficulty": "easy",
+      "question": "Solve: 9 1/2 - 3 1/2",
+      "correctAnswer": "6",
+      "options": "[\"2 4/5\", \"6\", \"2 5/3\", \"4 1/5\", \"1 4/3\"]"
+    },
+    {
+      "questionId": "90095",
+      "difficulty": "easy",
+      "question": "Simplify: 7 2/4 +",
+      "correctAnswer": "7 3/4",
+      "options": "[\"7 3/4\", \"1 9/4\", \"3 8/4\", \"1 7/4\", \"9 3/4\"]"
+    },
+    {
+      "questionId": "90096",
+      "difficulty": "easy",
+      "question": "Simplify: 1/2 + 5/6 + 2/3",
+      "correctAnswer": "2",
+      "options": "[\"5\", \"1\", \"6\", \"3\", \"2\"]"
+    },
+    {
+      "questionId": "90097",
+      "difficulty": "easy",
+      "question": "Simplify: 4 1/6 + 5/12",
+      "correctAnswer": "4 7/12",
+      "options": "[\"5 4/12\", \"4 7/12\", \"3 5/12\", \"4 1/12\", \"3 1/12\"]"
+    },
+    {
+      "questionId": "90098",
+      "difficulty": "easy",
+      "question": "Solve: 4 1/3 - 3 1/6",
+      "correctAnswer": "1 1/6",
+      "options": "[\"2 1/3\", \"1 2/3\", \"1 2/6\", \"1 1/3\", \"1 1/6\"]"
+    },
+    {
+      "questionId": "90099",
+      "difficulty": "easy",
+      "question": "Simplify: 11/8 - 3/4 - 1/2",
+      "correctAnswer": "1/8",
+      "options": "[\"7/8\", \"11/8\", \"1/9\", \"5/8\", \"1/8\"]"
+    },
+    {
+      "questionId": "90100",
+      "difficulty": "easy",
+      "question": "Simplify: 2 3/4 - 1 1/3 - 5/6",
+      "correctAnswer": "7/12",
+      "options": "[\"1/12\", \"5/12\", \"9/12\", \"4/12\", \"7/12\"]"
+    },
+    {
+      "questionId": "90101",
+      "difficulty": "medium",
+      "question": "Simplify: 1 1/2 + 1 3/4 - 1/4",
+      "correctAnswer": "3",
+      "options": "[\"6\", \"2\", \"3\", \"5\", \"7\"]"
+    },
+    {
+      "questionId": "90102",
+      "difficulty": "medium",
+      "question": "Solve: 2 1/2 - 5/8 + 3/4",
+      "correctAnswer": "2 5/8",
+      "options": "[\"4 5/8\", \"1 5/8\", \"7 5/8\", \"3 5/8\", \"2 5/8\"]"
+    },
+    {
+      "questionId": "90103",
+      "difficulty": "medium",
+      "question": "Simplify: 3/10 + 9/20 - 3/5",
+      "correctAnswer": "1/20",
+      "options": "[\"3/20\", \"1/20\", \"7/20\", \"3/10\", \"5/20\"]"
+    },
+    {
+      "questionId": "90104",
+      "difficulty": "medium",
+      "question": "Solve: 4 2/3 + 1 1/6 - 3 1/2",
+      "correctAnswer": "2 1/3",
+      "options": "[\"2 1/3\", \"1 2/3\", \"1 5/3\", \"1 4/3\", \"3 1/3\"]"
+    },
+    {
+      "questionId": "90105",
+      "difficulty": "medium",
+      "question": "Simplify: 2 1/8 - 2 3/4 + 7/8",
+      "correctAnswer": "1/4",
+      "options": "[\"1/4\", \"2\", \"3\", \"5\", \"2/3\"]"
+    },
+    {
+      "questionId": "90106",
+      "difficulty": "medium",
+      "question": "Simplify: 5 2/7 + 1/14",
+      "correctAnswer": "5 3/14",
+      "options": "[\"3 4/14\", \"3 2/14\", \"5 3/14\", \"3 5/14\", \"3 3/14\"]"
+    },
+    {
+      "questionId": "90107",
+      "difficulty": "medium",
+      "question": "Simplify: 1 1/8 + 3/4 - 2",
+      "correctAnswer": "1/8",
+      "options": "[\"1/8\", \"5/8\", \"1/9\", \"3/8\", \"5/6\"]"
+    },
+    {
+      "questionId": "90108",
+      "difficulty": "medium",
+      "question": "Solve: 5 1/6 + 1/2 - 2/3",
+      "correctAnswer": "5",
+      "options": "[\"3\", \"2\", \"7\", \"5\", \"4\"]"
+    },
+    {
+      "questionId": "90109",
+      "difficulty": "medium",
+      "question": "Simplify: 2 1/2 + 1 1/3 - 5/6 - 2/3",
+      "correctAnswer": "2 1/3",
+      "options": "[\"1 1/3\", \"1/4\", \"1 5/3\", \"2 1/3\", \"3 1/3\"]"
+    },
+    {
+      "questionId": "90110",
+      "difficulty": "medium",
+      "question": "Simplify: 4 2/3 - 1/4 - 2 1/6 - 1/2",
+      "correctAnswer": "1 3/4",
+      "options": "[\"3 1/4\", \"3 2/4\", \"1 3/4\", \"3 5/4\", \"3 4/4\"]"
+    },
+    {
+      "questionId": "90111",
+      "difficulty": "challenging",
+      "question": "Find the sum of 7 and 1/5",
+      "correctAnswer": "7 1/5",
+      "options": "[\"1 7/5\", \"1 4/5\", \"1 2/5\", \"7 1/5\", \"1 1/5\"]"
+    },
+    {
+      "questionId": "90112",
+      "difficulty": "challenging",
+      "question": "Find the sum of 1/3 and 4",
+      "correctAnswer": "4 1/3",
+      "options": "[\"6 1/5\", \"6 1/3\", \"4 1/3\", \"3 1/5\", \"5 1/3\"]"
+    },
+    {
+      "questionId": "90113",
+      "difficulty": "challenging",
+      "question": "What is the difference between 1/3 and 1/6?",
+      "correctAnswer": "1/6",
+      "options": "[\"1/6\", \"1/8\", \"5/6\", \"1/12\", \"3/5\"]"
+    },
+    {
+      "questionId": "90114",
+      "difficulty": "challenging",
+      "question": "Find the difference between 10 and 2 1/4",
+      "correctAnswer": "7 3/4",
+      "options": "[\"3 5/4\", \"3 3/4\", \"3 4/4\", \"3 2/4\", \"7 3/4\"]"
+    },
+    {
+      "questionId": "90115",
+      "difficulty": "challenging",
+      "question": "Add: 5 1/2 + 2 1/6 + 3",
+      "correctAnswer": "10 2/3",
+      "options": "[\"8 2/3\", \"9 2/3\", \"6 2/3\", \"10 2/3\", \"7 2/3\"]"
+    },
+    {
+      "questionId": "90116",
+      "difficulty": "challenging",
+      "question": "What is the difference between 3 1/8 and 1 1/16?",
+      "correctAnswer": "2 1/16",
+      "options": "[\"2 1/16\", \"1 3/16\", \"1 5/16\", \"2 5/16\", \"1 1/16\"]"
+    },
+    {
+      "questionId": "90117",
+      "difficulty": "challenging",
+      "question": "What is the sum of 1/3, 4/9, and 5/12?",
+      "correctAnswer": "1 7/36",
+      "options": "[\"2 7/36\", \"3 7/36\", \"1 7/36\", \"5 7/36\", \"4 7/36\"]"
+    },
+    {
+      "questionId": "90118",
+      "difficulty": "challenging",
+      "question": "Find the sum of 2 1/8, 5/16, 3/8, and 7/24",
+      "correctAnswer": "3 5/48",
+      "options": "[\"1 5/48\", \"6 5/48\", \"5 5/48\", \"2 5/48\", \"3 5/48\"]"
+    },
+    {
+      "questionId": "90119",
+      "difficulty": "challenging",
+      "question": "Find the difference between 1 1/3 and 5/6",
+      "correctAnswer": "1/2",
+      "options": "[\"3/5\", \"2/3\", \"2/5\", \"1/2\", \"3/4\"]"
+    },
+    {
+      "questionId": "90120",
+      "difficulty": "challenging",
+      "question": "What is the difference between {1 1/3 + 2 3/4} and {3 1/2 - 2}?",
+      "correctAnswer": "2 7/12",
+      "options": "[\"3 7/12\", \"2 7/12\", \"1 2/12\", \"1 7/12\", \"4 7/12\"]"
+    }
+  ],
+  "messages": [],
+  "stdout": "questionId\tdifficulty\tquestion\tcorrectAnswer\toptions\n90091\teasy\tSimplify: 2/3 + 5/9\t1 2/9\t[\"2 2/9\", \"2 1/9\", \"1 2/9\", \"1 1/9\", \"2 3/9\"]\n90092\teasy\tSolve: 1 4/7 + 2 5/21\t3 17/21\t[\"1 17/21\", \"2 13/21\", \"3 15/21\", \"2 17/21\", \"3 17/21\"]\n90093\teasy\tSimplify: 7/12 - 4/12\t1/4\t[\"1/4\", \"1/3\", \"1/5\", \"2/3\", \"2/5\"]\n90094\teasy\tSolve: 9 1/2 - 3 1/2\t6\t[\"2 4/5\", \"6\", \"2 5/3\", \"4 1/5\", \"1 4/3\"]\n90095\teasy\tSimplify: 7 2/4 +\t7 3/4\t[\"7 3/4\", \"1 9/4\", \"3 8/4\", \"1 7/4\", \"9 3/4\"]\n90096\teasy\tSimplify: 1/2 + 5/6 + 2/3\t2\t[\"5\", \"1\", \"6\", \"3\", \"2\"]\n90097\teasy\tSimplify: 4 1/6 + 5/12\t4 7/12\t[\"5 4/12\", \"4 7/12\", \"3 5/12\", \"4 1/12\", \"3 1/12\"]\n90098\teasy\tSolve: 4 1/3 - 3 1/6\t1 1/6\t[\"2 1/3\", \"1 2/3\", \"1 2/6\", \"1 1/3\", \"1 1/6\"]\n90099\teasy\tSimplify: 11/8 - 3/4 - 1/2\t1/8\t[\"7/8\", \"11/8\", \"1/9\", \"5/8\", \"1/8\"]\n90100\teasy\tSimplify: 2 3/4 - 1 1/3 - 5/6\t7/12\t[\"1/12\", \"5/12\", \"9/12\", \"4/12\", \"7/12\"]\n90101\tmedium\tSimplify: 1 1/2 + 1 3/4 - 1/4\t3\t[\"6\", \"2\", \"3\", \"5\", \"7\"]\n90102\tmedium\tSolve: 2 1/2 - 5/8 + 3/4\t2 5/8\t[\"4 5/8\", \"1 5/8\", \"7 5/8\", \"3 5/8\", \"2 5/8\"]\n90103\tmedium\tSimplify: 3/10 + 9/20 - 3/5\t1/20\t[\"3/20\", \"1/20\", \"7/20\", \"3/10\", \"5/20\"]\n90104\tmedium\tSolve: 4 2/3 + 1 1/6 - 3 1/2\t2 1/3\t[\"2 1/3\", \"1 2/3\", \"1 5/3\", \"1 4/3\", \"3 1/3\"]\n90105\tmedium\tSimplify: 2 1/8 - 2 3/4 + 7/8\t1/4\t[\"1/4\", \"2\", \"3\", \"5\", \"2/3\"]\n90106\tmedium\tSimplify: 5 2/7 + 1/14\t5 3/14\t[\"3 4/14\", \"3 2/14\", \"5 3/14\", \"3 5/14\", \"3 3/14\"]\n90107\tmedium\tSimplify: 1 1/8 + 3/4 - 2\t1/8\t[\"1/8\", \"5/8\", \"1/9\", \"3/8\", \"5/6\"]\n90108\tmedium\tSolve: 5 1/6 + 1/2 - 2/3\t5\t[\"3\", \"2\", \"7\", \"5\", \"4\"]\n90109\tmedium\tSimplify: 2 1/2 + 1 1/3 - 5/6 - 2/3\t2 1/3\t[\"1 1/3\", \"1/4\", \"1 5/3\", \"2 1/3\", \"3 1/3\"]\n90110\tmedium\tSimplify: 4 2/3 - 1/4 - 2 1/6 - 1/2\t1 3/4\t[\"3 1/4\", \"3 2/4\", \"1 3/4\", \"3 5/4\", \"3 4/4\"]\n90111\tchallenging\tFind the sum of 7 and 1/5\t7 1/5\t[\"1 7/5\", \"1 4/5\", \"1 2/5\", \"7 1/5\", \"1 1/5\"]\n90112\tchallenging\tFind the sum of 1/3 and 4\t4 1/3\t[\"6 1/5\", \"6 1/3\", \"4 1/3\", \"3 1/5\", \"5 1/3\"]\n90113\tchallenging\tWhat is the difference between 1/3 and 1/6?\t1/6\t[\"1/6\", \"1/8\", \"5/6\", \"1/12\", \"3/5\"]\n90114\tchallenging\tFind the difference between 10 and 2 1/4\t7 3/4\t[\"3 5/4\", \"3 3/4\", \"3 4/4\", \"3 2/4\", \"7 3/4\"]\n90115\tchallenging\tAdd: 5 1/2 + 2 1/6 + 3\t10 2/3\t[\"8 2/3\", \"9 2/3\", \"6 2/3\", \"10 2/3\", \"7 2/3\"]\n90116\tchallenging\tWhat is the difference between 3 1/8 and 1 1/16?\t2 1/16\t[\"2 1/16\", \"1 3/16\", \"1 5/16\", \"2 5/16\", \"1 1/16\"]\n90117\tchallenging\tWhat is the sum of 1/3, 4/9, and 5/12?\t1 7/36\t[\"2 7/36\", \"3 7/36\", \"1 7/36\", \"5 7/36\", \"4 7/36\"]\n90118\tchallenging\tFind the sum of 2 1/8, 5/16, 3/8, and 7/24\t3 5/48\t[\"1 5/48\", \"6 5/48\", \"5 5/48\", \"2 5/48\", \"3 5/48\"]\n90119\tchallenging\tFind the difference between 1 1/3 and 5/6\t1/2\t[\"3/5\", \"2/3\", \"2/5\", \"1/2\", \"3/4\"]\n90120\tchallenging\tWhat is the difference between {1 1/3 + 2 3/4} and {3 1/2 - 2}?\t2 7/12\t[\"3 7/12\", \"2 7/12\", \"1 2/12\", \"1 7/12\", \"4 7/12\"]\n",
+  "stderr": "",
+  "execution_time_ms": 1690
+}

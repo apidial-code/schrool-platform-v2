@@ -1,0 +1,32 @@
+{
+  "query": "SELECT userId, lessonId, easyScore, easyCompleted, mediumScore, mediumCompleted, challengingScore, challengingCompleted, completed FROM userProgress WHERE lessonId = 1 LIMIT 5;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT userId, lessonId, easyScore, easyCompleted, mediumScore, mediumCompleted, challengingScore, challengingCompleted, completed FROM userProgress WHERE lessonId = 1 LIMIT 5;",
+  "rows": [
+    {
+      "userId": "1",
+      "lessonId": "1",
+      "easyScore": "0",
+      "easyCompleted": "0",
+      "mediumScore": "0",
+      "mediumCompleted": "0",
+      "challengingScore": "0",
+      "challengingCompleted": "0",
+      "completed": "1"
+    },
+    {
+      "userId": "2",
+      "lessonId": "1",
+      "easyScore": "0",
+      "easyCompleted": "0",
+      "mediumScore": "0",
+      "mediumCompleted": "0",
+      "challengingScore": "0",
+      "challengingCompleted": "0",
+      "completed": "1"
+    }
+  ],
+  "messages": [],
+  "stdout": "userId\tlessonId\teasyScore\teasyCompleted\tmediumScore\tmediumCompleted\tchallengingScore\tchallengingCompleted\tcompleted\n1\t1\t0\t0\t0\t0\t0\t0\t1\n2\t1\t0\t0\t0\t0\t0\t0\t1\n",
+  "stderr": "",
+  "execution_time_ms": 1648
+}

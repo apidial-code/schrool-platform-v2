@@ -1,0 +1,46 @@
+{
+  "query": "SELECT id, title FROM lessons WHERE title = 'Test Lesson' ORDER BY id;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT id, title FROM lessons WHERE title = 'Test Lesson' ORDER BY id;",
+  "rows": [
+    {
+      "id": "210001",
+      "title": "Test Lesson"
+    },
+    {
+      "id": "210002",
+      "title": "Test Lesson"
+    },
+    {
+      "id": "210003",
+      "title": "Test Lesson"
+    },
+    {
+      "id": "210004",
+      "title": "Test Lesson"
+    },
+    {
+      "id": "210005",
+      "title": "Test Lesson"
+    },
+    {
+      "id": "210006",
+      "title": "Test Lesson"
+    },
+    {
+      "id": "210007",
+      "title": "Test Lesson"
+    },
+    {
+      "id": "210008",
+      "title": "Test Lesson"
+    },
+    {
+      "id": "210009",
+      "title": "Test Lesson"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\n210001\tTest Lesson\n210002\tTest Lesson\n210003\tTest Lesson\n210004\tTest Lesson\n210005\tTest Lesson\n210006\tTest Lesson\n210007\tTest Lesson\n210008\tTest Lesson\n210009\tTest Lesson\n",
+  "stderr": "",
+  "execution_time_ms": 1593
+}

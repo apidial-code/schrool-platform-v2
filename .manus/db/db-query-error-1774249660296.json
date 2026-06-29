@@ -1,0 +1,8 @@
+{
+  "query": "SELECT id, title, orderIndex, COUNT(*) as count FROM lessons GROUP BY title HAVING count > 1 ORDER BY title;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT id, title, orderIndex, COUNT(*) as count FROM lessons GROUP BY title HAVING count > 1 ORDER BY title;",
+  "returncode": 1,
+  "logs": [
+    "ERROR 1055 (42000) at line 1: Expression #1 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'athKxnRzr23ZuANMqu7Ap8.lessons.id' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by"
+  ]
+}

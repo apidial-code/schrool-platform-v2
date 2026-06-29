@@ -1,0 +1,31 @@
+{
+  "query": "SELECT id, lessonId, question, correctAnswer, options FROM exercises WHERE lessonId = 1 LIMIT 3;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT id, lessonId, question, correctAnswer, options FROM exercises WHERE lessonId = 1 LIMIT 3;",
+  "rows": [
+    {
+      "id": "60660",
+      "lessonId": "1",
+      "question": "What fraction of this figure is shaded?",
+      "correctAnswer": "1/2",
+      "options": "[\"1/2\", \"1/8\", \"1/6\", \"1/4\", \"1/3\"]"
+    },
+    {
+      "id": "60661",
+      "lessonId": "1",
+      "question": "What fraction has been shaded in this figure?",
+      "correctAnswer": "1/6",
+      "options": "[\"1/4\", \"2/5\", \"1/6\", \"1/5\", \"2/6\"]"
+    },
+    {
+      "id": "60662",
+      "lessonId": "1",
+      "question": "What fraction is shaded in this figure?",
+      "correctAnswer": "2/4",
+      "options": "[\"2/4\", \"3/4\", \"2/3\", \"1/4\", \"1/5\"]"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tlessonId\tquestion\tcorrectAnswer\toptions\n60660\t1\tWhat fraction of this figure is shaded?\t1/2\t[\"1/2\", \"1/8\", \"1/6\", \"1/4\", \"1/3\"]\n60661\t1\tWhat fraction has been shaded in this figure?\t1/6\t[\"1/4\", \"2/5\", \"1/6\", \"1/5\", \"2/6\"]\n60662\t1\tWhat fraction is shaded in this figure?\t2/4\t[\"2/4\", \"3/4\", \"2/3\", \"1/4\", \"1/5\"]\n",
+  "stderr": "",
+  "execution_time_ms": 1729
+}

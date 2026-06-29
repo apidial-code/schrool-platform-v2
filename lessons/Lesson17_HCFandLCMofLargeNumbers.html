@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 17: HCF and LCM of Large Numbers</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f5; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 8px; margin-bottom: 30px; }
+        .header h1 { font-size: 28px; margin-bottom: 10px; }
+        .level-selector { display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .level-btn { padding: 12px 24px; border: 2px solid #ddd; background: white; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .level-btn.active { background: #667eea; color: white; border-color: #667eea; }
+        .level-btn.locked { opacity: 0.5; cursor: not-allowed; }
+        .progress-bar { width: 100%; height: 8px; background: #e0e0e0; border-radius: 4px; margin-bottom: 30px; overflow: hidden; }
+        .progress-fill { height: 100%; background: #667eea; transition: width 0.3s; }
+        .question-container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .question-text { font-size: 18px; margin-bottom: 25px; }
+        .options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 25px; }
+        .option { padding: 15px; border: 2px solid #e0e0e0; border-radius: 6px; cursor: pointer; }
+        .option:hover { border-color: #667eea; background: #f9f9ff; }
+        .option.selected { border-color: #667eea; background: #f0f4ff; }
+        .option.correct { border-color: #28a745; background: #d4edda; }
+        .option.incorrect { border-color: #dc3545; background: #f8d7da; }
+        .buttons { display: flex; gap: 12px; margin-top: 25px; }
+        .btn { padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-secondary { background: #28a745; color: white; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; align-items: center; justify-content: center; }
+        .modal.active { display: flex; }
+        .modal-content { background: white; border-radius: 8px; width: 90%; max-width: 800px; position: relative; }
+        .modal-close { position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 24px; cursor: pointer; }
+        .video-container { width: 100%; padding-bottom: 56.25%; position: relative; background: #000; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 HCF and LCM of Large Numbers</h1>
+            <p>Master HCF and LCM with larger numbers through progressive exercises</p>
+        </div>
+        <div class="level-selector">
+            <button class="level-btn active" onclick="selectLevel('easy')">Easy (Q1-10)</button>
+            <button class="level-btn locked" onclick="selectLevel('medium')">🔒 Medium (Q11-20)</button>
+            <button class="level-btn locked" onclick="selectLevel('challenging')">🔒 Challenging (Q21-30)</button>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width: 0%"></div></div>
+        <div class="question-container" id="questionContainer"></div>
+    </div>
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div id="videoPlayer"></div>
+        </div>
+    </div>
+    <script>
+        const videoIds = {intro:"04ee6ac4-2503-4c41-91b4-f3f4010ae9c9",solutions:{1:"b5d79962-2220-430c-8dd0-ac1eba987537",2:"ebe47031-2d96-4e38-8d9d-84f74152f6cc",3:"fc7d4398-6a61-43b7-ae2e-b77b5bcb8303",4:"8f8c0fa6-1cb4-4eba-9d01-47c022858d57",5:"2573bd78-3943-48d0-87bd-992f72328397",6:"1d8a073a-081a-41ae-bed9-7aa33e5d1839",7:"cb176fe7-e0be-487e-b36a-0448e7325878",8:"5ddc5cc8-a3f6-41e7-be0a-3dacd8a10ad8",9:"fa7be240-fc1f-4004-acf1-5cee7bcc421b",10:"78d447f8-cc90-4e34-b72f-463515df6827",11:"fb951bd4-f27a-4c54-8dbe-7455a261c591",12:"46d445f7-e718-40f3-bb4b-96a50e5ccf28",13:"806a947d-81c6-440a-9221-029af00fa04b",14:"a4106dae-3249-45d9-b56c-cf526c97675f",15:"619130f9-bdf9-48a6-a79a-2a07d0d9b5e0",16:"333bacd5-518e-4cc0-a610-ec813935b455",17:"c3126751-245e-43a3-98bd-13b70428183c",18:"f17df0fd-98c4-47a8-832e-d4a3e52fb541",19:"f33f2bf0-40c7-4a99-8ec2-ffad095157ae",20:"0bbf7539-d611-4cd1-a249-9701b23cdd40",21:"4b270f93-290e-498e-8d6b-56983b99b711",22:"0de02aa6-196d-4a9a-aded-f0b2723f0d3a",23:"9c5557b5-f7be-4e5d-9146-7e3227cda887",24:"bfa08ad0-9494-4503-b47d-22a685ae5a0e",25:"34875a64-da61-478c-9dc0-f6402915379e",26:"b7b69550-eabb-417d-babc-64a7d2f5173e",27:"fd986493-f844-4c78-8376-ccfa852c314a",28:"b742ee7e-ebb9-4e81-aef9-870d0dce500d",29:"f280965e-8301-494a-a71e-f7d3b07548d3",30:"721f8e8c-8d0a-4f88-bc65-c3c820d350b8"}};
+        const questions = [{id:1,difficulty:"easy",text:"What is the HCF of 100 and 150?",correct:"50",options:["50","25","100","150","75"]},{id:2,difficulty:"easy",text:"What is the LCM of 100 and 150?",correct:"300",options:["300","150","600","100","450"]},{id:3,difficulty:"easy",text:"What is the HCF of 120 and 180?",correct:"60",options:["60","30","120","180","90"]},{id:4,difficulty:"easy",text:"What is the LCM of 120 and 180?",correct:"360",options:["360","180","720","120","540"]},{id:5,difficulty:"easy",text:"What is the HCF of 200 and 300?",correct:"100",options:["100","50","200","300","150"]},{id:6,difficulty:"easy",text:"What is the LCM of 200 and 300?",correct:"600",options:["600","300","1200","200","900"]},{id:7,difficulty:"easy",text:"What is the HCF of 144 and 216?",correct:"72",options:["72","36","144","216","108"]},{id:8,difficulty:"easy",text:"What is the LCM of 144 and 216?",correct:"432",options:["432","216","864","144","648"]},{id:9,difficulty:"easy",text:"What is the HCF of 250 and 350?",correct:"50",options:["50","25","250","350","175"]},{id:10,difficulty:"easy",text:"What is the LCM of 250 and 350?",correct:"1750",options:["1750","875","3500","250","1050"]},{id:11,difficulty:"medium",text:"What is the HCF of 360 and 540?",correct:"180",options:["180","90","360","540","270"]},{id:12,difficulty:"medium",text:"What is the LCM of 360 and 540?",correct:"1080",options:["1080","540","2160","360","1620"]},{id:13,difficulty:"medium",text:"What is the HCF of 420 and 630?",correct:"210",options:["210","105","420","630","315"]},{id:14,difficulty:"medium",text:"What is the LCM of 420 and 630?",correct:"1260",options:["1260","630","2520","420","1890"]},{id:15,difficulty:"medium",text:"What is the HCF of 500 and 750?",correct:"250",options:["250","125","500","750","375"]},{id:16,difficulty:"medium",text:"What is the LCM of 500 and 750?",correct:"1500",options:["1500","750","3000","500","2250"]},{id:17,difficulty:"medium",text:"What is the HCF of 600 and 900?",correct:"300",options:["300","150","600","900","450"]},{id:18,difficulty:"medium",text:"What is the LCM of 600 and 900?",correct:"1800",options:["1800","900","3600","600","2700"]},{id:19,difficulty:"medium",text:"What is the HCF of 800 and 1200?",correct:"400",options:["400","200","800","1200","600"]},{id:20,difficulty:"medium",text:"What is the LCM of 800 and 1200?",correct:"2400",options:["2400","1200","4800","800","3600"]},{id:21,difficulty:"challenging",text:"What is the HCF of 1000 and 1500?",correct:"500",options:["500","250","1000","1500","750"]},{id:22,difficulty:"challenging",text:"What is the LCM of 1000 and 1500?",correct:"3000",options:["3000","1500","6000","1000","4500"]},{id:23,difficulty:"challenging",text:"What is the HCF of 1200 and 1800?",correct:"600",options:["600","300","1200","1800","900"]},{id:24,difficulty:"challenging",text:"What is the LCM of 1200 and 1800?",correct:"3600",options:["3600","1800","7200","1200","5400"]},{id:25,difficulty:"challenging",text:"What is the HCF of 2000 and 3000?",correct:"1000",options:["1000","500","2000","3000","1500"]},{id:26,difficulty:"challenging",text:"What is the LCM of 2000 and 3000?",correct:"6000",options:["6000","3000","12000","2000","9000"]},{id:27,difficulty:"challenging",text:"What is the HCF of 2400 and 3600?",correct:"1200",options:["1200","600","2400","3600","1800"]},{id:28,difficulty:"challenging",text:"What is the LCM of 2400 and 3600?",correct:"7200",options:["7200","3600","14400","2400","10800"]},{id:29,difficulty:"challenging",text:"What is the HCF of 3000 and 4500?",correct:"1500",options:["1500","750","3000","4500","2250"]},{id:30,difficulty:"challenging",text:"What is the LCM of 3000 and 4500?",correct:"9000",options:["9000","4500","18000","3000","13500"]}];
+        let currentLevel = "easy", currentQuestionIndex = 0, levelScores = {easy:0,medium:0,challenging:0}, selectedAnswer = null;
+        function getQuestionsForLevel(level) { return questions.filter(q => q.difficulty === level); }
+        function selectLevel(level) { if (level === "medium" && levelScores.easy < 8) return; if (level === "challenging" && levelScores.medium < 8) return; currentLevel = level; currentQuestionIndex = 0; selectedAnswer = null; renderQuestion(); }
+        function renderQuestion() { const levelQuestions = getQuestionsForLevel(currentLevel); if (currentQuestionIndex >= levelQuestions.length) { showResults(); return; } const question = levelQuestions[currentQuestionIndex]; const progress = ((currentQuestionIndex + 1) / levelQuestions.length) * 100; document.getElementById("progressFill").style.width = progress + "%"; let html = `<div><span>Q${currentQuestionIndex + 1}/${levelQuestions.length}</span></div><div class="question-text">${question.text}</div><div class="options">`; question.options.forEach((option) => { const isSelected = selectedAnswer === option; const isCorrect = option === question.correct; let className = "option"; if (isSelected && selectedAnswer !== null) { className += isCorrect ? " correct" : " incorrect"; } else if (isSelected) { className += " selected"; } html += `<div class="${className}" onclick="selectOption('${option}')">${option}</div>`; }); html += `</div><div class="buttons">`; if (selectedAnswer === null) { html += `<button class="btn btn-primary" onclick="submitAnswer()">Submit</button>`; } else { html += `<button class="btn btn-secondary" onclick="watchSolution(${question.id})">▶ Video</button><button class="btn btn-primary" onclick="nextQuestion()">Next →</button>`; } html += `</div>`; document.getElementById("questionContainer").innerHTML = html; }
+        function selectOption(option) { if (selectedAnswer === null) { selectedAnswer = option; renderQuestion(); } }
+        function submitAnswer() { const levelQuestions = getQuestionsForLevel(currentLevel); const question = levelQuestions[currentQuestionIndex]; if (selectedAnswer === question.correct) { levelScores[currentLevel]++; } renderQuestion(); }
+        function watchSolution(questionId) { const videoId = videoIds.solutions[questionId]; if (videoId) { document.getElementById("videoPlayer").innerHTML = `<div class="video-container"><iframe src="https://iframe.mediadelivery.net/embed/360729/${videoId}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe></div>`; document.getElementById("videoModal").classList.add("active"); } }
+        function closeModal() { document.getElementById("videoModal").classList.remove("active"); }
+        function nextQuestion() { currentQuestionIndex++; selectedAnswer = null; renderQuestion(); }
+        function showResults() { const score = levelScores[currentLevel]; const total = getQuestionsForLevel(currentLevel).length; document.getElementById("questionContainer").innerHTML = `<div style="text-align:center;padding:40px"><h2>Complete!</h2><div style="font-size:48px;color:#667eea;margin:20px 0">${score}/${total}</div><button class="btn btn-primary" onclick="retryLevel()">Retry</button>${score >= 8 ? `<button class="btn btn-secondary" onclick="nextLevel()">Next →</button>` : ""}</div>`; }
+        function retryLevel() { currentQuestionIndex = 0; selectedAnswer = null; levelScores[currentLevel] = 0; renderQuestion(); }
+        function nextLevel() { if (currentLevel === "easy") { selectLevel("medium"); } else if (currentLevel === "medium") { selectLevel("challenging"); } }
+        renderQuestion();
+    </script>
+</body>
+</html>

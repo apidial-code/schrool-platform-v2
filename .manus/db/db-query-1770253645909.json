@@ -1,0 +1,102 @@
+{
+  "query": "SELECT lessonId, COUNT(*) as questions FROM exercises GROUP BY lessonId ORDER BY lessonId;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT lessonId, COUNT(*) as questions FROM exercises GROUP BY lessonId ORDER BY lessonId;",
+  "rows": [
+    {
+      "lessonId": "1",
+      "questions": "60"
+    },
+    {
+      "lessonId": "2",
+      "questions": "60"
+    },
+    {
+      "lessonId": "3",
+      "questions": "60"
+    },
+    {
+      "lessonId": "4",
+      "questions": "60"
+    },
+    {
+      "lessonId": "5",
+      "questions": "60"
+    },
+    {
+      "lessonId": "6",
+      "questions": "60"
+    },
+    {
+      "lessonId": "7",
+      "questions": "65"
+    },
+    {
+      "lessonId": "8",
+      "questions": "60"
+    },
+    {
+      "lessonId": "9",
+      "questions": "60"
+    },
+    {
+      "lessonId": "10",
+      "questions": "60"
+    },
+    {
+      "lessonId": "11",
+      "questions": "60"
+    },
+    {
+      "lessonId": "12",
+      "questions": "60"
+    },
+    {
+      "lessonId": "13",
+      "questions": "60"
+    },
+    {
+      "lessonId": "14",
+      "questions": "60"
+    },
+    {
+      "lessonId": "15",
+      "questions": "60"
+    },
+    {
+      "lessonId": "16",
+      "questions": "60"
+    },
+    {
+      "lessonId": "17",
+      "questions": "60"
+    },
+    {
+      "lessonId": "18",
+      "questions": "60"
+    },
+    {
+      "lessonId": "19",
+      "questions": "60"
+    },
+    {
+      "lessonId": "20",
+      "questions": "60"
+    },
+    {
+      "lessonId": "21",
+      "questions": "58"
+    },
+    {
+      "lessonId": "22",
+      "questions": "60"
+    },
+    {
+      "lessonId": "23",
+      "questions": "60"
+    }
+  ],
+  "messages": [],
+  "stdout": "lessonId\tquestions\n1\t60\n2\t60\n3\t60\n4\t60\n5\t60\n6\t60\n7\t65\n8\t60\n9\t60\n10\t60\n11\t60\n12\t60\n13\t60\n14\t60\n15\t60\n16\t60\n17\t60\n18\t60\n19\t60\n20\t60\n21\t58\n22\t60\n23\t60\n",
+  "stderr": "",
+  "execution_time_ms": 1522
+}

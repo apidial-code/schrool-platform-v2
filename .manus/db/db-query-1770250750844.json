@@ -1,0 +1,25 @@
+{
+  "query": "SELECT lessonId, difficulty, COUNT(*) as count FROM exercises GROUP BY lessonId, difficulty ORDER BY lessonId, difficulty;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT lessonId, difficulty, COUNT(*) as count FROM exercises GROUP BY lessonId, difficulty ORDER BY lessonId, difficulty;",
+  "rows": [
+    {
+      "lessonId": "1",
+      "difficulty": "easy",
+      "count": "5"
+    },
+    {
+      "lessonId": "1",
+      "difficulty": "medium",
+      "count": "3"
+    },
+    {
+      "lessonId": "1",
+      "difficulty": "challenging",
+      "count": "2"
+    }
+  ],
+  "messages": [],
+  "stdout": "lessonId\tdifficulty\tcount\n1\teasy\t5\n1\tmedium\t3\n1\tchallenging\t2\n",
+  "stderr": "",
+  "execution_time_ms": 1665
+}

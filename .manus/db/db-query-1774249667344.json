@@ -1,0 +1,14 @@
+{
+  "query": "SELECT title, COUNT(*) as count FROM lessons GROUP BY title HAVING count > 1;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT title, COUNT(*) as count FROM lessons GROUP BY title HAVING count > 1;",
+  "rows": [
+    {
+      "title": "Test Lesson",
+      "count": "9"
+    }
+  ],
+  "messages": [],
+  "stdout": "title\tcount\nTest Lesson\t9\n",
+  "stderr": "",
+  "execution_time_ms": 1549
+}

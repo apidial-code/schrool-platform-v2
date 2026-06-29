@@ -1,0 +1,8 @@
+{
+  "query": "\n-- Create enrollment linking teacher to student with all required fields\nINSERT INTO enrollments (userId, courseId, studentName, parentName, parentEmail, parentPhone, tier, status, paymentStatus, paymentAmount, assignedTeacherId, enrolledAt, termsAccepted)\nSELECT u.id, c.id, u.name, 'Demo Parent', 'parent@schrool.com', '0412345678', 'elite', 'active', 'paid', c.elitePrice, t.id, NOW(), 1\nFROM users u, courses c, users t\nWHERE u.email = 'student@schrool.com' AND c.yearLevel = 'Year 7' AND t.email = 'teacher@schrool.com'\nAND NOT EXISTS (\n  SELECT 1 FROM enrollments e \n  WHERE e.userId = u.id AND e.courseId = c.id AND e.assignedTeacherId = t.id\n);\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute \n-- Create enrollment linking teacher to student with all required fields\nINSERT INTO enrollments (userId, courseId, studentName, parentName, parentEmail, parentPhone, tier, status, paymentStatus, paymentAmount, assignedTeacherId, enrolledAt, termsAccepted)\nSELECT u.id, c.id, u.name, 'Demo Parent', 'parent@schrool.com', '0412345678', 'elite', 'active', 'paid', c.elitePrice, t.id, NOW(), 1\nFROM users u, courses c, users t\nWHERE u.email = 'student@schrool.com' AND c.yearLevel = 'Year 7' AND t.email = 'teacher@schrool.com'\nAND NOT EXISTS (\n  SELECT 1 FROM enrollments e \n  WHERE e.userId = u.id AND e.courseId = c.id AND e.assignedTeacherId = t.id\n);\n",
+  "returncode": 1,
+  "logs": [
+    "ERROR 1364 (HY000) at line 3: Field 'studentAge' doesn't have a default value"
+  ]
+}

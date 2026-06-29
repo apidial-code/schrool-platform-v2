@@ -1,0 +1,136 @@
+{
+  "query": "SHOW TABLES;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SHOW TABLES;",
+  "rows": [
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "__drizzle_migrations"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "achievementBadges"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "achievements"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "assessmentAttempts"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "assessmentQuestions"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "assignments"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "courses"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "diagnosticTestResults"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "emailCampaigns"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "emailLogs"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "emailQueue"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "emailSequences"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "enrollments"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "exercises"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "impersonationLogs"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "importantNotes"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "leaderboardStats"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "lessonCertificates"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "lessonOverrides"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "lessons"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "magicLinkTokens"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "messages"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "parentNotifications"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "parentStudents"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "paymentSchedules"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "rescheduleRequests"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "resources"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "studentBadges"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "studentQuestions"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "teacherAchievements"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "teacherAvailability"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "teacherBankAccounts"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "teacherCertifications"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "teacherCompliance"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "teacherDocuments"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "teacherPayments"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "teacherProfiles"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "userAchievementBadges"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "userBadges"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "userProgress"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "users"
+    },
+    {
+      "Tables_in_athKxnRzr23ZuANMqu7Ap8": "zoomSessions"
+    }
+  ],
+  "messages": [],
+  "stdout": "Tables_in_athKxnRzr23ZuANMqu7Ap8\n__drizzle_migrations\nachievementBadges\nachievements\nassessmentAttempts\nassessmentQuestions\nassignments\ncourses\ndiagnosticTestResults\nemailCampaigns\nemailLogs\nemailQueue\nemailSequences\nenrollments\nexercises\nimpersonationLogs\nimportantNotes\nleaderboardStats\nlessonCertificates\nlessonOverrides\nlessons\nmagicLinkTokens\nmessages\nparentNotifications\nparentStudents\npaymentSchedules\nrescheduleRequests\nresources\nstudentBadges\nstudentQuestions\nteacherAchievements\nteacherAvailability\nteacherBankAccounts\nteacherCertifications\nteacherCompliance\nteacherDocuments\nteacherPayments\nteacherProfiles\nuserAchievementBadges\nuserBadges\nuserProgress\nusers\nzoomSessions\n",
+  "stderr": "",
+  "execution_time_ms": 1609
+}

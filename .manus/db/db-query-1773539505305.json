@@ -1,0 +1,234 @@
+{
+  "query": "SELECT id, studentName, tier, paymentStatus, assignedTeacherId FROM enrollments ORDER BY enrolledAt DESC;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT id, studentName, tier, paymentStatus, assignedTeacherId FROM enrollments ORDER BY enrolledAt DESC;",
+  "rows": [
+    {
+      "id": "360002",
+      "studentName": "Joe Pidial",
+      "tier": "standard",
+      "paymentStatus": "pending",
+      "assignedTeacherId": "NULL"
+    },
+    {
+      "id": "360001",
+      "studentName": "Joe Pidial",
+      "tier": "standard",
+      "paymentStatus": "pending",
+      "assignedTeacherId": "NULL"
+    },
+    {
+      "id": "330001",
+      "studentName": "Joe Pidial",
+      "tier": "standard",
+      "paymentStatus": "pending",
+      "assignedTeacherId": "NULL"
+    },
+    {
+      "id": "300003",
+      "studentName": "Alice Student",
+      "tier": "elite",
+      "paymentStatus": "paid",
+      "assignedTeacherId": "1440001"
+    },
+    {
+      "id": "270001",
+      "studentName": "Edward Pidial",
+      "tier": "elite",
+      "paymentStatus": "paid",
+      "assignedTeacherId": "330003"
+    },
+    {
+      "id": "240003",
+      "studentName": "Nicole Pidial",
+      "tier": "elite",
+      "paymentStatus": "paid",
+      "assignedTeacherId": "330003"
+    },
+    {
+      "id": "240002",
+      "studentName": "Paul Pidial",
+      "tier": "elite",
+      "paymentStatus": "paid",
+      "assignedTeacherId": "330003"
+    },
+    {
+      "id": "240001",
+      "studentName": "Lola Pidial",
+      "tier": "elite",
+      "paymentStatus": "paid",
+      "assignedTeacherId": "330003"
+    },
+    {
+      "id": "210001",
+      "studentName": "Lolo Pidial",
+      "tier": "elite",
+      "paymentStatus": "paid",
+      "assignedTeacherId": "330003"
+    },
+    {
+      "id": "180003",
+      "studentName": "Bilal Pidial",
+      "tier": "elite",
+      "paymentStatus": "paid",
+      "assignedTeacherId": "330003"
+    },
+    {
+      "id": "180002",
+      "studentName": "Nicole Pidial",
+      "tier": "elite",
+      "paymentStatus": "paid",
+      "assignedTeacherId": "NULL"
+    },
+    {
+      "id": "180001",
+      "studentName": "Bobo Pidial",
+      "tier": "elite",
+      "paymentStatus": "paid",
+      "assignedTeacherId": "NULL"
+    },
+    {
+      "id": "150003",
+      "studentName": "",
+      "tier": "elite",
+      "paymentStatus": "pending",
+      "assignedTeacherId": "150001"
+    },
+    {
+      "id": "150002",
+      "studentName": "",
+      "tier": "elite",
+      "paymentStatus": "pending",
+      "assignedTeacherId": "30001"
+    },
+    {
+      "id": "150001",
+      "studentName": "",
+      "tier": "standard",
+      "paymentStatus": "pending",
+      "assignedTeacherId": "NULL"
+    },
+    {
+      "id": "120003",
+      "studentName": "",
+      "tier": "elite",
+      "paymentStatus": "pending",
+      "assignedTeacherId": "120001"
+    },
+    {
+      "id": "120002",
+      "studentName": "",
+      "tier": "elite",
+      "paymentStatus": "pending",
+      "assignedTeacherId": "30001"
+    },
+    {
+      "id": "120001",
+      "studentName": "",
+      "tier": "standard",
+      "paymentStatus": "pending",
+      "assignedTeacherId": "NULL"
+    },
+    {
+      "id": "90003",
+      "studentName": "",
+      "tier": "elite",
+      "paymentStatus": "pending",
+      "assignedTeacherId": "90001"
+    },
+    {
+      "id": "90002",
+      "studentName": "",
+      "tier": "elite",
+      "paymentStatus": "pending",
+      "assignedTeacherId": "30001"
+    },
+    {
+      "id": "90001",
+      "studentName": "",
+      "tier": "standard",
+      "paymentStatus": "pending",
+      "assignedTeacherId": "NULL"
+    },
+    {
+      "id": "60006",
+      "studentName": "",
+      "tier": "elite",
+      "paymentStatus": "pending",
+      "assignedTeacherId": "60004"
+    },
+    {
+      "id": "60004",
+      "studentName": "",
+      "tier": "standard",
+      "paymentStatus": "pending",
+      "assignedTeacherId": "NULL"
+    },
+    {
+      "id": "60005",
+      "studentName": "",
+      "tier": "elite",
+      "paymentStatus": "pending",
+      "assignedTeacherId": "30001"
+    },
+    {
+      "id": "60003",
+      "studentName": "",
+      "tier": "elite",
+      "paymentStatus": "pending",
+      "assignedTeacherId": "60001"
+    },
+    {
+      "id": "60002",
+      "studentName": "",
+      "tier": "elite",
+      "paymentStatus": "pending",
+      "assignedTeacherId": "30001"
+    },
+    {
+      "id": "60001",
+      "studentName": "",
+      "tier": "standard",
+      "paymentStatus": "pending",
+      "assignedTeacherId": "NULL"
+    },
+    {
+      "id": "30003",
+      "studentName": "",
+      "tier": "elite",
+      "paymentStatus": "pending",
+      "assignedTeacherId": "30005"
+    },
+    {
+      "id": "30002",
+      "studentName": "",
+      "tier": "elite",
+      "paymentStatus": "pending",
+      "assignedTeacherId": "30003"
+    },
+    {
+      "id": "30001",
+      "studentName": "",
+      "tier": "elite",
+      "paymentStatus": "pending",
+      "assignedTeacherId": "30001"
+    },
+    {
+      "id": "2",
+      "studentName": "",
+      "tier": "elite",
+      "paymentStatus": "pending",
+      "assignedTeacherId": "NULL"
+    },
+    {
+      "id": "1",
+      "studentName": "",
+      "tier": "standard",
+      "paymentStatus": "pending",
+      "assignedTeacherId": "NULL"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tstudentName\ttier\tpaymentStatus\tassignedTeacherId\n360002\tJoe Pidial\tstandard\tpending\tNULL\n360001\tJoe Pidial\tstandard\tpending\tNULL\n330001\tJoe Pidial\tstandard\tpending\tNULL\n300003\tAlice Student\telite\tpaid\t1440001\n270001\tEdward Pidial\telite\tpaid\t330003\n240003\tNicole Pidial\telite\tpaid\t330003\n240002\tPaul Pidial\telite\tpaid\t330003\n240001\tLola Pidial\telite\tpaid\t330003\n210001\tLolo Pidial\telite\tpaid\t330003\n180003\tBilal Pidial\telite\tpaid\t330003\n180002\tNicole Pidial\telite\tpaid\tNULL\n180001\tBobo Pidial\telite\tpaid\tNULL\n150003\t\telite\tpending\t150001\n150002\t\telite\tpending\t30001\n150001\t\tstandard\tpending\tNULL\n120003\t\telite\tpending\t120001\n120002\t\telite\tpending\t30001\n120001\t\tstandard\tpending\tNULL\n90003\t\telite\tpending\t90001\n90002\t\telite\tpending\t30001\n90001\t\tstandard\tpending\tNULL\n60006\t\telite\tpending\t60004\n60004\t\tstandard\tpending\tNULL\n60005\t\telite\tpending\t30001\n60003\t\telite\tpending\t60001\n60002\t\telite\tpending\t30001\n60001\t\tstandard\tpending\tNULL\n30003\t\telite\tpending\t30005\n30002\t\telite\tpending\t30003\n30001\t\telite\tpending\t30001\n2\t\telite\tpending\tNULL\n1\t\tstandard\tpending\tNULL\n",
+  "stderr": "",
+  "execution_time_ms": 1576
+}

@@ -1,0 +1,8 @@
+{
+  "query": "SELECT id, studentName, courseType, tier, parentEmail, createdAt FROM enrollments WHERE studentName = 'Rami Shutty' LIMIT 1;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT id, studentName, courseType, tier, parentEmail, createdAt FROM enrollments WHERE studentName = 'Rami Shutty' LIMIT 1;",
+  "returncode": 1,
+  "logs": [
+    "ERROR 1054 (42S22) at line 1: Unknown column 'coursetype' in 'field list'"
+  ]
+}

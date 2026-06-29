@@ -1,0 +1,9 @@
+{
+  "query": "SELECT e.id, e.studentName, e.tier, e.assignedTeacherId, COUNT(z.id) as session_count FROM enrollments e LEFT JOIN zoomSessions z ON e.id = z.enrollmentId WHERE e.studentName = 'Rami Shutty' GROUP BY e.id, e.studentName, e.tier, e.assignedTeacherId;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT e.id, e.studentName, e.tier, e.assignedTeacherId, COUNT(z.id) as session_count FROM enrollments e LEFT JOIN zoomSessions z ON e.id = z.enrollmentId WHERE e.studentName = 'Rami Shutty' GROUP BY e.id, e.studentName, e.tier, e.assignedTeacherId;",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1619
+}

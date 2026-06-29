@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 16: Lowest Common Multiple (LCM)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f5; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 8px; margin-bottom: 30px; }
+        .header h1 { font-size: 28px; margin-bottom: 10px; }
+        .level-selector { display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .level-btn { padding: 12px 24px; border: 2px solid #ddd; background: white; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .level-btn.active { background: #667eea; color: white; border-color: #667eea; }
+        .level-btn.locked { opacity: 0.5; cursor: not-allowed; }
+        .progress-bar { width: 100%; height: 8px; background: #e0e0e0; border-radius: 4px; margin-bottom: 30px; overflow: hidden; }
+        .progress-fill { height: 100%; background: #667eea; transition: width 0.3s; }
+        .question-container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .question-text { font-size: 18px; margin-bottom: 25px; }
+        .options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 25px; }
+        .option { padding: 15px; border: 2px solid #e0e0e0; border-radius: 6px; cursor: pointer; }
+        .option:hover { border-color: #667eea; background: #f9f9ff; }
+        .option.selected { border-color: #667eea; background: #f0f4ff; }
+        .option.correct { border-color: #28a745; background: #d4edda; }
+        .option.incorrect { border-color: #dc3545; background: #f8d7da; }
+        .buttons { display: flex; gap: 12px; margin-top: 25px; }
+        .btn { padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-secondary { background: #28a745; color: white; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; align-items: center; justify-content: center; }
+        .modal.active { display: flex; }
+        .modal-content { background: white; border-radius: 8px; width: 90%; max-width: 800px; position: relative; }
+        .modal-close { position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 24px; cursor: pointer; }
+        .video-container { width: 100%; padding-bottom: 56.25%; position: relative; background: #000; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Lowest Common Multiple (LCM)</h1>
+            <p>Master LCM through progressive exercises</p>
+        </div>
+        <div class="level-selector">
+            <button class="level-btn active" onclick="selectLevel('easy')">Easy (Q1-10)</button>
+            <button class="level-btn locked" onclick="selectLevel('medium')">🔒 Medium (Q11-20)</button>
+            <button class="level-btn locked" onclick="selectLevel('challenging')">🔒 Challenging (Q21-30)</button>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width: 0%"></div></div>
+        <div class="question-container" id="questionContainer"></div>
+    </div>
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div id="videoPlayer"></div>
+        </div>
+    </div>
+    <script>
+        const videoIds = {intro:"c08ddcf4-65c1-4e96-a032-08633595e21d",solutions:{1:"078c6d98-a673-41de-846f-47971fc2a67a",2:"c5952842-2566-4bad-becc-7212b34ed405",3:"1a5ae9be-5034-4e0a-9526-3833ace7582a",4:"7a18b7ab-841f-4214-8f31-060edaeb3886",5:"07c1bd8d-2410-4490-97fb-183732763beb",6:"1d287bfd-c9d2-406e-b069-1db4a5efa17a",7:"ae881a94-958d-489f-94b1-93e2697dd282",8:"0535c3fc-9637-4eb6-bfa5-7598fcfee076",9:"a9137270-e2b8-40b6-ad48-c755d3aca8d3",10:"4c6103b7-a7b5-4dd5-8749-a30b208755e7",11:"3b017867-7b1f-4d15-90d5-c323b29f454b",12:"b63500ce-fff8-4c02-8d11-6dded95cc4cc",13:"bc754f2d-43bf-4250-aea8-6039606c5b37",14:"2be7d96d-27ec-4d1b-a282-643c1b9f5621",15:"4b2268d5-5d2c-44c1-b34e-c152ec359782",16:"e855076f-b5d9-43d6-a4fd-2601efd75c89",17:"57f2afb3-5190-49ae-88b4-fae881743539",18:"fae57d25-bc5b-4d95-a728-2acc711f4bef",19:"643f2971-d39c-4315-9745-6f099d7ed6ed",20:"81ce3e61-0afd-4035-9200-107402c80930",21:"3eda3af1-a1e4-4611-8d08-6176138a67ae",22:"01e7ee86-e0f0-43f2-803c-2f8b9a36e841",23:"c6555fc3-3676-4d5b-8862-6bf42b20cb11",24:"be7be3b3-0336-41e3-9b17-fa6c54fed52f",25:"449d9fc2-3977-429b-82d4-cae89932e24a",26:"a762ef08-fba2-4744-bff2-48e8df3a9051",27:"c1de7adf-3962-4bb0-972f-6fab6df531d8",28:"f6d857f7-615f-4c41-88db-3ddfbfc0851a",29:"14ef86fb-f6e9-450c-affe-e0cbff16aea9",30:"135ff239-27c5-4662-a9b0-96ee7f876c4c"}};
+        const questions = [{id:1,difficulty:"easy",text:"What is the LCM of 4 and 6?",correct:"12",options:["12","24","8","6","4"]},{id:2,difficulty:"easy",text:"What is the LCM of 3 and 5?",correct:"15",options:["15","8","10","5","3"]},{id:3,difficulty:"easy",text:"What is the LCM of 2 and 8?",correct:"8",options:["8","16","4","10","2"]},{id:4,difficulty:"easy",text:"What is the LCM of 6 and 9?",correct:"18",options:["18","36","12","9","6"]},{id:5,difficulty:"easy",text:"What is the LCM of 5 and 10?",correct:"10",options:["10","20","15","5","50"]},{id:6,difficulty:"easy",text:"What is the LCM of 4 and 10?",correct:"20",options:["20","40","10","4","14"]},{id:7,difficulty:"easy",text:"What is the LCM of 3 and 7?",correct:"21",options:["21","10","14","7","3"]},{id:8,difficulty:"easy",text:"What is the LCM of 6 and 8?",correct:"24",options:["24","48","12","14","8"]},{id:9,difficulty:"easy",text:"What is the LCM of 2 and 5?",correct:"10",options:["10","7","15","20","5"]},{id:10,difficulty:"easy",text:"What is the LCM of 4 and 9?",correct:"36",options:["36","13","18","9","4"]},{id:11,difficulty:"medium",text:"What is the LCM of 12 and 18?",correct:"36",options:["36","72","24","18","12"]},{id:12,difficulty:"medium",text:"What is the LCM of 15 and 20?",correct:"60",options:["60","120","30","20","15"]},{id:13,difficulty:"medium",text:"What is the LCM of 8 and 12?",correct:"24",options:["24","48","16","12","8"]},{id:14,difficulty:"medium",text:"What is the LCM of 10 and 15?",correct:"30",options:["30","60","20","15","10"]},{id:15,difficulty:"medium",text:"What is the LCM of 14 and 21?",correct:"42",options:["42","84","28","21","14"]},{id:16,difficulty:"medium",text:"What is the LCM of 16 and 24?",correct:"48",options:["48","96","32","24","16"]},{id:17,difficulty:"medium",text:"What is the LCM of 9 and 12?",correct:"36",options:["36","72","18","12","9"]},{id:18,difficulty:"medium",text:"What is the LCM of 20 and 30?",correct:"60",options:["60","120","40","30","20"]},{id:19,difficulty:"medium",text:"What is the LCM of 25 and 35?",correct:"175",options:["175","350","50","35","25"]},{id:20,difficulty:"medium",text:"What is the LCM of 18 and 24?",correct:"72",options:["72","144","36","24","18"]},{id:21,difficulty:"challenging",text:"What is the LCM of 24 and 36?",correct:"72",options:["72","144","48","36","24"]},{id:22,difficulty:"challenging",text:"What is the LCM of 30 and 45?",correct:"90",options:["90","180","60","45","30"]},{id:23,difficulty:"challenging",text:"What is the LCM of 28 and 42?",correct:"84",options:["84","168","56","42","28"]},{id:24,difficulty:"challenging",text:"What is the LCM of 32 and 48?",correct:"96",options:["96","192","64","48","32"]},{id:25,difficulty:"challenging",text:"What is the LCM of 40 and 60?",correct:"120",options:["120","240","80","60","40"]},{id:26,difficulty:"challenging",text:"What is the LCM of 50 and 75?",correct:"150",options:["150","300","100","75","50"]},{id:27,difficulty:"challenging",text:"What is the LCM of 36 and 60?",correct:"180",options:["180","360","72","60","36"]},{id:28,difficulty:"challenging",text:"What is the LCM of 48 and 72?",correct:"144",options:["144","288","96","72","48"]},{id:29,difficulty:"challenging",text:"What is the LCM of 56 and 84?",correct:"168",options:["168","336","112","84","56"]},{id:30,difficulty:"challenging",text:"What is the LCM of 60 and 90?",correct:"180",options:["180","360","120","90","60"]}];
+        let currentLevel = "easy", currentQuestionIndex = 0, levelScores = {easy:0,medium:0,challenging:0}, selectedAnswer = null;
+        function getQuestionsForLevel(level) { return questions.filter(q => q.difficulty === level); }
+        function selectLevel(level) { if (level === "medium" && levelScores.easy < 8) return; if (level === "challenging" && levelScores.medium < 8) return; currentLevel = level; currentQuestionIndex = 0; selectedAnswer = null; renderQuestion(); }
+        function renderQuestion() { const levelQuestions = getQuestionsForLevel(currentLevel); if (currentQuestionIndex >= levelQuestions.length) { showResults(); return; } const question = levelQuestions[currentQuestionIndex]; const progress = ((currentQuestionIndex + 1) / levelQuestions.length) * 100; document.getElementById("progressFill").style.width = progress + "%"; let html = `<div><span>Q${currentQuestionIndex + 1}/${levelQuestions.length}</span></div><div class="question-text">${question.text}</div><div class="options">`; question.options.forEach((option) => { const isSelected = selectedAnswer === option; const isCorrect = option === question.correct; let className = "option"; if (isSelected && selectedAnswer !== null) { className += isCorrect ? " correct" : " incorrect"; } else if (isSelected) { className += " selected"; } html += `<div class="${className}" onclick="selectOption('${option}')">${option}</div>`; }); html += `</div><div class="buttons">`; if (selectedAnswer === null) { html += `<button class="btn btn-primary" onclick="submitAnswer()">Submit</button>`; } else { html += `<button class="btn btn-secondary" onclick="watchSolution(${question.id})">▶ Video</button><button class="btn btn-primary" onclick="nextQuestion()">Next →</button>`; } html += `</div>`; document.getElementById("questionContainer").innerHTML = html; }
+        function selectOption(option) { if (selectedAnswer === null) { selectedAnswer = option; renderQuestion(); } }
+        function submitAnswer() { const levelQuestions = getQuestionsForLevel(currentLevel); const question = levelQuestions[currentQuestionIndex]; if (selectedAnswer === question.correct) { levelScores[currentLevel]++; } renderQuestion(); }
+        function watchSolution(questionId) { const videoId = videoIds.solutions[questionId]; if (videoId) { document.getElementById("videoPlayer").innerHTML = `<div class="video-container"><iframe src="https://iframe.mediadelivery.net/embed/360729/${videoId}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe></div>`; document.getElementById("videoModal").classList.add("active"); } }
+        function closeModal() { document.getElementById("videoModal").classList.remove("active"); }
+        function nextQuestion() { currentQuestionIndex++; selectedAnswer = null; renderQuestion(); }
+        function showResults() { const score = levelScores[currentLevel]; const total = getQuestionsForLevel(currentLevel).length; document.getElementById("questionContainer").innerHTML = `<div style="text-align:center;padding:40px"><h2>Complete!</h2><div style="font-size:48px;color:#667eea;margin:20px 0">${score}/${total}</div><button class="btn btn-primary" onclick="retryLevel()">Retry</button>${score >= 8 ? `<button class="btn btn-secondary" onclick="nextLevel()">Next →</button>` : ""}</div>`; }
+        function retryLevel() { currentQuestionIndex = 0; selectedAnswer = null; levelScores[currentLevel] = 0; renderQuestion(); }
+        function nextLevel() { if (currentLevel === "easy") { selectLevel("medium"); } else if (currentLevel === "medium") { selectLevel("challenging"); } }
+        renderQuestion();
+    </script>
+</body>
+</html>

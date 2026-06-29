@@ -1,0 +1,8 @@
+{
+  "query": "\nUPDATE courses SET elite_price = '4299.00' WHERE year_level = 'Year 5/6';\nUPDATE courses SET elite_price = '5699.00' WHERE year_level = 'Year 7';\nUPDATE courses SET elite_price = '7699.00' WHERE year_level = 'Year 8';\nUPDATE courses SET elite_price = '6999.00' WHERE year_level = 'Year 9';\n\nSELECT id, year_level, duration_weeks, sessions_count, standard_price, elite_price FROM courses ORDER BY id;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute \nUPDATE courses SET elite_price = '4299.00' WHERE year_level = 'Year 5/6';\nUPDATE courses SET elite_price = '5699.00' WHERE year_level = 'Year 7';\nUPDATE courses SET elite_price = '7699.00' WHERE year_level = 'Year 8';\nUPDATE courses SET elite_price = '6999.00' WHERE year_level = 'Year 9';\n\nSELECT id, year_level, duration_weeks, sessions_count, standard_price, elite_price FROM courses ORDER BY id;\n",
+  "returncode": 1,
+  "logs": [
+    "ERROR 1054 (42S22) at line 2: Unknown column 'year_level' in 'where clause'"
+  ]
+}

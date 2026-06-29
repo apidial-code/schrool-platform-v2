@@ -1,0 +1,14 @@
+{
+  "query": "SELECT COUNT(*) as total_lessons, SUM(CASE WHEN id <= 3 THEN 1 ELSE 0 END) as lessons_with_30_questions FROM lessons;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT COUNT(*) as total_lessons, SUM(CASE WHEN id <= 3 THEN 1 ELSE 0 END) as lessons_with_30_questions FROM lessons;",
+  "rows": [
+    {
+      "total_lessons": "23",
+      "lessons_with_30_questions": "3"
+    }
+  ],
+  "messages": [],
+  "stdout": "total_lessons\tlessons_with_30_questions\n23\t3\n",
+  "stderr": "",
+  "execution_time_ms": 1584
+}

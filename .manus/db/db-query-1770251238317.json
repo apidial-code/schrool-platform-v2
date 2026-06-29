@@ -1,0 +1,85 @@
+{
+  "query": "SELECT COUNT(*) as total FROM exercises; SELECT lessonId, COUNT(*) as count FROM exercises GROUP BY lessonId ORDER BY lessonId;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT COUNT(*) as total FROM exercises; SELECT lessonId, COUNT(*) as count FROM exercises GROUP BY lessonId ORDER BY lessonId;",
+  "rows": [
+    {
+      "total": "669"
+    },
+    {
+      "total": "lessonId\tcount"
+    },
+    {
+      "total": "1\t10"
+    },
+    {
+      "total": "2\t30"
+    },
+    {
+      "total": "3\t30"
+    },
+    {
+      "total": "4\t30"
+    },
+    {
+      "total": "5\t30"
+    },
+    {
+      "total": "6\t30"
+    },
+    {
+      "total": "7\t30"
+    },
+    {
+      "total": "8\t30"
+    },
+    {
+      "total": "9\t30"
+    },
+    {
+      "total": "10\t30"
+    },
+    {
+      "total": "11\t30"
+    },
+    {
+      "total": "12\t30"
+    },
+    {
+      "total": "13\t30"
+    },
+    {
+      "total": "14\t30"
+    },
+    {
+      "total": "15\t30"
+    },
+    {
+      "total": "16\t30"
+    },
+    {
+      "total": "17\t30"
+    },
+    {
+      "total": "18\t30"
+    },
+    {
+      "total": "19\t30"
+    },
+    {
+      "total": "20\t30"
+    },
+    {
+      "total": "21\t30"
+    },
+    {
+      "total": "22\t30"
+    },
+    {
+      "total": "23\t30"
+    }
+  ],
+  "messages": [],
+  "stdout": "total\n669\nlessonId\tcount\n1\t10\n2\t30\n3\t30\n4\t30\n5\t30\n6\t30\n7\t30\n8\t30\n9\t30\n10\t30\n11\t30\n12\t30\n13\t30\n14\t30\n15\t30\n16\t30\n17\t30\n18\t30\n19\t30\n20\t30\n21\t30\n22\t30\n23\t30\n",
+  "stderr": "",
+  "execution_time_ms": 1832
+}

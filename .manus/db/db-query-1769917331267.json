@@ -1,0 +1,136 @@
+{
+  "query": "SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = DATABASE() ORDER BY TABLE_NAME;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = DATABASE() ORDER BY TABLE_NAME;",
+  "rows": [
+    {
+      "TABLE_NAME": "__drizzle_migrations"
+    },
+    {
+      "TABLE_NAME": "achievementBadges"
+    },
+    {
+      "TABLE_NAME": "achievements"
+    },
+    {
+      "TABLE_NAME": "assessmentAttempts"
+    },
+    {
+      "TABLE_NAME": "assessmentQuestions"
+    },
+    {
+      "TABLE_NAME": "assignments"
+    },
+    {
+      "TABLE_NAME": "courses"
+    },
+    {
+      "TABLE_NAME": "diagnosticTestResults"
+    },
+    {
+      "TABLE_NAME": "emailCampaigns"
+    },
+    {
+      "TABLE_NAME": "emailLogs"
+    },
+    {
+      "TABLE_NAME": "emailQueue"
+    },
+    {
+      "TABLE_NAME": "emailSequences"
+    },
+    {
+      "TABLE_NAME": "enrollments"
+    },
+    {
+      "TABLE_NAME": "exercises"
+    },
+    {
+      "TABLE_NAME": "impersonationLogs"
+    },
+    {
+      "TABLE_NAME": "importantNotes"
+    },
+    {
+      "TABLE_NAME": "leaderboardStats"
+    },
+    {
+      "TABLE_NAME": "lessonCertificates"
+    },
+    {
+      "TABLE_NAME": "lessonOverrides"
+    },
+    {
+      "TABLE_NAME": "lessons"
+    },
+    {
+      "TABLE_NAME": "magicLinkTokens"
+    },
+    {
+      "TABLE_NAME": "messages"
+    },
+    {
+      "TABLE_NAME": "parentNotifications"
+    },
+    {
+      "TABLE_NAME": "parentStudents"
+    },
+    {
+      "TABLE_NAME": "paymentSchedules"
+    },
+    {
+      "TABLE_NAME": "rescheduleRequests"
+    },
+    {
+      "TABLE_NAME": "resources"
+    },
+    {
+      "TABLE_NAME": "studentBadges"
+    },
+    {
+      "TABLE_NAME": "studentQuestions"
+    },
+    {
+      "TABLE_NAME": "teacherAchievements"
+    },
+    {
+      "TABLE_NAME": "teacherAvailability"
+    },
+    {
+      "TABLE_NAME": "teacherBankAccounts"
+    },
+    {
+      "TABLE_NAME": "teacherCertifications"
+    },
+    {
+      "TABLE_NAME": "teacherCompliance"
+    },
+    {
+      "TABLE_NAME": "teacherDocuments"
+    },
+    {
+      "TABLE_NAME": "teacherPayments"
+    },
+    {
+      "TABLE_NAME": "teacherProfiles"
+    },
+    {
+      "TABLE_NAME": "userAchievementBadges"
+    },
+    {
+      "TABLE_NAME": "userBadges"
+    },
+    {
+      "TABLE_NAME": "userProgress"
+    },
+    {
+      "TABLE_NAME": "users"
+    },
+    {
+      "TABLE_NAME": "zoomSessions"
+    }
+  ],
+  "messages": [],
+  "stdout": "TABLE_NAME\n__drizzle_migrations\nachievementBadges\nachievements\nassessmentAttempts\nassessmentQuestions\nassignments\ncourses\ndiagnosticTestResults\nemailCampaigns\nemailLogs\nemailQueue\nemailSequences\nenrollments\nexercises\nimpersonationLogs\nimportantNotes\nleaderboardStats\nlessonCertificates\nlessonOverrides\nlessons\nmagicLinkTokens\nmessages\nparentNotifications\nparentStudents\npaymentSchedules\nrescheduleRequests\nresources\nstudentBadges\nstudentQuestions\nteacherAchievements\nteacherAvailability\nteacherBankAccounts\nteacherCertifications\nteacherCompliance\nteacherDocuments\nteacherPayments\nteacherProfiles\nuserAchievementBadges\nuserBadges\nuserProgress\nusers\nzoomSessions\n",
+  "stderr": "",
+  "execution_time_ms": 1550
+}

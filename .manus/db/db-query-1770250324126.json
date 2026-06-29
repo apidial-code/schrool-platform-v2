@@ -1,0 +1,116 @@
+{
+  "query": "DESCRIBE lessons; SELECT id, title, description, videoId FROM lessons ORDER BY id LIMIT 35;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute DESCRIBE lessons; SELECT id, title, description, videoId FROM lessons ORDER BY id LIMIT 35;",
+  "rows": [
+    {
+      "Field": "id",
+      "Type": "int(11)",
+      "Null": "NO",
+      "Key": "PRI",
+      "Default": "NULL",
+      "Extra": "auto_increment"
+    },
+    {
+      "Field": "title",
+      "Type": "varchar(255)",
+      "Null": "NO",
+      "Key": "",
+      "Default": "NULL",
+      "Extra": ""
+    },
+    {
+      "Field": "description",
+      "Type": "text",
+      "Null": "YES",
+      "Key": "",
+      "Default": "NULL",
+      "Extra": ""
+    },
+    {
+      "Field": "videoId",
+      "Type": "varchar(255)",
+      "Null": "NO",
+      "Key": "",
+      "Default": "NULL",
+      "Extra": ""
+    },
+    {
+      "Field": "thumbnailUrl",
+      "Type": "text",
+      "Null": "YES",
+      "Key": "",
+      "Default": "NULL",
+      "Extra": ""
+    },
+    {
+      "Field": "duration",
+      "Type": "int(11)",
+      "Null": "YES",
+      "Key": "",
+      "Default": "NULL",
+      "Extra": ""
+    },
+    {
+      "Field": "orderIndex",
+      "Type": "int(11)",
+      "Null": "NO",
+      "Key": "",
+      "Default": "NULL",
+      "Extra": ""
+    },
+    {
+      "Field": "category",
+      "Type": "varchar(100)",
+      "Null": "YES",
+      "Key": "",
+      "Default": "NULL",
+      "Extra": ""
+    },
+    {
+      "Field": "createdAt",
+      "Type": "timestamp",
+      "Null": "NO",
+      "Key": "",
+      "Default": "CURRENT_TIMESTAMP",
+      "Extra": ""
+    }
+  ],
+  "messages": [
+    "id\ttitle\tdescription\tvideoId",
+    "1\tWhat is a Fraction?\tLearn the fundamental concepts of fractions and their visual representations.\tdfb44f04-0a70-422e-8791-54e07268abb1",
+    "2\tEquivalent Fractions\tUnderstand equivalent fractions and simplification techniques.\tbd91b73a-b05b-4756-b8c8-c9aab7fd195c",
+    "3\tAddition and Subtraction of Fractions\tMaster adding and subtracting fractions step by step.\tcea28b36-ea54-4ddf-86fc-dd45747b8577",
+    "4\tMultiplication of Fractions\tLearn to multiply fractions step by step.\taad4a2e1-f031-4f1f-a9b0-f48eb79b832b",
+    "5\tDivision of Fractions\tMaster the division of fractions using the flip and multiply method.\tcd94ffc1-bd59-4448-af2f-67c9cd8d851c",
+    "6\tWhat is a Decimal?\tUnderstand decimal place value and formation.\tc75d29f1-f067-498a-b466-f3ac4a1a1a35",
+    "7\tAdding Decimals\tLearn to add decimal numbers accurately.\tb1305af3-9e74-484c-b7f3-be57f33e15b7",
+    "8\tSubtraction of Decimals\tMaster decimal subtraction techniques.\tb1b0f60f-539b-4f1c-a584-4bac2cf431ba",
+    "9\tOrdering Decimals\tLearn to compare and order decimal numbers.\tb3433d9b-5d2f-4d83-a571-5d5651a56159",
+    "10\tChange Easy Fractions to Decimals\tConvert simple fractions to decimal form.\t9da0183e-911e-40ec-ba16-946c55c46f52",
+    "11\tPercentages are Special Fractions\tUnderstand the relationship between percentages and fractions.\t05f0ff76-892d-4c75-8845-ac7d10dac24d",
+    "12\tDirected Numbers\tWork with positive and negative numbers.\td6384b26-3f39-4011-a46d-5f374dd2fb94",
+    "13\tFactors and Multiples\tUnderstand factors and multiples of numbers.\te9e61563-4825-44b5-9dbc-fe2073c95e51",
+    "14\tPrime and Composite Numbers\tLearn about prime and composite numbers.\t306b7570-8e9c-4225-b421-8944379ada3b",
+    "15\tThe Factor Tree\tUse factor trees for prime factorization.\t8db02d8e-d9a1-46ab-b7a5-ef127a1e00bd",
+    "16\tHighest Common Factor\tFind the highest common factor of numbers.\t191857b2-c0d5-4b5b-be86-429acbfef425",
+    "17\tLowest Common Multiple\tCalculate the lowest common multiple.\tc08ddcf4-65c1-4e96-a032-08633595e21d",
+    "18\tHCF and LCM of Large Numbers\tWork with HCF and LCM of larger numbers.\t04ee6ac4-2503-4c41-91b4-f3f4010ae9c9",
+    "19\tSquare and Cube Roots\tUnderstand square and cube roots.\tf863006b-0b1b-43da-a536-75458f6ee5ce",
+    "20\tMultiplication by Two Digits\tMaster two-digit multiplication techniques.\t3916da3d-78aa-46c2-8893-68b5ebb47bcf",
+    "21\tMultiplication of Directed Numbers\tMultiply positive and negative numbers.\tf098b391-0070-4885-8624-f88bb430d18a",
+    "22\tCombination of All Principles (BODMAS)\tApply order of operations in complex calculations.\t14372a10-334e-44c5-96aa-4eb81ad3be76",
+    "23\tThe Number Line\tUnderstand number positioning and relationships.\t1546dfa1-03d9-477e-b4d0-9b703ac8fb0b",
+    "180001\tTest Lesson\tTest Description\ttest-video-id",
+    "180002\tTest Lesson\tTest Description\ttest-video-id",
+    "180003\tTest Lesson\tTest Description\ttest-video-id",
+    "180004\tTest Lesson\tTest Description\ttest-video-id",
+    "180005\tTest Lesson\tTest Description\ttest-video-id",
+    "180006\tTest Lesson\tTest Description\ttest-video-id",
+    "180007\tTest Lesson\tTest Description\ttest-video-id",
+    "180008\tTest Lesson\tTest Description\ttest-video-id",
+    "180009\tTest Lesson\tTest Description\ttest-video-id"
+  ],
+  "stdout": "Field\tType\tNull\tKey\tDefault\tExtra\nid\tint(11)\tNO\tPRI\tNULL\tauto_increment\ntitle\tvarchar(255)\tNO\t\tNULL\t\ndescription\ttext\tYES\t\tNULL\t\nvideoId\tvarchar(255)\tNO\t\tNULL\t\nthumbnailUrl\ttext\tYES\t\tNULL\t\nduration\tint(11)\tYES\t\tNULL\t\norderIndex\tint(11)\tNO\t\tNULL\t\ncategory\tvarchar(100)\tYES\t\tNULL\t\ncreatedAt\ttimestamp\tNO\t\tCURRENT_TIMESTAMP\t\nid\ttitle\tdescription\tvideoId\n1\tWhat is a Fraction?\tLearn the fundamental concepts of fractions and their visual representations.\tdfb44f04-0a70-422e-8791-54e07268abb1\n2\tEquivalent Fractions\tUnderstand equivalent fractions and simplification techniques.\tbd91b73a-b05b-4756-b8c8-c9aab7fd195c\n3\tAddition and Subtraction of Fractions\tMaster adding and subtracting fractions step by step.\tcea28b36-ea54-4ddf-86fc-dd45747b8577\n4\tMultiplication of Fractions\tLearn to multiply fractions step by step.\taad4a2e1-f031-4f1f-a9b0-f48eb79b832b\n5\tDivision of Fractions\tMaster the division of fractions using the flip and multiply method.\tcd94ffc1-bd59-4448-af2f-67c9cd8d851c\n6\tWhat is a Decimal?\tUnderstand decimal place value and formation.\tc75d29f1-f067-498a-b466-f3ac4a1a1a35\n7\tAdding Decimals\tLearn to add decimal numbers accurately.\tb1305af3-9e74-484c-b7f3-be57f33e15b7\n8\tSubtraction of Decimals\tMaster decimal subtraction techniques.\tb1b0f60f-539b-4f1c-a584-4bac2cf431ba\n9\tOrdering Decimals\tLearn to compare and order decimal numbers.\tb3433d9b-5d2f-4d83-a571-5d5651a56159\n10\tChange Easy Fractions to Decimals\tConvert simple fractions to decimal form.\t9da0183e-911e-40ec-ba16-946c55c46f52\n11\tPercentages are Special Fractions\tUnderstand the relationship between percentages and fractions.\t05f0ff76-892d-4c75-8845-ac7d10dac24d\n12\tDirected Numbers\tWork with positive and negative numbers.\td6384b26-3f39-4011-a46d-5f374dd2fb94\n13\tFactors and Multiples\tUnderstand factors and multiples of numbers.\te9e61563-4825-44b5-9dbc-fe2073c95e51\n14\tPrime and Composite Numbers\tLearn about prime and composite numbers.\t306b7570-8e9c-4225-b421-8944379ada3b\n15\tThe Factor Tree\tUse factor trees for prime factorization.\t8db02d8e-d9a1-46ab-b7a5-ef127a1e00bd\n16\tHighest Common Factor\tFind the highest common factor of numbers.\t191857b2-c0d5-4b5b-be86-429acbfef425\n17\tLowest Common Multiple\tCalculate the lowest common multiple.\tc08ddcf4-65c1-4e96-a032-08633595e21d\n18\tHCF and LCM of Large Numbers\tWork with HCF and LCM of larger numbers.\t04ee6ac4-2503-4c41-91b4-f3f4010ae9c9\n19\tSquare and Cube Roots\tUnderstand square and cube roots.\tf863006b-0b1b-43da-a536-75458f6ee5ce\n20\tMultiplication by Two Digits\tMaster two-digit multiplication techniques.\t3916da3d-78aa-46c2-8893-68b5ebb47bcf\n21\tMultiplication of Directed Numbers\tMultiply positive and negative numbers.\tf098b391-0070-4885-8624-f88bb430d18a\n22\tCombination of All Principles (BODMAS)\tApply order of operations in complex calculations.\t14372a10-334e-44c5-96aa-4eb81ad3be76\n23\tThe Number Line\tUnderstand number positioning and relationships.\t1546dfa1-03d9-477e-b4d0-9b703ac8fb0b\n180001\tTest Lesson\tTest Description\ttest-video-id\n180002\tTest Lesson\tTest Description\ttest-video-id\n180003\tTest Lesson\tTest Description\ttest-video-id\n180004\tTest Lesson\tTest Description\ttest-video-id\n180005\tTest Lesson\tTest Description\ttest-video-id\n180006\tTest Lesson\tTest Description\ttest-video-id\n180007\tTest Lesson\tTest Description\ttest-video-id\n180008\tTest Lesson\tTest Description\ttest-video-id\n180009\tTest Lesson\tTest Description\ttest-video-id\n",
+  "stderr": "",
+  "execution_time_ms": 2083
+}

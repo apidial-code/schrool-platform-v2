@@ -1,0 +1,9 @@
+{
+  "query": "-- First, clear any existing test data\nDELETE FROM emailSequences WHERE campaignId = 1;\n\n-- Now insert all email templates from the combined file\n-- This will be done by reading the file content",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute -- First, clear any existing test data\nDELETE FROM emailSequences WHERE campaignId = 1;\n\n-- Now insert all email templates from the combined file\n-- This will be done by reading the file content",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 2991
+}

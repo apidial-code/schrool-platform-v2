@@ -1,0 +1,148 @@
+{
+  "query": "SELECT id, lessonId, question, difficulty FROM exercises WHERE lessonId = 1 ORDER BY difficulty;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT id, lessonId, question, difficulty FROM exercises WHERE lessonId = 1 ORDER BY difficulty;",
+  "rows": [
+    {
+      "id": "60660",
+      "lessonId": "1",
+      "question": "What fraction of this figure is shaded?",
+      "difficulty": "easy"
+    },
+    {
+      "id": "60661",
+      "lessonId": "1",
+      "question": "What fraction has been shaded in this figure?",
+      "difficulty": "easy"
+    },
+    {
+      "id": "60662",
+      "lessonId": "1",
+      "question": "What fraction is shaded in this figure?",
+      "difficulty": "easy"
+    },
+    {
+      "id": "60663",
+      "lessonId": "1",
+      "question": "What Fraction has been shaded in this figure?",
+      "difficulty": "easy"
+    },
+    {
+      "id": "60664",
+      "lessonId": "1",
+      "question": "What fraction of this figure has been shaded in?",
+      "difficulty": "easy"
+    },
+    {
+      "id": "60667",
+      "lessonId": "1",
+      "question": "What fraction of this diagram has been shaded?",
+      "difficulty": "easy"
+    },
+    {
+      "id": "60670",
+      "lessonId": "1",
+      "question": "Convert 7/2 into a whole or mixed numeral.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "60671",
+      "lessonId": "1",
+      "question": "Change 12/5 to a whole or mixed numeral.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "60672",
+      "lessonId": "1",
+      "question": "Turn 19/7 into a mixed numeral.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "60673",
+      "lessonId": "1",
+      "question": "Turn 23/6 to a whole numeral or proper fraction.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "60674",
+      "lessonId": "1",
+      "question": "Convert 35/4 into a whole or a mixed numeral.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "60675",
+      "lessonId": "1",
+      "question": "Rewrite 17/5 as a whole or mixed numeral.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "60676",
+      "lessonId": "1",
+      "question": "Turn 13/10 into a whole or mixed numeral.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "60677",
+      "lessonId": "1",
+      "question": "Change 2 1/6 into an improper fraction.",
+      "difficulty": "challenging"
+    },
+    {
+      "id": "60678",
+      "lessonId": "1",
+      "question": "Convert 3 2/5 into an improper fraction.",
+      "difficulty": "challenging"
+    },
+    {
+      "id": "60679",
+      "lessonId": "1",
+      "question": "Turn 5 1/7 into an improper fraction.",
+      "difficulty": "challenging"
+    },
+    {
+      "id": "60680",
+      "lessonId": "1",
+      "question": "Make 12 1/8 an improper fraction.",
+      "difficulty": "challenging"
+    },
+    {
+      "id": "60681",
+      "lessonId": "1",
+      "question": "Express 4 3/10 as an improper fraction.",
+      "difficulty": "challenging"
+    },
+    {
+      "id": "60682",
+      "lessonId": "1",
+      "question": "Change 16 1/31 to an improper fraction.",
+      "difficulty": "challenging"
+    },
+    {
+      "id": "60683",
+      "lessonId": "1",
+      "question": "Change 13 1/13 into an improper fraction.",
+      "difficulty": "challenging"
+    },
+    {
+      "id": "60684",
+      "lessonId": "1",
+      "question": "Express 10 3/8 as an improper fraction.",
+      "difficulty": "challenging"
+    },
+    {
+      "id": "60685",
+      "lessonId": "1",
+      "question": "Convert 8 5/6 into an improper fraction.",
+      "difficulty": "challenging"
+    },
+    {
+      "id": "60686",
+      "lessonId": "1",
+      "question": "Convert 9 9/15 into an improper fraction.",
+      "difficulty": "challenging"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tlessonId\tquestion\tdifficulty\n60660\t1\tWhat fraction of this figure is shaded?\teasy\n60661\t1\tWhat fraction has been shaded in this figure?\teasy\n60662\t1\tWhat fraction is shaded in this figure?\teasy\n60663\t1\tWhat Fraction has been shaded in this figure?\teasy\n60664\t1\tWhat fraction of this figure has been shaded in?\teasy\n60667\t1\tWhat fraction of this diagram has been shaded?\teasy\n60670\t1\tConvert 7/2 into a whole or mixed numeral.\tmedium\n60671\t1\tChange 12/5 to a whole or mixed numeral.\tmedium\n60672\t1\tTurn 19/7 into a mixed numeral.\tmedium\n60673\t1\tTurn 23/6 to a whole numeral or proper fraction.\tmedium\n60674\t1\tConvert 35/4 into a whole or a mixed numeral.\tmedium\n60675\t1\tRewrite 17/5 as a whole or mixed numeral.\tmedium\n60676\t1\tTurn 13/10 into a whole or mixed numeral.\tmedium\n60677\t1\tChange 2 1/6 into an improper fraction.\tchallenging\n60678\t1\tConvert 3 2/5 into an improper fraction.\tchallenging\n60679\t1\tTurn 5 1/7 into an improper fraction.\tchallenging\n60680\t1\tMake 12 1/8 an improper fraction.\tchallenging\n60681\t1\tExpress 4 3/10 as an improper fraction.\tchallenging\n60682\t1\tChange 16 1/31 to an improper fraction.\tchallenging\n60683\t1\tChange 13 1/13 into an improper fraction.\tchallenging\n60684\t1\tExpress 10 3/8 as an improper fraction.\tchallenging\n60685\t1\tConvert 8 5/6 into an improper fraction.\tchallenging\n60686\t1\tConvert 9 9/15 into an improper fraction.\tchallenging\n",
+  "stderr": "",
+  "execution_time_ms": 1619
+}

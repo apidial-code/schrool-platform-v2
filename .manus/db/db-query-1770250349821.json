@@ -1,0 +1,102 @@
+{
+  "query": "SELECT id, title FROM lessons ORDER BY id;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT id, title FROM lessons ORDER BY id;",
+  "rows": [
+    {
+      "id": "1",
+      "title": "What is a Fraction?"
+    },
+    {
+      "id": "2",
+      "title": "Equivalent Fractions"
+    },
+    {
+      "id": "3",
+      "title": "Addition and Subtraction of Fractions"
+    },
+    {
+      "id": "4",
+      "title": "Multiplication of Fractions"
+    },
+    {
+      "id": "5",
+      "title": "Division of Fractions"
+    },
+    {
+      "id": "6",
+      "title": "What is a Decimal?"
+    },
+    {
+      "id": "7",
+      "title": "Adding Decimals"
+    },
+    {
+      "id": "8",
+      "title": "Subtraction of Decimals"
+    },
+    {
+      "id": "9",
+      "title": "Ordering Decimals"
+    },
+    {
+      "id": "10",
+      "title": "Change Easy Fractions to Decimals"
+    },
+    {
+      "id": "11",
+      "title": "Percentages are Special Fractions"
+    },
+    {
+      "id": "12",
+      "title": "Directed Numbers"
+    },
+    {
+      "id": "13",
+      "title": "Factors and Multiples"
+    },
+    {
+      "id": "14",
+      "title": "Prime and Composite Numbers"
+    },
+    {
+      "id": "15",
+      "title": "The Factor Tree"
+    },
+    {
+      "id": "16",
+      "title": "Highest Common Factor"
+    },
+    {
+      "id": "17",
+      "title": "Lowest Common Multiple"
+    },
+    {
+      "id": "18",
+      "title": "HCF and LCM of Large Numbers"
+    },
+    {
+      "id": "19",
+      "title": "Square and Cube Roots"
+    },
+    {
+      "id": "20",
+      "title": "Multiplication by Two Digits"
+    },
+    {
+      "id": "21",
+      "title": "Multiplication of Directed Numbers"
+    },
+    {
+      "id": "22",
+      "title": "Combination of All Principles (BODMAS)"
+    },
+    {
+      "id": "23",
+      "title": "The Number Line"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\n1\tWhat is a Fraction?\n2\tEquivalent Fractions\n3\tAddition and Subtraction of Fractions\n4\tMultiplication of Fractions\n5\tDivision of Fractions\n6\tWhat is a Decimal?\n7\tAdding Decimals\n8\tSubtraction of Decimals\n9\tOrdering Decimals\n10\tChange Easy Fractions to Decimals\n11\tPercentages are Special Fractions\n12\tDirected Numbers\n13\tFactors and Multiples\n14\tPrime and Composite Numbers\n15\tThe Factor Tree\n16\tHighest Common Factor\n17\tLowest Common Multiple\n18\tHCF and LCM of Large Numbers\n19\tSquare and Cube Roots\n20\tMultiplication by Two Digits\n21\tMultiplication of Directed Numbers\n22\tCombination of All Principles (BODMAS)\n23\tThe Number Line\n",
+  "stderr": "",
+  "execution_time_ms": 1624
+}

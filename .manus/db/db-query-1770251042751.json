@@ -1,0 +1,125 @@
+{
+  "query": "SELECT id, title, videoId FROM lessons ORDER BY id;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT id, title, videoId FROM lessons ORDER BY id;",
+  "rows": [
+    {
+      "id": "1",
+      "title": "What is a Fraction?",
+      "videoId": "dfb44f04-0a70-422e-8791-54e07268abb1"
+    },
+    {
+      "id": "2",
+      "title": "Equivalent Fractions",
+      "videoId": "bd91b73a-b05b-4756-b8c8-c9aab7fd195c"
+    },
+    {
+      "id": "3",
+      "title": "Addition and Subtraction of Fractions",
+      "videoId": "cea28b36-ea54-4ddf-86fc-dd45747b8577"
+    },
+    {
+      "id": "4",
+      "title": "Multiplication of Fractions",
+      "videoId": "aad4a2e1-f031-4f1f-a9b0-f48eb79b832b"
+    },
+    {
+      "id": "5",
+      "title": "Division of Fractions",
+      "videoId": "cd94ffc1-bd59-4448-af2f-67c9cd8d851c"
+    },
+    {
+      "id": "6",
+      "title": "What is a Decimal?",
+      "videoId": "c75d29f1-f067-498a-b466-f3ac4a1a1a35"
+    },
+    {
+      "id": "7",
+      "title": "Adding Decimals",
+      "videoId": "b1305af3-9e74-484c-b7f3-be57f33e15b7"
+    },
+    {
+      "id": "8",
+      "title": "Subtraction of Decimals",
+      "videoId": "b1b0f60f-539b-4f1c-a584-4bac2cf431ba"
+    },
+    {
+      "id": "9",
+      "title": "Ordering Decimals",
+      "videoId": "b3433d9b-5d2f-4d83-a571-5d5651a56159"
+    },
+    {
+      "id": "10",
+      "title": "Change Easy Fractions to Decimals",
+      "videoId": "9da0183e-911e-40ec-ba16-946c55c46f52"
+    },
+    {
+      "id": "11",
+      "title": "Percentages are Special Fractions",
+      "videoId": "05f0ff76-892d-4c75-8845-ac7d10dac24d"
+    },
+    {
+      "id": "12",
+      "title": "Directed Numbers",
+      "videoId": "d6384b26-3f39-4011-a46d-5f374dd2fb94"
+    },
+    {
+      "id": "13",
+      "title": "Factors and Multiples",
+      "videoId": "e9e61563-4825-44b5-9dbc-fe2073c95e51"
+    },
+    {
+      "id": "14",
+      "title": "Prime and Composite Numbers",
+      "videoId": "306b7570-8e9c-4225-b421-8944379ada3b"
+    },
+    {
+      "id": "15",
+      "title": "The Factor Tree",
+      "videoId": "8db02d8e-d9a1-46ab-b7a5-ef127a1e00bd"
+    },
+    {
+      "id": "16",
+      "title": "Highest Common Factor",
+      "videoId": "191857b2-c0d5-4b5b-be86-429acbfef425"
+    },
+    {
+      "id": "17",
+      "title": "Lowest Common Multiple",
+      "videoId": "c08ddcf4-65c1-4e96-a032-08633595e21d"
+    },
+    {
+      "id": "18",
+      "title": "HCF and LCM of Large Numbers",
+      "videoId": "04ee6ac4-2503-4c41-91b4-f3f4010ae9c9"
+    },
+    {
+      "id": "19",
+      "title": "Square and Cube Roots",
+      "videoId": "f863006b-0b1b-43da-a536-75458f6ee5ce"
+    },
+    {
+      "id": "20",
+      "title": "Multiplication by Two Digits",
+      "videoId": "3916da3d-78aa-46c2-8893-68b5ebb47bcf"
+    },
+    {
+      "id": "21",
+      "title": "Multiplication of Directed Numbers",
+      "videoId": "f098b391-0070-4885-8624-f88bb430d18a"
+    },
+    {
+      "id": "22",
+      "title": "Combination of All Principles (BODMAS)",
+      "videoId": "14372a10-334e-44c5-96aa-4eb81ad3be76"
+    },
+    {
+      "id": "23",
+      "title": "The Number Line",
+      "videoId": "1546dfa1-03d9-477e-b4d0-9b703ac8fb0b"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\tvideoId\n1\tWhat is a Fraction?\tdfb44f04-0a70-422e-8791-54e07268abb1\n2\tEquivalent Fractions\tbd91b73a-b05b-4756-b8c8-c9aab7fd195c\n3\tAddition and Subtraction of Fractions\tcea28b36-ea54-4ddf-86fc-dd45747b8577\n4\tMultiplication of Fractions\taad4a2e1-f031-4f1f-a9b0-f48eb79b832b\n5\tDivision of Fractions\tcd94ffc1-bd59-4448-af2f-67c9cd8d851c\n6\tWhat is a Decimal?\tc75d29f1-f067-498a-b466-f3ac4a1a1a35\n7\tAdding Decimals\tb1305af3-9e74-484c-b7f3-be57f33e15b7\n8\tSubtraction of Decimals\tb1b0f60f-539b-4f1c-a584-4bac2cf431ba\n9\tOrdering Decimals\tb3433d9b-5d2f-4d83-a571-5d5651a56159\n10\tChange Easy Fractions to Decimals\t9da0183e-911e-40ec-ba16-946c55c46f52\n11\tPercentages are Special Fractions\t05f0ff76-892d-4c75-8845-ac7d10dac24d\n12\tDirected Numbers\td6384b26-3f39-4011-a46d-5f374dd2fb94\n13\tFactors and Multiples\te9e61563-4825-44b5-9dbc-fe2073c95e51\n14\tPrime and Composite Numbers\t306b7570-8e9c-4225-b421-8944379ada3b\n15\tThe Factor Tree\t8db02d8e-d9a1-46ab-b7a5-ef127a1e00bd\n16\tHighest Common Factor\t191857b2-c0d5-4b5b-be86-429acbfef425\n17\tLowest Common Multiple\tc08ddcf4-65c1-4e96-a032-08633595e21d\n18\tHCF and LCM of Large Numbers\t04ee6ac4-2503-4c41-91b4-f3f4010ae9c9\n19\tSquare and Cube Roots\tf863006b-0b1b-43da-a536-75458f6ee5ce\n20\tMultiplication by Two Digits\t3916da3d-78aa-46c2-8893-68b5ebb47bcf\n21\tMultiplication of Directed Numbers\tf098b391-0070-4885-8624-f88bb430d18a\n22\tCombination of All Principles (BODMAS)\t14372a10-334e-44c5-96aa-4eb81ad3be76\n23\tThe Number Line\t1546dfa1-03d9-477e-b4d0-9b703ac8fb0b\n",
+  "stderr": "",
+  "execution_time_ms": 1554
+}

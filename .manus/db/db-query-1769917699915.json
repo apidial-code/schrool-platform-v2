@@ -1,0 +1,9 @@
+{
+  "query": "INSERT INTO userProgress (userId, lessonId, correctAnswers, totalAttempts, completed, easyScore, easyTotal, easyCompleted, mediumScore, mediumTotal, mediumCompleted, challengingScore, challengingTotal, challengingCompleted, lastAttemptAt, completedAt, createdAt) \nSELECT u.id, l.id, 8, 10, 1, 9, 10, 1, 8, 10, 1, 8, 10, 1, NOW(), NOW(), NOW()\nFROM users u, lessons l\nWHERE u.email = 'student@schrool.com' AND l.id <= 5\nAND NOT EXISTS (SELECT 1 FROM userProgress WHERE userId = u.id AND lessonId = l.id);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute INSERT INTO userProgress (userId, lessonId, correctAnswers, totalAttempts, completed, easyScore, easyTotal, easyCompleted, mediumScore, mediumTotal, mediumCompleted, challengingScore, challengingTotal, challengingCompleted, lastAttemptAt, completedAt, createdAt) \nSELECT u.id, l.id, 8, 10, 1, 9, 10, 1, 8, 10, 1, 8, 10, 1, NOW(), NOW(), NOW()\nFROM users u, lessons l\nWHERE u.email = 'student@schrool.com' AND l.id <= 5\nAND NOT EXISTS (SELECT 1 FROM userProgress WHERE userId = u.id AND lessonId = l.id);",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1619
+}

@@ -1,0 +1,355 @@
+{
+  "query": "SELECT lessonId, difficulty, COUNT(*) as count FROM exercises GROUP BY lessonId, difficulty ORDER BY lessonId, difficulty;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT lessonId, difficulty, COUNT(*) as count FROM exercises GROUP BY lessonId, difficulty ORDER BY lessonId, difficulty;",
+  "rows": [
+    {
+      "lessonId": "1",
+      "difficulty": "easy",
+      "count": "6"
+    },
+    {
+      "lessonId": "1",
+      "difficulty": "medium",
+      "count": "7"
+    },
+    {
+      "lessonId": "1",
+      "difficulty": "challenging",
+      "count": "10"
+    },
+    {
+      "lessonId": "2",
+      "difficulty": "easy",
+      "count": "10"
+    },
+    {
+      "lessonId": "2",
+      "difficulty": "medium",
+      "count": "10"
+    },
+    {
+      "lessonId": "2",
+      "difficulty": "challenging",
+      "count": "10"
+    },
+    {
+      "lessonId": "3",
+      "difficulty": "easy",
+      "count": "10"
+    },
+    {
+      "lessonId": "3",
+      "difficulty": "medium",
+      "count": "10"
+    },
+    {
+      "lessonId": "3",
+      "difficulty": "challenging",
+      "count": "10"
+    },
+    {
+      "lessonId": "4",
+      "difficulty": "easy",
+      "count": "10"
+    },
+    {
+      "lessonId": "4",
+      "difficulty": "medium",
+      "count": "10"
+    },
+    {
+      "lessonId": "4",
+      "difficulty": "challenging",
+      "count": "10"
+    },
+    {
+      "lessonId": "5",
+      "difficulty": "easy",
+      "count": "10"
+    },
+    {
+      "lessonId": "5",
+      "difficulty": "medium",
+      "count": "10"
+    },
+    {
+      "lessonId": "5",
+      "difficulty": "challenging",
+      "count": "10"
+    },
+    {
+      "lessonId": "6",
+      "difficulty": "easy",
+      "count": "10"
+    },
+    {
+      "lessonId": "6",
+      "difficulty": "medium",
+      "count": "10"
+    },
+    {
+      "lessonId": "6",
+      "difficulty": "challenging",
+      "count": "10"
+    },
+    {
+      "lessonId": "7",
+      "difficulty": "easy",
+      "count": "10"
+    },
+    {
+      "lessonId": "7",
+      "difficulty": "medium",
+      "count": "10"
+    },
+    {
+      "lessonId": "7",
+      "difficulty": "challenging",
+      "count": "10"
+    },
+    {
+      "lessonId": "8",
+      "difficulty": "easy",
+      "count": "10"
+    },
+    {
+      "lessonId": "8",
+      "difficulty": "medium",
+      "count": "10"
+    },
+    {
+      "lessonId": "8",
+      "difficulty": "challenging",
+      "count": "10"
+    },
+    {
+      "lessonId": "9",
+      "difficulty": "easy",
+      "count": "10"
+    },
+    {
+      "lessonId": "9",
+      "difficulty": "medium",
+      "count": "10"
+    },
+    {
+      "lessonId": "9",
+      "difficulty": "challenging",
+      "count": "10"
+    },
+    {
+      "lessonId": "10",
+      "difficulty": "easy",
+      "count": "10"
+    },
+    {
+      "lessonId": "10",
+      "difficulty": "medium",
+      "count": "10"
+    },
+    {
+      "lessonId": "10",
+      "difficulty": "challenging",
+      "count": "10"
+    },
+    {
+      "lessonId": "11",
+      "difficulty": "easy",
+      "count": "10"
+    },
+    {
+      "lessonId": "11",
+      "difficulty": "medium",
+      "count": "10"
+    },
+    {
+      "lessonId": "11",
+      "difficulty": "challenging",
+      "count": "10"
+    },
+    {
+      "lessonId": "12",
+      "difficulty": "easy",
+      "count": "10"
+    },
+    {
+      "lessonId": "12",
+      "difficulty": "medium",
+      "count": "10"
+    },
+    {
+      "lessonId": "12",
+      "difficulty": "challenging",
+      "count": "10"
+    },
+    {
+      "lessonId": "13",
+      "difficulty": "easy",
+      "count": "10"
+    },
+    {
+      "lessonId": "13",
+      "difficulty": "medium",
+      "count": "10"
+    },
+    {
+      "lessonId": "13",
+      "difficulty": "challenging",
+      "count": "10"
+    },
+    {
+      "lessonId": "14",
+      "difficulty": "easy",
+      "count": "10"
+    },
+    {
+      "lessonId": "14",
+      "difficulty": "medium",
+      "count": "10"
+    },
+    {
+      "lessonId": "14",
+      "difficulty": "challenging",
+      "count": "10"
+    },
+    {
+      "lessonId": "15",
+      "difficulty": "easy",
+      "count": "10"
+    },
+    {
+      "lessonId": "15",
+      "difficulty": "medium",
+      "count": "10"
+    },
+    {
+      "lessonId": "15",
+      "difficulty": "challenging",
+      "count": "10"
+    },
+    {
+      "lessonId": "16",
+      "difficulty": "easy",
+      "count": "10"
+    },
+    {
+      "lessonId": "16",
+      "difficulty": "medium",
+      "count": "10"
+    },
+    {
+      "lessonId": "16",
+      "difficulty": "challenging",
+      "count": "10"
+    },
+    {
+      "lessonId": "17",
+      "difficulty": "easy",
+      "count": "10"
+    },
+    {
+      "lessonId": "17",
+      "difficulty": "medium",
+      "count": "10"
+    },
+    {
+      "lessonId": "17",
+      "difficulty": "challenging",
+      "count": "10"
+    },
+    {
+      "lessonId": "18",
+      "difficulty": "easy",
+      "count": "10"
+    },
+    {
+      "lessonId": "18",
+      "difficulty": "medium",
+      "count": "10"
+    },
+    {
+      "lessonId": "18",
+      "difficulty": "challenging",
+      "count": "10"
+    },
+    {
+      "lessonId": "19",
+      "difficulty": "easy",
+      "count": "10"
+    },
+    {
+      "lessonId": "19",
+      "difficulty": "medium",
+      "count": "10"
+    },
+    {
+      "lessonId": "19",
+      "difficulty": "challenging",
+      "count": "10"
+    },
+    {
+      "lessonId": "20",
+      "difficulty": "easy",
+      "count": "10"
+    },
+    {
+      "lessonId": "20",
+      "difficulty": "medium",
+      "count": "10"
+    },
+    {
+      "lessonId": "20",
+      "difficulty": "challenging",
+      "count": "10"
+    },
+    {
+      "lessonId": "21",
+      "difficulty": "easy",
+      "count": "10"
+    },
+    {
+      "lessonId": "21",
+      "difficulty": "medium",
+      "count": "10"
+    },
+    {
+      "lessonId": "21",
+      "difficulty": "challenging",
+      "count": "9"
+    },
+    {
+      "lessonId": "22",
+      "difficulty": "easy",
+      "count": "10"
+    },
+    {
+      "lessonId": "22",
+      "difficulty": "medium",
+      "count": "10"
+    },
+    {
+      "lessonId": "22",
+      "difficulty": "challenging",
+      "count": "10"
+    },
+    {
+      "lessonId": "23",
+      "difficulty": "easy",
+      "count": "10"
+    },
+    {
+      "lessonId": "23",
+      "difficulty": "medium",
+      "count": "10"
+    },
+    {
+      "lessonId": "23",
+      "difficulty": "challenging",
+      "count": "10"
+    }
+  ],
+  "messages": [],
+  "stdout": "lessonId\tdifficulty\tcount\n1\teasy\t6\n1\tmedium\t7\n1\tchallenging\t10\n2\teasy\t10\n2\tmedium\t10\n2\tchallenging\t10\n3\teasy\t10\n3\tmedium\t10\n3\tchallenging\t10\n4\teasy\t10\n4\tmedium\t10\n4\tchallenging\t10\n5\teasy\t10\n5\tmedium\t10\n5\tchallenging\t10\n6\teasy\t10\n6\tmedium\t10\n6\tchallenging\t10\n7\teasy\t10\n7\tmedium\t10\n7\tchallenging\t10\n8\teasy\t10\n8\tmedium\t10\n8\tchallenging\t10\n9\teasy\t10\n9\tmedium\t10\n9\tchallenging\t10\n10\teasy\t10\n10\tmedium\t10\n10\tchallenging\t10\n11\teasy\t10\n11\tmedium\t10\n11\tchallenging\t10\n12\teasy\t10\n12\tmedium\t10\n12\tchallenging\t10\n13\teasy\t10\n13\tmedium\t10\n13\tchallenging\t10\n14\teasy\t10\n14\tmedium\t10\n14\tchallenging\t10\n15\teasy\t10\n15\tmedium\t10\n15\tchallenging\t10\n16\teasy\t10\n16\tmedium\t10\n16\tchallenging\t10\n17\teasy\t10\n17\tmedium\t10\n17\tchallenging\t10\n18\teasy\t10\n18\tmedium\t10\n18\tchallenging\t10\n19\teasy\t10\n19\tmedium\t10\n19\tchallenging\t10\n20\teasy\t10\n20\tmedium\t10\n20\tchallenging\t10\n21\teasy\t10\n21\tmedium\t10\n21\tchallenging\t9\n22\teasy\t10\n22\tmedium\t10\n22\tchallenging\t10\n23\teasy\t10\n23\tmedium\t10\n23\tchallenging\t10\n",
+  "stderr": "",
+  "execution_time_ms": 1590
+}

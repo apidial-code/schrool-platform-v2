@@ -1,0 +1,42 @@
+{
+  "query": "\nUPDATE courses SET elitePrice = '4299.00' WHERE yearLevel = 'Year 5/6';\nUPDATE courses SET elitePrice = '5699.00' WHERE yearLevel = 'Year 7';\nUPDATE courses SET elitePrice = '7699.00' WHERE yearLevel = 'Year 8';\nUPDATE courses SET elitePrice = '6999.00' WHERE yearLevel = 'Year 9';\n\nSELECT id, yearLevel, durationWeeks, sessionsCount, standardPrice, elitePrice FROM courses ORDER BY id;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute \nUPDATE courses SET elitePrice = '4299.00' WHERE yearLevel = 'Year 5/6';\nUPDATE courses SET elitePrice = '5699.00' WHERE yearLevel = 'Year 7';\nUPDATE courses SET elitePrice = '7699.00' WHERE yearLevel = 'Year 8';\nUPDATE courses SET elitePrice = '6999.00' WHERE yearLevel = 'Year 9';\n\nSELECT id, yearLevel, durationWeeks, sessionsCount, standardPrice, elitePrice FROM courses ORDER BY id;\n",
+  "rows": [
+    {
+      "id": "1",
+      "yearLevel": "Year 5/6",
+      "durationWeeks": "24",
+      "sessionsCount": "48",
+      "standardPrice": "299.00",
+      "elitePrice": "4299.00"
+    },
+    {
+      "id": "2",
+      "yearLevel": "Year 7",
+      "durationWeeks": "32",
+      "sessionsCount": "64",
+      "standardPrice": "399.00",
+      "elitePrice": "5699.00"
+    },
+    {
+      "id": "3",
+      "yearLevel": "Year 8",
+      "durationWeeks": "43",
+      "sessionsCount": "86",
+      "standardPrice": "499.00",
+      "elitePrice": "7699.00"
+    },
+    {
+      "id": "4",
+      "yearLevel": "Year 9",
+      "durationWeeks": "39",
+      "sessionsCount": "78",
+      "standardPrice": "549.00",
+      "elitePrice": "6999.00"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tyearLevel\tdurationWeeks\tsessionsCount\tstandardPrice\telitePrice\n1\tYear 5/6\t24\t48\t299.00\t4299.00\n2\tYear 7\t32\t64\t399.00\t5699.00\n3\tYear 8\t43\t86\t499.00\t7699.00\n4\tYear 9\t39\t78\t549.00\t6999.00\n",
+  "stderr": "",
+  "execution_time_ms": 2471
+}

@@ -1,0 +1,9 @@
+{
+  "query": "INSERT INTO parentStudents (parentId, studentId, createdAt) SELECT u1.id, u2.id, NOW() FROM users u1, users u2 WHERE u1.email = 'parent@schrool.com' AND u2.email = 'student@schrool.com' AND NOT EXISTS (SELECT 1 FROM parentStudents WHERE parentId = u1.id AND studentId = u2.id);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute INSERT INTO parentStudents (parentId, studentId, createdAt) SELECT u1.id, u2.id, NOW() FROM users u1, users u2 WHERE u1.email = 'parent@schrool.com' AND u2.email = 'student@schrool.com' AND NOT EXISTS (SELECT 1 FROM parentStudents WHERE parentId = u1.id AND studentId = u2.id);",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1614
+}

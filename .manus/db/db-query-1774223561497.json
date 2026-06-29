@@ -1,0 +1,35 @@
+{
+  "query": "SELECT id, name, triggerEvent, enabled FROM emailCampaigns LIMIT 5; SELECT id, campaignId, sequenceOrder, subject, delayDays FROM emailSequences ORDER BY sequenceOrder;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT id, name, triggerEvent, enabled FROM emailCampaigns LIMIT 5; SELECT id, campaignId, sequenceOrder, subject, delayDays FROM emailSequences ORDER BY sequenceOrder;",
+  "rows": [
+    {
+      "id": "1",
+      "name": "Diagnostic Test Follow-up",
+      "triggerEvent": "diagnostic_test_completed",
+      "enabled": "1"
+    },
+    {
+      "id": "30001",
+      "name": "Student Enrollment & Onboarding",
+      "triggerEvent": "enrollment_completed",
+      "enabled": "1"
+    }
+  ],
+  "messages": [
+    "id\tcampaignId\tsequenceOrder\tsubject\tdelayDays",
+    "1\t1\t0\tExcellent News About {{studentName}}'s Math Assessment! 🌟\t0",
+    "2\t1\t0\tGreat Work! {{studentName}}'s Math Assessment Results Inside\t0",
+    "3\t1\t0\tImportant: {{studentName}}'s Math Assessment Results & Next Steps\t0",
+    "4\t1\t0\tURGENT: {{studentName}}'s Math Assessment Requires Immediate Action\t0",
+    "30001\t30001\t1\tWelcome to SCHROOL, {{parentName}}! 🎓 {{studentName}}'s Learning Journey Begins\t0",
+    "30002\t30001\t2\t{{studentName}} is Ready! Start Your First Lesson Today 📚\t1",
+    "30003\t30001\t3\tGreat Progress, {{studentName}}! 🌟 Here's What's Next\t3",
+    "30004\t30001\t4\tWeek 1 Complete! 🏆 {{studentName}}'s Learning Summary\t7",
+    "30005\t30001\t5\tHalfway There! 💪 {{studentName}}'s Mid-Course Update\t14",
+    "30006\t30001\t6\tHow You Can Support {{studentName}}'s Success 👨‍👩‍👧\t21",
+    "30007\t30001\t7\tOne Month Milestone! 🎉 {{studentName}}'s Comprehensive Review\t30"
+  ],
+  "stdout": "id\tname\ttriggerEvent\tenabled\n1\tDiagnostic Test Follow-up\tdiagnostic_test_completed\t1\n30001\tStudent Enrollment & Onboarding\tenrollment_completed\t1\nid\tcampaignId\tsequenceOrder\tsubject\tdelayDays\n1\t1\t0\tExcellent News About {{studentName}}'s Math Assessment! 🌟\t0\n2\t1\t0\tGreat Work! {{studentName}}'s Math Assessment Results Inside\t0\n3\t1\t0\tImportant: {{studentName}}'s Math Assessment Results & Next Steps\t0\n4\t1\t0\tURGENT: {{studentName}}'s Math Assessment Requires Immediate Action\t0\n30001\t30001\t1\tWelcome to SCHROOL, {{parentName}}! 🎓 {{studentName}}'s Learning Journey Begins\t0\n30002\t30001\t2\t{{studentName}} is Ready! Start Your First Lesson Today 📚\t1\n30003\t30001\t3\tGreat Progress, {{studentName}}! 🌟 Here's What's Next\t3\n30004\t30001\t4\tWeek 1 Complete! 🏆 {{studentName}}'s Learning Summary\t7\n30005\t30001\t5\tHalfway There! 💪 {{studentName}}'s Mid-Course Update\t14\n30006\t30001\t6\tHow You Can Support {{studentName}}'s Success 👨‍👩‍👧\t21\n30007\t30001\t7\tOne Month Milestone! 🎉 {{studentName}}'s Comprehensive Review\t30\n",
+  "stderr": "",
+  "execution_time_ms": 2496
+}

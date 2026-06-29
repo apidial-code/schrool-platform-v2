@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 14: The Factor Tree</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f5; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 8px; margin-bottom: 30px; }
+        .header h1 { font-size: 28px; margin-bottom: 10px; }
+        .level-selector { display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .level-btn { padding: 12px 24px; border: 2px solid #ddd; background: white; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .level-btn.active { background: #667eea; color: white; border-color: #667eea; }
+        .level-btn.locked { opacity: 0.5; cursor: not-allowed; }
+        .progress-bar { width: 100%; height: 8px; background: #e0e0e0; border-radius: 4px; margin-bottom: 30px; overflow: hidden; }
+        .progress-fill { height: 100%; background: #667eea; transition: width 0.3s; }
+        .question-container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .question-text { font-size: 18px; margin-bottom: 25px; }
+        .options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 25px; }
+        .option { padding: 15px; border: 2px solid #e0e0e0; border-radius: 6px; cursor: pointer; }
+        .option:hover { border-color: #667eea; background: #f9f9ff; }
+        .option.selected { border-color: #667eea; background: #f0f4ff; }
+        .option.correct { border-color: #28a745; background: #d4edda; }
+        .option.incorrect { border-color: #dc3545; background: #f8d7da; }
+        .buttons { display: flex; gap: 12px; margin-top: 25px; }
+        .btn { padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-secondary { background: #28a745; color: white; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; align-items: center; justify-content: center; }
+        .modal.active { display: flex; }
+        .modal-content { background: white; border-radius: 8px; width: 90%; max-width: 800px; position: relative; }
+        .modal-close { position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 24px; cursor: pointer; }
+        .video-container { width: 100%; padding-bottom: 56.25%; position: relative; background: #000; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 The Factor Tree</h1>
+            <p>Master factor trees through progressive exercises</p>
+        </div>
+        <div class="level-selector">
+            <button class="level-btn active" onclick="selectLevel('easy')">Easy (Q1-10)</button>
+            <button class="level-btn locked" onclick="selectLevel('medium')">🔒 Medium (Q11-20)</button>
+            <button class="level-btn locked" onclick="selectLevel('challenging')">🔒 Challenging (Q21-30)</button>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width: 0%"></div></div>
+        <div class="question-container" id="questionContainer"></div>
+    </div>
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div id="videoPlayer"></div>
+        </div>
+    </div>
+    <script>
+        const videoIds = {intro:"8db02d8e-d9a1-46ab-b7a5-ef127a1e00bd",solutions:{1:"d2cee96f-bf50-4f52-a077-715670c202a9",2:"e635ed0b-310f-4741-b722-6742c3657393",3:"adaceecc-5adb-444f-ae11-f65b58221662",4:"ba2c109a-d42c-409a-97d8-577abfd7090d",5:"48609b06-f136-421a-89f5-eed4426fc04e",6:"290ecd8b-ba15-48e4-9fb6-f063425de0f6",7:"baf7f74a-7f6f-4b05-a9ad-4a50867392ae",8:"30e8e907-ac84-4fb2-a027-634236f52254",9:"389c2a49-e9c4-4e39-906b-4dc46d63be00",10:"8b23cda5-ba9f-4a84-b49d-3e37e7a0dd3c",11:"f5d05aea-fa96-490e-a176-7ee41ee7ce88",12:"f5d2cef6-73d9-4dec-a27a-1c4006d6fed2",13:"8a52ef38-d7ed-4783-a943-6f60261337d1",14:"8c93965b-bca3-4e59-adf0-90c81f68f799",15:"c8e33888-1767-4c7b-97fe-68a59fe220b7",16:"0a93d046-050b-46d2-9f64-f94fd7f44597",17:"710d1a45-2e65-4f16-a681-304825294e16",18:"496a0b8c-aab2-41ac-b757-1abe925a97be",19:"adfa95ea-5d80-4406-8683-606c23f80ee3",20:"33641b3f-01f2-41ee-bbdd-96a12601e01a",21:"c0388915-93ab-4daa-abfa-bb209d340d4e",22:"d044f452-bd61-483b-9473-58febf67b9e1",23:"ed128fba-442c-421c-adc9-cfc9bd40c539",24:"2ef9f10f-f338-4d9c-a8a8-1a545469282f",25:"416882d7-6b8f-4ab6-9d04-42879bc714dc",26:"a309b359-6f88-4ba4-be82-1122de4cd568",27:"170f5b2e-1357-425e-8381-44f3cde32783",28:"bc3b7c47-baab-4029-a3cd-f168818c2ec5",29:"725fa9ca-fc15-4133-9104-dc8c2417f860",30:"c668ff3c-ea7c-4808-911a-8856430e52fe"}};
+        const questions = [{id:1,difficulty:"easy",text:"What is the prime factorization of 12?",correct:"2×2×3",options:["2×2×3","2×3×3","2×2×2","3×3×3","2×5"]},{id:2,difficulty:"easy",text:"What is the prime factorization of 20?",correct:"2×2×5",options:["2×2×5","2×3×5","2×2×2","3×3×5","2×7"]},{id:3,difficulty:"easy",text:"What is the prime factorization of 15?",correct:"3×5",options:["3×5","2×5","3×3","2×3","5×5"]},{id:4,difficulty:"easy",text:"What is the prime factorization of 18?",correct:"2×3×3",options:["2×3×3","2×2×3","3×3×3","2×2×2","2×7"]},{id:5,difficulty:"easy",text:"What is the prime factorization of 24?",correct:"2×2×2×3",options:["2×2×2×3","2×2×3×3","2×3×3×3","2×2×2×2","3×3×3"]},{id:6,difficulty:"easy",text:"What is the prime factorization of 30?",correct:"2×3×5",options:["2×3×5","2×2×5","3×3×5","2×2×3","5×5×2"]},{id:7,difficulty:"easy",text:"What is the prime factorization of 16?",correct:"2×2×2×2",options:["2×2×2×2","2×2×2×3","2×3×3×3","3×3×3×3","2×7"]},{id:8,difficulty:"easy",text:"What is the prime factorization of 25?",correct:"5×5",options:["5×5","2×5","3×5","2×2×5","5×7"]},{id:9,difficulty:"easy",text:"What is the prime factorization of 14?",correct:"2×7",options:["2×7","2×5","3×7","2×2×7","3×5"]},{id:10,difficulty:"easy",text:"What is the prime factorization of 21?",correct:"3×7",options:["3×7","2×7","3×5","2×3×7","5×7"]},{id:11,difficulty:"medium",text:"What is the prime factorization of 36?",correct:"2×2×3×3",options:["2×2×3×3","2×3×3×3","2×2×2×3","3×3×3×3","2×2×2×2"]},{id:12,difficulty:"medium",text:"What is the prime factorization of 48?",correct:"2×2×2×2×3",options:["2×2×2×2×3","2×2×2×3×3","2×2×3×3×3","2×3×3×3×3","3×3×3×3"]},{id:13,difficulty:"medium",text:"What is the prime factorization of 60?",correct:"2×2×3×5",options:["2×2×3×5","2×3×3×5","2×2×2×5","2×2×5×5","3×3×5×5"]},{id:14,difficulty:"medium",text:"What is the prime factorization of 72?",correct:"2×2×2×3×3",options:["2×2×2×3×3","2×2×3×3×3","2×3×3×3×3","2×2×2×2×3","3×3×3×3"]},{id:15,difficulty:"medium",text:"What is the prime factorization of 84?",correct:"2×2×3×7",options:["2×2×3×7","2×3×3×7","2×2×2×7","2×2×5×7","3×3×5×7"]},{id:16,difficulty:"medium",text:"What is the prime factorization of 100?",correct:"2×2×5×5",options:["2×2×5×5","2×5×5×5","2×2×2×5","2×2×3×5","3×3×5×5"]},{id:17,difficulty:"medium",text:"What is the prime factorization of 50?",correct:"2×5×5",options:["2×5×5","2×2×5","3×5×5","2×3×5","5×5×5"]},{id:18,difficulty:"medium",text:"What is the prime factorization of 40?",correct:"2×2×2×5",options:["2×2×2×5","2×2×5×5","2×3×5×5","2×2×2×3","3×3×5"]},{id:19,difficulty:"medium",text:"What is the prime factorization of 32?",correct:"2×2×2×2×2",options:["2×2×2×2×2","2×2×2×2×3","2×2×2×3×3","2×3×3×3×3","3×3×3×3"]},{id:20,difficulty:"medium",text:"What is the prime factorization of 64?",correct:"2×2×2×2×2×2",options:["2×2×2×2×2×2","2×2×2×2×2×3","2×2×2×3×3×3","2×3×3×3×3×3","3×3×3×3×3"]},{id:21,difficulty:"challenging",text:"What is the prime factorization of 120?",correct:"2×2×2×3×5",options:["2×2×2×3×5","2×2×3×3×5","2×3×3×3×5","2×2×2×5×5","3×3×3×5"]},{id:22,difficulty:"challenging",text:"What is the prime factorization of 144?",correct:"2×2×2×2×3×3",options:["2×2×2×2×3×3","2×2×2×3×3×3","2×2×3×3×3×3","2×3×3×3×3×3","3×3×3×3×3"]},{id:23,difficulty:"challenging",text:"What is the prime factorization of 180?",correct:"2×2×3×3×5",options:["2×2×3×3×5","2×2×2×3×5","2×3×3×3×5","2×2×3×5×5","3×3×3×5×5"]},{id:24,difficulty:"challenging",text:"What is the prime factorization of 200?",correct:"2×2×2×5×5",options:["2×2×2×5×5","2×2×5×5×5","2×3×5×5×5","2×2×2×3×5","3×3×5×5"]},{id:25,difficulty:"challenging",text:"What is the prime factorization of 210?",correct:"2×3×5×7",options:["2×3×5×7","2×2×3×5×7","2×3×3×5×7","2×3×5×5×7","3×3×5×7"]},{id:26,difficulty:"challenging",text:"What is the prime factorization of 252?",correct:"2×2×3×3×7",options:["2×2×3×3×7","2×2×2×3×7","2×3×3×3×7","2×2×3×5×7","3×3×3×5×7"]},{id:27,difficulty:"challenging",text:"What is the prime factorization of 300?",correct:"2×2×3×5×5",options:["2×2×3×5×5","2×2×2×3×5","2×3×3×5×5","2×2×3×3×5","3×3×3×5×5"]},{id:28,difficulty:"challenging",text:"What is the prime factorization of 360?",correct:"2×2×2×3×3×5",options:["2×2×2×3×3×5","2×2×2×2×3×5","2×2×3×3×3×5","2×2×2×3×5×5","3×3×3×3×5"]},{id:29,difficulty:"challenging",text:"What is the prime factorization of 420?",correct:"2×2×3×5×7",options:["2×2×3×5×7","2×2×2×3×5×7","2×3×3×5×7","2×2×3×3×5×7","3×3×3×5×7"]},{id:30,difficulty:"challenging",text:"What is the prime factorization of 504?",correct:"2×2×2×3×3×7",options:["2×2×2×3×3×7","2×2×2×2×3×7","2×2×3×3×3×7","2×2×2×3×5×7","3×3×3×3×7"]}];
+        let currentLevel = "easy", currentQuestionIndex = 0, levelScores = {easy:0,medium:0,challenging:0}, selectedAnswer = null;
+        function getQuestionsForLevel(level) { return questions.filter(q => q.difficulty === level); }
+        function selectLevel(level) { if (level === "medium" && levelScores.easy < 8) return; if (level === "challenging" && levelScores.medium < 8) return; currentLevel = level; currentQuestionIndex = 0; selectedAnswer = null; renderQuestion(); }
+        function renderQuestion() { const levelQuestions = getQuestionsForLevel(currentLevel); if (currentQuestionIndex >= levelQuestions.length) { showResults(); return; } const question = levelQuestions[currentQuestionIndex]; const progress = ((currentQuestionIndex + 1) / levelQuestions.length) * 100; document.getElementById("progressFill").style.width = progress + "%"; let html = `<div><span>Q${currentQuestionIndex + 1}/${levelQuestions.length}</span></div><div class="question-text">${question.text}</div><div class="options">`; question.options.forEach((option) => { const isSelected = selectedAnswer === option; const isCorrect = option === question.correct; let className = "option"; if (isSelected && selectedAnswer !== null) { className += isCorrect ? " correct" : " incorrect"; } else if (isSelected) { className += " selected"; } html += `<div class="${className}" onclick="selectOption('${option}')">${option}</div>`; }); html += `</div><div class="buttons">`; if (selectedAnswer === null) { html += `<button class="btn btn-primary" onclick="submitAnswer()">Submit</button>`; } else { html += `<button class="btn btn-secondary" onclick="watchSolution(${question.id})">▶ Video</button><button class="btn btn-primary" onclick="nextQuestion()">Next →</button>`; } html += `</div>`; document.getElementById("questionContainer").innerHTML = html; }
+        function selectOption(option) { if (selectedAnswer === null) { selectedAnswer = option; renderQuestion(); } }
+        function submitAnswer() { const levelQuestions = getQuestionsForLevel(currentLevel); const question = levelQuestions[currentQuestionIndex]; if (selectedAnswer === question.correct) { levelScores[currentLevel]++; } renderQuestion(); }
+        function watchSolution(questionId) { const videoId = videoIds.solutions[questionId]; if (videoId) { document.getElementById("videoPlayer").innerHTML = `<div class="video-container"><iframe src="https://iframe.mediadelivery.net/embed/360729/${videoId}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe></div>`; document.getElementById("videoModal").classList.add("active"); } }
+        function closeModal() { document.getElementById("videoModal").classList.remove("active"); }
+        function nextQuestion() { currentQuestionIndex++; selectedAnswer = null; renderQuestion(); }
+        function showResults() { const score = levelScores[currentLevel]; const total = getQuestionsForLevel(currentLevel).length; document.getElementById("questionContainer").innerHTML = `<div style="text-align:center;padding:40px"><h2>Complete!</h2><div style="font-size:48px;color:#667eea;margin:20px 0">${score}/${total}</div><button class="btn btn-primary" onclick="retryLevel()">Retry</button>${score >= 8 ? `<button class="btn btn-secondary" onclick="nextLevel()">Next →</button>` : ""}</div>`; }
+        function retryLevel() { currentQuestionIndex = 0; selectedAnswer = null; levelScores[currentLevel] = 0; renderQuestion(); }
+        function nextLevel() { if (currentLevel === "easy") { selectLevel("medium"); } else if (currentLevel === "medium") { selectLevel("challenging"); } }
+        renderQuestion();
+    </script>
+</body>
+</html>

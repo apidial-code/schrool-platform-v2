@@ -1,0 +1,20 @@
+{
+  "query": "SELECT id, email, role FROM users WHERE email IN ('parent@schrool.com', 'student@schrool.com');",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT id, email, role FROM users WHERE email IN ('parent@schrool.com', 'student@schrool.com');",
+  "rows": [
+    {
+      "id": "2",
+      "email": "student@schrool.com",
+      "role": "student"
+    },
+    {
+      "id": "1410001",
+      "email": "parent@schrool.com",
+      "role": "parent"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\temail\trole\n2\tstudent@schrool.com\tstudent\n1410001\tparent@schrool.com\tparent\n",
+  "stderr": "",
+  "execution_time_ms": 1529
+}

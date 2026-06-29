@@ -1,0 +1,65 @@
+{
+  "query": "\nSELECT \n  u.id as user_id,\n  u.name as teacher_name,\n  u.email,\n  tp.id as profile_id,\n  tp.qualifications,\n  tp.experience,\n  tp.status,\n  tp.specializations,\n  COUNT(ta.id) as availability_slots\nFROM users u\nJOIN teacherProfiles tp ON u.id = tp.userId\nLEFT JOIN teacherAvailability ta ON tp.id = ta.teacherId\nWHERE u.role = 'teacher' AND tp.status = 'approved'\nGROUP BY u.id, u.name, u.email, tp.id, tp.qualifications, tp.experience, tp.status, tp.specializations\nORDER BY tp.experience DESC\nLIMIT 5;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute \nSELECT \n  u.id as user_id,\n  u.name as teacher_name,\n  u.email,\n  tp.id as profile_id,\n  tp.qualifications,\n  tp.experience,\n  tp.status,\n  tp.specializations,\n  COUNT(ta.id) as availability_slots\nFROM users u\nJOIN teacherProfiles tp ON u.id = tp.userId\nLEFT JOIN teacherAvailability ta ON tp.id = ta.teacherId\nWHERE u.role = 'teacher' AND tp.status = 'approved'\nGROUP BY u.id, u.name, u.email, tp.id, tp.qualifications, tp.experience, tp.status, tp.specializations\nORDER BY tp.experience DESC\nLIMIT 5;\n",
+  "rows": [
+    {
+      "user_id": "1080003",
+      "teacher_name": "Mr. James Chen",
+      "email": "james.chen@schrool.demo",
+      "profile_id": "240002",
+      "qualifications": "Bachelor of Education (Mathematics), Certified Teacher",
+      "experience": "5 years teaching experience in primary and secondary education",
+      "status": "approved",
+      "specializations": "[\"Year 7\", \"Year 8\", \"Year 9\"]",
+      "availability_slots": "0"
+    },
+    {
+      "user_id": "480003",
+      "teacher_name": "Test Teacher 1",
+      "email": "teacher1-1768561674254@test.com",
+      "profile_id": "60001",
+      "qualifications": "Test qualifications",
+      "experience": "5 years",
+      "status": "approved",
+      "specializations": "Year 5/6,Year 7",
+      "availability_slots": "3"
+    },
+    {
+      "user_id": "510003",
+      "teacher_name": "Test Teacher 1",
+      "email": "teacher1-1769037363735@test.com",
+      "profile_id": "90001",
+      "qualifications": "Test qualifications",
+      "experience": "5 years",
+      "status": "approved",
+      "specializations": "Year 5/6,Year 7",
+      "availability_slots": "3"
+    },
+    {
+      "user_id": "540003",
+      "teacher_name": "Test Teacher 1",
+      "email": "teacher1-1769042040200@test.com",
+      "profile_id": "120001",
+      "qualifications": "Test qualifications",
+      "experience": "5 years",
+      "status": "approved",
+      "specializations": "Year 5/6,Year 7",
+      "availability_slots": "3"
+    },
+    {
+      "user_id": "480009",
+      "teacher_name": "Test Teacher 1",
+      "email": "teacher1-1768561708791@test.com",
+      "profile_id": "60004",
+      "qualifications": "Test qualifications",
+      "experience": "5 years",
+      "status": "approved",
+      "specializations": "Year 5/6,Year 7",
+      "availability_slots": "3"
+    }
+  ],
+  "messages": [],
+  "stdout": "user_id\tteacher_name\temail\tprofile_id\tqualifications\texperience\tstatus\tspecializations\tavailability_slots\n1080003\tMr. James Chen\tjames.chen@schrool.demo\t240002\tBachelor of Education (Mathematics), Certified Teacher\t5 years teaching experience in primary and secondary education\tapproved\t[\"Year 7\", \"Year 8\", \"Year 9\"]\t0\n480003\tTest Teacher 1\tteacher1-1768561674254@test.com\t60001\tTest qualifications\t5 years\tapproved\tYear 5/6,Year 7\t3\n510003\tTest Teacher 1\tteacher1-1769037363735@test.com\t90001\tTest qualifications\t5 years\tapproved\tYear 5/6,Year 7\t3\n540003\tTest Teacher 1\tteacher1-1769042040200@test.com\t120001\tTest qualifications\t5 years\tapproved\tYear 5/6,Year 7\t3\n480009\tTest Teacher 1\tteacher1-1768561708791@test.com\t60004\tTest qualifications\t5 years\tapproved\tYear 5/6,Year 7\t3\n",
+  "stderr": "",
+  "execution_time_ms": 1570
+}

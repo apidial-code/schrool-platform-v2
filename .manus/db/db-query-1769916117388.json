@@ -1,0 +1,142 @@
+{
+  "query": "SELECT u.id, u.email, u.name, u.role FROM users u WHERE u.email IN ('parent@schrool.com', 'student@schrool.com'); SELECT * FROM parentStudents;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT u.id, u.email, u.name, u.role FROM users u WHERE u.email IN ('parent@schrool.com', 'student@schrool.com'); SELECT * FROM parentStudents;",
+  "rows": [
+    {
+      "id": "2",
+      "email": "student@schrool.com",
+      "name": "Alice Student",
+      "role": "student"
+    },
+    {
+      "id": "1410001",
+      "email": "parent@schrool.com",
+      "name": "John Parent",
+      "role": "parent"
+    },
+    {
+      "id": "id",
+      "email": "parentId",
+      "name": "studentId",
+      "role": "createdAt"
+    },
+    {
+      "id": "1",
+      "email": "540004",
+      "name": "540007",
+      "role": "2026-01-22 00:34:02"
+    },
+    {
+      "id": "2",
+      "email": "540010",
+      "name": "540011",
+      "role": "2026-01-22 00:34:03"
+    },
+    {
+      "id": "3",
+      "email": "540012",
+      "name": "540013",
+      "role": "2026-01-22 00:34:05"
+    },
+    {
+      "id": "4",
+      "email": "540015",
+      "name": "540016",
+      "role": "2026-01-22 00:34:07"
+    },
+    {
+      "id": "5",
+      "email": "540017",
+      "name": "540018",
+      "role": "2026-01-22 00:34:08"
+    },
+    {
+      "id": "6",
+      "email": "540020",
+      "name": "540021",
+      "role": "2026-01-22 00:34:10"
+    },
+    {
+      "id": "7",
+      "email": "540022",
+      "name": "540023",
+      "role": "2026-01-22 00:34:11"
+    },
+    {
+      "id": "8",
+      "email": "540024",
+      "name": "540025",
+      "role": "2026-01-22 00:34:12"
+    },
+    {
+      "id": "9",
+      "email": "540026",
+      "name": "540027",
+      "role": "2026-01-22 00:34:14"
+    },
+    {
+      "id": "30001",
+      "email": "630004",
+      "name": "630007",
+      "role": "2026-01-22 09:04:01"
+    },
+    {
+      "id": "30002",
+      "email": "630010",
+      "name": "630011",
+      "role": "2026-01-22 09:04:03"
+    },
+    {
+      "id": "30003",
+      "email": "630012",
+      "name": "630013",
+      "role": "2026-01-22 09:04:05"
+    },
+    {
+      "id": "30004",
+      "email": "630015",
+      "name": "630016",
+      "role": "2026-01-22 09:04:07"
+    },
+    {
+      "id": "30005",
+      "email": "630017",
+      "name": "630018",
+      "role": "2026-01-22 09:04:08"
+    },
+    {
+      "id": "30006",
+      "email": "630020",
+      "name": "630021",
+      "role": "2026-01-22 09:04:10"
+    },
+    {
+      "id": "30007",
+      "email": "630022",
+      "name": "630023",
+      "role": "2026-01-22 09:04:11"
+    },
+    {
+      "id": "30008",
+      "email": "630024",
+      "name": "630025",
+      "role": "2026-01-22 09:04:12"
+    },
+    {
+      "id": "30009",
+      "email": "630026",
+      "name": "630027",
+      "role": "2026-01-22 09:04:14"
+    },
+    {
+      "id": "60001",
+      "email": "1",
+      "name": "2",
+      "role": "2026-01-31 12:36:59"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\temail\tname\trole\n2\tstudent@schrool.com\tAlice Student\tstudent\n1410001\tparent@schrool.com\tJohn Parent\tparent\nid\tparentId\tstudentId\tcreatedAt\n1\t540004\t540007\t2026-01-22 00:34:02\n2\t540010\t540011\t2026-01-22 00:34:03\n3\t540012\t540013\t2026-01-22 00:34:05\n4\t540015\t540016\t2026-01-22 00:34:07\n5\t540017\t540018\t2026-01-22 00:34:08\n6\t540020\t540021\t2026-01-22 00:34:10\n7\t540022\t540023\t2026-01-22 00:34:11\n8\t540024\t540025\t2026-01-22 00:34:12\n9\t540026\t540027\t2026-01-22 00:34:14\n30001\t630004\t630007\t2026-01-22 09:04:01\n30002\t630010\t630011\t2026-01-22 09:04:03\n30003\t630012\t630013\t2026-01-22 09:04:05\n30004\t630015\t630016\t2026-01-22 09:04:07\n30005\t630017\t630018\t2026-01-22 09:04:08\n30006\t630020\t630021\t2026-01-22 09:04:10\n30007\t630022\t630023\t2026-01-22 09:04:11\n30008\t630024\t630025\t2026-01-22 09:04:12\n30009\t630026\t630027\t2026-01-22 09:04:14\n60001\t1\t2\t2026-01-31 12:36:59\n",
+  "stderr": "",
+  "execution_time_ms": 2776
+}

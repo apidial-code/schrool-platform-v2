@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What is a Fraction? - SCHROOL Math</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            width: 100%;
+            padding: 40px;
+            min-height: 600px;
+        }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { color: #2563eb; font-size: 2.5em; margin-bottom: 10px; font-weight: 700; }
+        .header .lesson-title { color: #64748b; font-size: 1.2em; }
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2563eb, #1d4ed8);
+            transition: width 0.3s ease;
+        }
+        .level-selector {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .level-btn {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+        .level-btn.active {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            border-color: #2563eb;
+        }
+        .level-btn.locked {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .level-btn.completed {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border-color: #10b981;
+        }
+        .question-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .question-number { font-size: 1.1em; color: #475569; font-weight: 600; }
+        .difficulty-badge {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+        .difficulty-easy { background: #dcfce7; color: #166534; }
+        .difficulty-medium { background: #fef3c7; color: #92400e; }
+        .difficulty-challenging { background: #fee2e2; color: #991b1b; }
+        .question-text {
+            font-size: 1.6em;
+            text-align: center;
+            margin: 30px 0;
+            color: #1e293b;
+            line-height: 1.6;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 30px 0;
+            min-height: 400px;
+        }
+        .option {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+            font-size: 1.1em;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+        }
+        .option:hover {
+            border-color: #2563eb;
+            background: #eff6ff;
+            transform: translateX(5px);
+        }
+        .option.selected {
+            border-color: #2563eb !important;
+            background: #dbeafe !important;
+            border-width: 3px !important;
+        }
+        .option.correct {
+            border-color: #10b981 !important;
+            background: #dcfce7 !important;
+        }
+        .option.incorrect {
+            border-color: #ef4444 !important;
+            background: #fee2e2 !important;
+        }
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+        }
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #475569;
+        }
+        .btn-secondary:hover { background: #e2e8f0; }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        .submit-btn { width: 100%; margin-top: 20px; }
+        .results {
+            text-align: center;
+            padding: 40px;
+        }
+        .results h2 {
+            color: #2563eb;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        .score {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .score.pass { color: #10b981; }
+        .score.fail { color: #ef4444; }
+        .results-message {
+            font-size: 1.3em;
+            color: #64748b;
+            margin: 20px 0;
+        }
+        .video-btn-wrapper { flex: 1; }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            animation: fadeIn 0.3s;
+        }
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            position: relative;
+            width: 90%;
+            max-width: 1000px;
+            background: #1e293b;
+            border-radius: 15px;
+            padding: 20px;
+            animation: slideIn 0.3s;
+        }
+        .modal-close {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            z-index: 1001;
+        }
+        .modal-close:hover {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 10px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 What is a Fraction?</h1>
+            <div class="lesson-title"><span id="dynamic-lesson-title">What is a Fraction?</span></div>
+        </div>
+        
+        <div class="level-selector" id="levelSelector">
+            <button class="level-btn active" onclick="selectLevel('easy')" id="btn-easy">
+                Easy (Q1-10)
+            </button>
+            <button class="level-btn locked" onclick="selectLevel('medium')" id="btn-medium">
+                🔒 Medium (Q11-20)
+            </button>
+            <button class="level-btn locked" onclick="selectLevel('challenging')" id="btn-challenging">
+                🔒 Challenging (Q21-30)
+            </button>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+        <div id="exerciseContent"></div>
+    </div>
+    
+    <!-- Video Modal -->
+    <div id="videoModal" class="modal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="video-container">
+                <iframe id="videoPlayer" src="" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script>
+        const exerciseData = {
+            "lessonTitle": "What is a Fraction?",
+            "introVideoUrl": "https://iframe.mediadelivery.net/embed/360729/dfb44f04-0a70-422e-8791-54e07268abb1",
+            "totalQuestions": 30,
+            "questions": [
+                {"id": 1, "difficulty": "easy", "question": "What fraction of this figure is shaded?", "correctAnswer": "1/2", "options": ["1/2", "1/8", "1/6", "1/4", "1/3"], "videoId": "7cb39632-b8ab-461b-bba4-9d981721f770"},
+                {"id": 2, "difficulty": "easy", "question": "What fraction has been shaded in this figure?", "correctAnswer": "1/6", "options": ["1/4", "2/5", "1/6", "1/5", "2/6"], "videoId": "e6a919c0-9d3e-43ec-8b12-38751d2a2d8e"},
+                {"id": 3, "difficulty": "easy", "question": "What fraction is shaded in this figure?", "correctAnswer": "2/4", "options": ["2/4", "3/4", "2/3", "1/4", "1/5"], "videoId": "852e229d-b96a-49ed-b092-4dc23d8eaec4"},
+                {"id": 4, "difficulty": "easy", "question": "What Fraction has been shaded in this figure?", "correctAnswer": "2/3", "options": ["1/5", "2/3", "1/4", "1/3", "2/5"], "videoId": "a3f6b333-6002-4fb6-a1a8-75bc8a6d1ac4"},
+                {"id": 5, "difficulty": "easy", "question": "What fraction of this figure has been shaded in?", "correctAnswer": "2/5", "options": ["2/5", "1/3", "2/3", "3/2", "1/2"], "videoId": "57bd365b-6b61-4084-8d00-529fb0db1dc4"},
+                {"id": 6, "difficulty": "easy", "question": "What fraction is shaded in this figure?", "correctAnswer": "3/5", "options": ["2/3", "3/5", "2/5", "1/3", "1/5"], "videoId": "1bf31a0d-0f5e-4c16-b4aa-96f4577b766c"},
+                {"id": 7, "difficulty": "easy", "question": "What fraction of this figure is shaded?", "correctAnswer": "2/8", "options": ["3/8", "1/6", "10/16", "2/8", "2/7"], "videoId": "5cecbb18-98e5-4a5a-a57b-11d0a7df6129"},
+                {"id": 8, "difficulty": "easy", "question": "What fraction of this diagram has been shaded?", "correctAnswer": "4/6", "options": ["3/5", "3/6", "5/8", "4/6", "2/6"], "videoId": "7c06eade-a6a5-4a79-b164-5b8bd3a2933b"},
+                {"id": 9, "difficulty": "easy", "question": "What fraction of this diagram has been shaded?", "correctAnswer": "9/16", "options": ["5/16", "6/16", "9/16", "10/16", "7/16"], "videoId": "a0cc02f1-8355-4afa-b89c-3d3508241607"},
+                {"id": 10, "difficulty": "easy", "question": "What fraction is shaded in this figure?", "correctAnswer": "3/8", "options": ["4/7", "3/7", "3/8", "4/9", "2/8"], "videoId": "3d6bbe6b-7688-48a6-815e-bcc57cfc989e"},
+                {"id": 11, "difficulty": "medium", "question": "Convert 7/2 into a whole or mixed numeral.", "correctAnswer": "3 1/2", "options": ["3 1/2", "2 1/2", "2 3/2", "3 2/3", "8 1/4"], "videoId": "68bc13ea-28db-4ee9-b1bd-edf68b7d2ec6"},
+                {"id": 12, "difficulty": "medium", "question": "Change 12/5 to a whole or mixed numeral.", "correctAnswer": "2 2/5", "options": ["1 3/2", "2 2/5", "1 2/5", "5 2/2", "1 3/5"], "videoId": "3ad6ab6a-d938-4e11-a22c-46af6217a012"},
+                {"id": 13, "difficulty": "medium", "question": "Turn 19/7 into a mixed numeral.", "correctAnswer": "2 5/7", "options": ["1 3/7", "1 5/7", "1 2/7", "2 5/7", "2 3/7"], "videoId": "35ce1ea3-c616-437b-a6de-43b4d4c77f74"},
+                {"id": 14, "difficulty": "medium", "question": "Turn 23/6 to a whole numeral or proper fraction.", "correctAnswer": "3 5/6", "options": ["1 5/6", "5 2/6", "5 1/6", "3 5/6", "5 4/6"], "videoId": "c7bf6fa0-064d-459a-96e6-38e349b823e1"},
+                {"id": 15, "difficulty": "medium", "question": "Convert 35/4 into a whole or a mixed numeral.", "correctAnswer": "8 3/4", "options": ["3 6/4", "3 4/4", "3 7/4", "8 3/4", "3 5/4"], "videoId": "8542e641-9cad-4020-a834-68e6be603926"},
+                {"id": 16, "difficulty": "medium", "question": "Rewrite 17/5 as a whole or mixed numeral.", "correctAnswer": "3 2/5", "options": ["2 4/5", "2 2/5", "2 3/5", "3 2/5", "1 6/5"], "videoId": "c78e3256-6e5c-4175-a7cd-97ca9ef54680"},
+                {"id": 17, "difficulty": "medium", "question": "Turn 13/10 into a whole or mixed numeral.", "correctAnswer": "1 3/10", "options": ["1 3/10", "3 2/10", "1 3/10", "2 3/10", "1 2/10"], "videoId": "f999d3a8-34b4-4836-a9e9-747825a2692f"},
+                {"id": 18, "difficulty": "medium", "question": "Change 29/8 into a whole or mixed numeral.", "correctAnswer": "3 5/8", "options": ["3 5/8", "4 5/8", "2 5/8", "3 4/8", "3 6/8"], "videoId": "5abf7140-9e17-47e2-82f1-5c583dba14a7"},
+                {"id": 19, "difficulty": "medium", "question": "Turn 41/6 into a mixed numeral.", "correctAnswer": "6 5/6", "options": ["6 5/6", "5 5/6", "7 5/6", "6 4/6", "6 6/6"], "videoId": "27dd0753-e99a-4de6-a305-47de30ca6fa7"},
+                {"id": 20, "difficulty": "medium", "question": "Convert 26/9 to a mixed numeral.", "correctAnswer": "2 8/9", "options": ["2 8/9", "3 8/9", "2 7/9", "2 9/9", "1 8/9"], "videoId": "5286d7e5-bf64-4559-a5bc-a877094bfeec"},
+                {"id": 21, "difficulty": "challenging", "question": "Change 2 1/6 into an improper fraction.", "correctAnswer": "13/6", "options": ["13/6", "13/5", "11/6", "6 13/6", "6 13/15"], "videoId": "726d2a31-f026-470f-adf4-f2b18f3ce7c1"},
+                {"id": 22, "difficulty": "challenging", "question": "Convert 3 2/5 into an improper fraction.", "correctAnswer": "17/5", "options": ["17/5", "15/5", "16/5", "3 17/5", "5 17/5"], "videoId": "c204e7c3-0ad7-4fb2-bd50-ca8d80bcdf02"},
+                {"id": 23, "difficulty": "challenging", "question": "Turn 4 3/7 into an improper fraction.", "correctAnswer": "31/7", "options": ["31/7", "28/7", "30/7", "4 31/7", "7 31/7"], "videoId": "f3224ee0-621d-475a-a4a7-3580c7d551af"},
+                {"id": 24, "difficulty": "challenging", "question": "Change 5 1/3 into an improper fraction.", "correctAnswer": "16/3", "options": ["16/3", "15/3", "14/3", "5 16/3", "3 16/3"], "videoId": "d4926ef4-7e11-4096-91a7-bd459e34ebe7"},
+                {"id": 25, "difficulty": "challenging", "question": "Convert 2 3/8 into an improper fraction.", "correctAnswer": "19/8", "options": ["19/8", "16/8", "18/8", "2 19/8", "8 19/8"], "videoId": "c4c55668-92bc-4c19-9cbc-3c5664c555ce"},
+                {"id": 26, "difficulty": "challenging", "question": "Turn 6 2/9 into an improper fraction.", "correctAnswer": "56/9", "options": ["56/9", "54/9", "55/9", "6 56/9", "9 56/9"], "videoId": "4689b48e-bff5-4613-b61a-c0cdc36d230f"},
+                {"id": 27, "difficulty": "challenging", "question": "Change 7 1/4 into an improper fraction.", "correctAnswer": "29/4", "options": ["29/4", "28/4", "27/4", "7 29/4", "4 29/4"], "videoId": "2ac69561-adb1-4ae0-a6f4-05731002c533"},
+                {"id": 28, "difficulty": "challenging", "question": "Convert 3 5/6 into an improper fraction.", "correctAnswer": "23/6", "options": ["23/6", "20/6", "22/6", "3 23/6", "6 23/6"], "videoId": "f8a9b899-6754-4026-8d61-b0dd4b443e23"},
+                {"id": 29, "difficulty": "challenging", "question": "Turn 4 2/7 into an improper fraction.", "correctAnswer": "30/7", "options": ["30/7", "28/7", "29/7", "4 30/7", "7 30/7"], "videoId": "b37d89ce-a60c-4ade-a372-e5ca19ee8f6a"},
+                {"id": 30, "difficulty": "challenging", "question": "Change 5 3/4 into an improper fraction.", "correctAnswer": "23/4", "options": ["23/4", "20/4", "22/4", "5 23/4", "4 23/4"], "videoId": "b25d2646-68da-43ff-b34e-f050a27c537e"}
+            ]
+        };
+
+        let currentLevel = 'easy';
+        let currentQuestionIndex = 0;
+        let levelScores = { easy: 0, medium: 0, challenging: 0 };
+        let levelAttempts = { easy: 0, medium: 0, challenging: 0 };
+        let selectedAnswer = null;
+        let isAnswered = false;
+
+        function getQuestionsForLevel(level) {
+            return exerciseData.questions.filter(q => q.difficulty === level);
+        }
+
+        function selectLevel(level) {
+            if (level === 'easy' || (level === 'medium' && levelScores.easy >= 7) || (level === 'challenging' && levelScores.medium >= 7)) {
+                currentLevel = level;
+                currentQuestionIndex = 0;
+                selectedAnswer = null;
+                isAnswered = false;
+                renderQuestion();
+                updateLevelButtons();
+            }
+        }
+
+        function updateLevelButtons() {
+            document.getElementById('btn-easy').className = currentLevel === 'easy' ? 'level-btn active' : 'level-btn ' + (levelScores.easy >= 10 ? 'completed' : '');
+            document.getElementById('btn-medium').className = currentLevel === 'medium' ? 'level-btn active' : 'level-btn ' + (levelScores.easy < 7 ? 'locked' : levelScores.medium >= 10 ? 'completed' : '');
+            document.getElementById('btn-challenging').className = currentLevel === 'challenging' ? 'level-btn active' : 'level-btn ' + (levelScores.medium < 7 ? 'locked' : 'completed');
+        }
+
+        function renderQuestion() {
+            const questions = getQuestionsForLevel(currentLevel);
+            if (currentQuestionIndex >= questions.length) {
+                showResults();
+                return;
+            }
+
+            const question = questions[currentQuestionIndex];
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+
+            let html = `
+                <div class="question-info">
+                    <div class="question-number">Question ${currentQuestionIndex + 1} of ${questions.length}</div>
+                    <div class="difficulty-badge difficulty-${question.difficulty}">${question.difficulty}</div>
+                </div>
+                <div class="question-text">${question.question}</div>
+                <div class="options">
+            `;
+
+            question.options.forEach((option, idx) => {
+                let optionClass = 'option';
+                if (isAnswered) {
+                    if (option === question.correctAnswer) {
+                        optionClass += ' correct';
+                    } else if (option === selectedAnswer && option !== question.correctAnswer) {
+                        optionClass += ' incorrect';
+                    }
+                }
+                if (option === selectedAnswer) {
+                    optionClass += ' selected';
+                }
+                html += `<div class="${optionClass}" onclick="selectOption('${option.replace(/'/g, "\\'")}', '${question.correctAnswer.replace(/'/g, "\\'")}')">${option}</div>`;
+            });
+
+            html += `</div>`;
+
+            if (isAnswered) {
+                html += `
+                    <div class="controls">
+                        <button class="btn btn-primary" onclick="playVideo('${question.videoId}')">▶️ Watch Solution</button>
+                        <button class="btn btn-success" onclick="nextQuestion()">Next Question →</button>
+                    </div>
+                `;
+            } else {
+                html += `<button class="btn btn-primary submit-btn" onclick="submitAnswer()">Submit Answer</button>`;
+            }
+
+            document.getElementById('exerciseContent').innerHTML = html;
+        }
+
+        function selectOption(option, correct) {
+            if (!isAnswered) {
+                selectedAnswer = option;
+                renderQuestion();
+            }
+        }
+
+        function submitAnswer() {
+            isAnswered = true;
+            const questions = getQuestionsForLevel(currentLevel);
+            const question = questions[currentQuestionIndex];
+            if (selectedAnswer === question.correctAnswer) {
+                levelScores[currentLevel]++;
+            }
+            levelAttempts[currentLevel]++;
+            renderQuestion();
+        }
+
+        function playVideo(videoId) {
+            const videoUrl = `https://iframe.mediadelivery.net/embed/360729/${videoId}`;
+            document.getElementById('videoPlayer').src = videoUrl;
+            document.getElementById('videoModal').classList.add('active');
+        }
+
+        function closeModal(event) {
+            if (event && event.target !== document.getElementById('videoModal')) return;
+            document.getElementById('videoModal').classList.remove('active');
+            document.getElementById('videoPlayer').src = '';
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            selectedAnswer = null;
+            isAnswered = false;
+            renderQuestion();
+        }
+
+        function showResults() {
+            const percentage = Math.round((levelScores[currentLevel] / 10) * 100);
+            const passed = percentage >= 70;
+            const nextLevel = currentLevel === 'easy' ? 'medium' : currentLevel === 'medium' ? 'challenging' : null;
+
+            let html = `
+                <div class="results">
+                    <h2>Level Complete!</h2>
+                    <div class="score ${passed ? 'pass' : 'fail'}">${percentage}%</div>
+                    <div class="results-message">${passed ? '✅ Great job! You passed this level!' : '❌ Keep practicing! Try again.'}</div>
+            `;
+
+            if (passed && nextLevel) {
+                html += `<button class="btn btn-success" onclick="selectLevel('${nextLevel}')" style="margin-top: 20px;">Continue to ${nextLevel.charAt(0).toUpperCase() + nextLevel.slice(1)} →</button>`;
+            } else if (!passed) {
+                html += `<button class="btn btn-primary" onclick="selectLevel('${currentLevel}')" style="margin-top: 20px;">Try Again</button>`;
+            } else {
+                html += `<div style="margin-top: 20px; font-size: 1.3em; color: #10b981;">🎉 Congratulations! You completed all levels!</div>`;
+            }
+
+            html += `</div>`;
+            document.getElementById('exerciseContent').innerHTML = html;
+        }
+
+        // Initialize
+        renderQuestion();
+        updateLevelButtons();
+    </script>
+</body>
+</html>

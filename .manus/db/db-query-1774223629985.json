@@ -1,0 +1,9 @@
+{
+  "query": "SELECT COUNT(*) as total, status, COUNT(CASE WHEN status='pending' THEN 1 END) as pending FROM emailQueue GROUP BY status; SELECT id, recipientEmail, subject, status, scheduledFor, attempts FROM emailQueue LIMIT 20;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT COUNT(*) as total, status, COUNT(CASE WHEN status='pending' THEN 1 END) as pending FROM emailQueue GROUP BY status; SELECT id, recipientEmail, subject, status, scheduledFor, attempts FROM emailQueue LIMIT 20;",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1789
+}

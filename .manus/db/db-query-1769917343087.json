@@ -1,0 +1,16 @@
+{
+  "query": "SELECT u.id, u.email, u.role, COUNT(ps.studentId) as childCount FROM users u LEFT JOIN parentStudents ps ON u.id = ps.parentId WHERE u.email = 'parent@schrool.com' GROUP BY u.id, u.email, u.role;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT u.id, u.email, u.role, COUNT(ps.studentId) as childCount FROM users u LEFT JOIN parentStudents ps ON u.id = ps.parentId WHERE u.email = 'parent@schrool.com' GROUP BY u.id, u.email, u.role;",
+  "rows": [
+    {
+      "id": "1410001",
+      "email": "parent@schrool.com",
+      "role": "parent",
+      "childCount": "0"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\temail\trole\tchildCount\n1410001\tparent@schrool.com\tparent\t0\n",
+  "stderr": "",
+  "execution_time_ms": 1511
+}

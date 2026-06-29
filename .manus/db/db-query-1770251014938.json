@@ -1,0 +1,80 @@
+{
+  "query": "SELECT lessonId, difficulty, question, correctAnswer, solutionVideoId FROM exercises LIMIT 15;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT lessonId, difficulty, question, correctAnswer, solutionVideoId FROM exercises LIMIT 15;",
+  "rows": [
+    {
+      "lessonId": "1",
+      "difficulty": "easy",
+      "question": "What is 1/2 as a decimal?",
+      "correctAnswer": "0.5",
+      "solutionVideoId": "NULL"
+    },
+    {
+      "lessonId": "1",
+      "difficulty": "easy",
+      "question": "What fraction is shown in the image?",
+      "correctAnswer": "1/2",
+      "solutionVideoId": "NULL"
+    },
+    {
+      "lessonId": "1",
+      "difficulty": "easy",
+      "question": "Which is larger: 1/3 or 1/4?",
+      "correctAnswer": "1/3",
+      "solutionVideoId": "NULL"
+    },
+    {
+      "lessonId": "1",
+      "difficulty": "easy",
+      "question": "What is 2/4 in simplest form?",
+      "correctAnswer": "1/2",
+      "solutionVideoId": "NULL"
+    },
+    {
+      "lessonId": "1",
+      "difficulty": "easy",
+      "question": "How many quarters make a whole?",
+      "correctAnswer": "4",
+      "solutionVideoId": "NULL"
+    },
+    {
+      "lessonId": "1",
+      "difficulty": "medium",
+      "question": "What is 3/6 in simplest form?",
+      "correctAnswer": "1/2",
+      "solutionVideoId": "NULL"
+    },
+    {
+      "lessonId": "1",
+      "difficulty": "medium",
+      "question": "If you eat 1/3 of a pizza, how much is left?",
+      "correctAnswer": "2/3",
+      "solutionVideoId": "NULL"
+    },
+    {
+      "lessonId": "1",
+      "difficulty": "medium",
+      "question": "What fraction is 50%?",
+      "correctAnswer": "1/2",
+      "solutionVideoId": "NULL"
+    },
+    {
+      "lessonId": "1",
+      "difficulty": "challenging",
+      "question": "Which fractions are equivalent: 2/3 and ?",
+      "correctAnswer": "4/6",
+      "solutionVideoId": "NULL"
+    },
+    {
+      "lessonId": "1",
+      "difficulty": "challenging",
+      "question": "Order these fractions from smallest to largest: 1/2, 1/3, 1/4",
+      "correctAnswer": "1/4, 1/3, 1/2",
+      "solutionVideoId": "NULL"
+    }
+  ],
+  "messages": [],
+  "stdout": "lessonId\tdifficulty\tquestion\tcorrectAnswer\tsolutionVideoId\n1\teasy\tWhat is 1/2 as a decimal?\t0.5\tNULL\n1\teasy\tWhat fraction is shown in the image?\t1/2\tNULL\n1\teasy\tWhich is larger: 1/3 or 1/4?\t1/3\tNULL\n1\teasy\tWhat is 2/4 in simplest form?\t1/2\tNULL\n1\teasy\tHow many quarters make a whole?\t4\tNULL\n1\tmedium\tWhat is 3/6 in simplest form?\t1/2\tNULL\n1\tmedium\tIf you eat 1/3 of a pizza, how much is left?\t2/3\tNULL\n1\tmedium\tWhat fraction is 50%?\t1/2\tNULL\n1\tchallenging\tWhich fractions are equivalent: 2/3 and ?\t4/6\tNULL\n1\tchallenging\tOrder these fractions from smallest to largest: 1/2, 1/3, 1/4\t1/4, 1/3, 1/2\tNULL\n",
+  "stderr": "",
+  "execution_time_ms": 1682
+}

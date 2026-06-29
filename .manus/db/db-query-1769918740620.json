@@ -1,0 +1,40 @@
+{
+  "query": "SELECT u.id, u.email, u.role, tp.status FROM users u LEFT JOIN teacherProfiles tp ON u.id = tp.userId WHERE u.role = 'teacher' LIMIT 5;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT u.id, u.email, u.role, tp.status FROM users u LEFT JOIN teacherProfiles tp ON u.id = tp.userId WHERE u.role = 'teacher' LIMIT 5;",
+  "rows": [
+    {
+      "id": "330003",
+      "email": "teacher1-1768444691172@test.com",
+      "role": "teacher",
+      "status": "approved"
+    },
+    {
+      "id": "330004",
+      "email": "teacher2-1768444692594@test.com",
+      "role": "teacher",
+      "status": "approved"
+    },
+    {
+      "id": "330006",
+      "email": "teacher1-1768444730890@test.com",
+      "role": "teacher",
+      "status": "approved"
+    },
+    {
+      "id": "330007",
+      "email": "teacher2-1768444732305@test.com",
+      "role": "teacher",
+      "status": "approved"
+    },
+    {
+      "id": "330009",
+      "email": "teacher1-1768444773017@test.com",
+      "role": "teacher",
+      "status": "approved"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\temail\trole\tstatus\n330003\tteacher1-1768444691172@test.com\tteacher\tapproved\n330004\tteacher2-1768444692594@test.com\tteacher\tapproved\n330006\tteacher1-1768444730890@test.com\tteacher\tapproved\n330007\tteacher2-1768444732305@test.com\tteacher\tapproved\n330009\tteacher1-1768444773017@test.com\tteacher\tapproved\n",
+  "stderr": "",
+  "execution_time_ms": 2033
+}

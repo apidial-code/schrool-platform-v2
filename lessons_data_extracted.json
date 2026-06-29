@@ -1,0 +1,33 @@
+{
+  "lessons": [
+    {
+      "id": 1,
+      "title": "What is a Fraction?",
+      "totalQuestions": 30,
+      "easyQuestions": 10,
+      "mediumQuestions": 10,
+      "challengingQuestions": 10,
+      "status": "Ready for reformatting"
+    },
+    {
+      "id": 2,
+      "title": "Equivalent Fractions",
+      "totalQuestions": 30,
+      "easyQuestions": 10,
+      "mediumQuestions": 10,
+      "challengingQuestions": 10,
+      "status": "Ready for reformatting"
+    },
+    {
+      "id": 3,
+      "title": "Addition and Subtraction of Fractions",
+      "totalQuestions": 30,
+      "easyQuestions": 10,
+      "mediumQuestions": 10,
+      "challengingQuestions": 10,
+      "status": "Ready for reformatting"
+    }
+  ],
+  "totalQuestions": 90,
+  "nextStep": "Waiting for video URLs from user"
+}

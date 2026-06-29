@@ -1,0 +1,125 @@
+{
+  "query": "SELECT id, question, difficulty FROM exercises WHERE lessonId = 1 ORDER BY difficulty, id;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT id, question, difficulty FROM exercises WHERE lessonId = 1 ORDER BY difficulty, id;",
+  "rows": [
+    {
+      "id": "60660",
+      "question": "What fraction of this figure is shaded?",
+      "difficulty": "easy"
+    },
+    {
+      "id": "60661",
+      "question": "What fraction has been shaded in this figure?",
+      "difficulty": "easy"
+    },
+    {
+      "id": "60662",
+      "question": "What fraction is shaded in this figure?",
+      "difficulty": "easy"
+    },
+    {
+      "id": "60663",
+      "question": "What Fraction has been shaded in this figure?",
+      "difficulty": "easy"
+    },
+    {
+      "id": "60664",
+      "question": "What fraction of this figure has been shaded in?",
+      "difficulty": "easy"
+    },
+    {
+      "id": "60667",
+      "question": "What fraction of this diagram has been shaded?",
+      "difficulty": "easy"
+    },
+    {
+      "id": "60670",
+      "question": "Convert 7/2 into a whole or mixed numeral.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "60671",
+      "question": "Change 12/5 to a whole or mixed numeral.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "60672",
+      "question": "Turn 19/7 into a mixed numeral.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "60673",
+      "question": "Turn 23/6 to a whole numeral or proper fraction.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "60674",
+      "question": "Convert 35/4 into a whole or a mixed numeral.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "60675",
+      "question": "Rewrite 17/5 as a whole or mixed numeral.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "60676",
+      "question": "Turn 13/10 into a whole or mixed numeral.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "60677",
+      "question": "Change 2 1/6 into an improper fraction.",
+      "difficulty": "challenging"
+    },
+    {
+      "id": "60678",
+      "question": "Convert 3 2/5 into an improper fraction.",
+      "difficulty": "challenging"
+    },
+    {
+      "id": "60679",
+      "question": "Turn 5 1/7 into an improper fraction.",
+      "difficulty": "challenging"
+    },
+    {
+      "id": "60680",
+      "question": "Make 12 1/8 an improper fraction.",
+      "difficulty": "challenging"
+    },
+    {
+      "id": "60681",
+      "question": "Express 4 3/10 as an improper fraction.",
+      "difficulty": "challenging"
+    },
+    {
+      "id": "60682",
+      "question": "Change 16 1/31 to an improper fraction.",
+      "difficulty": "challenging"
+    },
+    {
+      "id": "60683",
+      "question": "Change 13 1/13 into an improper fraction.",
+      "difficulty": "challenging"
+    },
+    {
+      "id": "60684",
+      "question": "Express 10 3/8 as an improper fraction.",
+      "difficulty": "challenging"
+    },
+    {
+      "id": "60685",
+      "question": "Convert 8 5/6 into an improper fraction.",
+      "difficulty": "challenging"
+    },
+    {
+      "id": "60686",
+      "question": "Convert 9 9/15 into an improper fraction.",
+      "difficulty": "challenging"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tquestion\tdifficulty\n60660\tWhat fraction of this figure is shaded?\teasy\n60661\tWhat fraction has been shaded in this figure?\teasy\n60662\tWhat fraction is shaded in this figure?\teasy\n60663\tWhat Fraction has been shaded in this figure?\teasy\n60664\tWhat fraction of this figure has been shaded in?\teasy\n60667\tWhat fraction of this diagram has been shaded?\teasy\n60670\tConvert 7/2 into a whole or mixed numeral.\tmedium\n60671\tChange 12/5 to a whole or mixed numeral.\tmedium\n60672\tTurn 19/7 into a mixed numeral.\tmedium\n60673\tTurn 23/6 to a whole numeral or proper fraction.\tmedium\n60674\tConvert 35/4 into a whole or a mixed numeral.\tmedium\n60675\tRewrite 17/5 as a whole or mixed numeral.\tmedium\n60676\tTurn 13/10 into a whole or mixed numeral.\tmedium\n60677\tChange 2 1/6 into an improper fraction.\tchallenging\n60678\tConvert 3 2/5 into an improper fraction.\tchallenging\n60679\tTurn 5 1/7 into an improper fraction.\tchallenging\n60680\tMake 12 1/8 an improper fraction.\tchallenging\n60681\tExpress 4 3/10 as an improper fraction.\tchallenging\n60682\tChange 16 1/31 to an improper fraction.\tchallenging\n60683\tChange 13 1/13 into an improper fraction.\tchallenging\n60684\tExpress 10 3/8 as an improper fraction.\tchallenging\n60685\tConvert 8 5/6 into an improper fraction.\tchallenging\n60686\tConvert 9 9/15 into an improper fraction.\tchallenging\n",
+  "stderr": "",
+  "execution_time_ms": 2222
+}

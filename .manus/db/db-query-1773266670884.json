@@ -1,0 +1,9 @@
+{
+  "query": "DELETE FROM exercises WHERE id IN (SELECT id FROM (SELECT id, ROW_NUMBER() OVER (PARTITION BY lessonId, question, difficulty ORDER BY id) as rn FROM exercises) AS ranked WHERE rn > 1);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute DELETE FROM exercises WHERE id IN (SELECT id FROM (SELECT id, ROW_NUMBER() OVER (PARTITION BY lessonId, question, difficulty ORDER BY id) as rn FROM exercises) AS ranked WHERE rn > 1);",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1616
+}

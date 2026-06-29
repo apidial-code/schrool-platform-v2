@@ -1,0 +1,40 @@
+{
+  "query": "SELECT question, difficulty, COUNT(*) as duplicate_count FROM exercises WHERE lessonId = 1 GROUP BY question, difficulty HAVING COUNT(*) > 1;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT question, difficulty, COUNT(*) as duplicate_count FROM exercises WHERE lessonId = 1 GROUP BY question, difficulty HAVING COUNT(*) > 1;",
+  "rows": [
+    {
+      "question": "Convert 7/2 into a whole or mixed numeral.",
+      "difficulty": "medium",
+      "duplicate_count": "2"
+    },
+    {
+      "question": "What fraction is shaded in this figure?",
+      "difficulty": "easy",
+      "duplicate_count": "3"
+    },
+    {
+      "question": "Change 12/5 to a whole or mixed numeral.",
+      "difficulty": "medium",
+      "duplicate_count": "2"
+    },
+    {
+      "question": "What fraction of this figure is shaded?",
+      "difficulty": "easy",
+      "duplicate_count": "2"
+    },
+    {
+      "question": "Turn 19/7 into a mixed numeral.",
+      "difficulty": "medium",
+      "duplicate_count": "2"
+    },
+    {
+      "question": "What fraction of this diagram has been shaded?",
+      "difficulty": "easy",
+      "duplicate_count": "2"
+    }
+  ],
+  "messages": [],
+  "stdout": "question\tdifficulty\tduplicate_count\nConvert 7/2 into a whole or mixed numeral.\tmedium\t2\nWhat fraction is shaded in this figure?\teasy\t3\nChange 12/5 to a whole or mixed numeral.\tmedium\t2\nWhat fraction of this figure is shaded?\teasy\t2\nTurn 19/7 into a mixed numeral.\tmedium\t2\nWhat fraction of this diagram has been shaded?\teasy\t2\n",
+  "stderr": "",
+  "execution_time_ms": 1680
+}

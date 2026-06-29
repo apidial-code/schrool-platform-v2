@@ -1,0 +1,13 @@
+{
+  "query": "\n-- First, create a user account for the tutor\nINSERT INTO users (email, name, role, emailVerified, createdAt, updatedAt) \nVALUES ('sarah.mitchell@schrool.com', 'Sarah Mitchell', 'teacher', 1, NOW(), NOW());\n\n-- Get the newly created user ID\nSELECT LAST_INSERT_ID() as userId;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute \n-- First, create a user account for the tutor\nINSERT INTO users (email, name, role, emailVerified, createdAt, updatedAt) \nVALUES ('sarah.mitchell@schrool.com', 'Sarah Mitchell', 'teacher', 1, NOW(), NOW());\n\n-- Get the newly created user ID\nSELECT LAST_INSERT_ID() as userId;\n",
+  "rows": [
+    {
+      "userId": "1920001"
+    }
+  ],
+  "messages": [],
+  "stdout": "userId\n1920001\n",
+  "stderr": "",
+  "execution_time_ms": 1854
+}

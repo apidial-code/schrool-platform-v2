@@ -1,0 +1,80 @@
+{
+  "query": "SELECT id, title, description, category, orderIndex FROM lessons ORDER BY orderIndex LIMIT 10;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT id, title, description, category, orderIndex FROM lessons ORDER BY orderIndex LIMIT 10;",
+  "rows": [
+    {
+      "id": "60007",
+      "title": "Test Lesson",
+      "description": "Test Description",
+      "category": "Test",
+      "orderIndex": "1"
+    },
+    {
+      "id": "60008",
+      "title": "Test Lesson",
+      "description": "Test Description",
+      "category": "Test",
+      "orderIndex": "1"
+    },
+    {
+      "id": "60003",
+      "title": "Test Lesson",
+      "description": "Test Description",
+      "category": "Test",
+      "orderIndex": "1"
+    },
+    {
+      "id": "60006",
+      "title": "Test Lesson",
+      "description": "Test Description",
+      "category": "Test",
+      "orderIndex": "1"
+    },
+    {
+      "id": "60005",
+      "title": "Test Lesson",
+      "description": "Test Description",
+      "category": "Test",
+      "orderIndex": "1"
+    },
+    {
+      "id": "60004",
+      "title": "Test Lesson",
+      "description": "Test Description",
+      "category": "Test",
+      "orderIndex": "1"
+    },
+    {
+      "id": "1",
+      "title": "What is a Fraction?",
+      "description": "Learn the fundamental concepts of fractions and their visual representations.",
+      "category": "Fractions",
+      "orderIndex": "1"
+    },
+    {
+      "id": "60002",
+      "title": "Test Lesson",
+      "description": "Test Description",
+      "category": "Test",
+      "orderIndex": "1"
+    },
+    {
+      "id": "60001",
+      "title": "Test Lesson",
+      "description": "Test Description",
+      "category": "Test",
+      "orderIndex": "1"
+    },
+    {
+      "id": "60009",
+      "title": "Test Lesson",
+      "description": "Test Description",
+      "category": "Test",
+      "orderIndex": "1"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\tdescription\tcategory\torderIndex\n60007\tTest Lesson\tTest Description\tTest\t1\n60008\tTest Lesson\tTest Description\tTest\t1\n60003\tTest Lesson\tTest Description\tTest\t1\n60006\tTest Lesson\tTest Description\tTest\t1\n60005\tTest Lesson\tTest Description\tTest\t1\n60004\tTest Lesson\tTest Description\tTest\t1\n1\tWhat is a Fraction?\tLearn the fundamental concepts of fractions and their visual representations.\tFractions\t1\n60002\tTest Lesson\tTest Description\tTest\t1\n60001\tTest Lesson\tTest Description\tTest\t1\n60009\tTest Lesson\tTest Description\tTest\t1\n",
+  "stderr": "",
+  "execution_time_ms": 1748
+}

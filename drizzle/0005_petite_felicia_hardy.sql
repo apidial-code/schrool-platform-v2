@@ -1,0 +1,1 @@
+ALTER TABLE `users` ADD `roleSelected` int DEFAULT 0 NOT NULL;

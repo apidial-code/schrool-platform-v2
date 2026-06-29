@@ -1,0 +1,50 @@
+{
+  "query": "SELECT id, studentName, tier, paymentStatus, assignedTeacherId, enrolledAt FROM enrollments ORDER BY id DESC LIMIT 5;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT id, studentName, tier, paymentStatus, assignedTeacherId, enrolledAt FROM enrollments ORDER BY id DESC LIMIT 5;",
+  "rows": [
+    {
+      "id": "360002",
+      "studentName": "Joe Pidial",
+      "tier": "standard",
+      "paymentStatus": "pending",
+      "assignedTeacherId": "NULL",
+      "enrolledAt": "2026-03-14 15:16:20"
+    },
+    {
+      "id": "360001",
+      "studentName": "Joe Pidial",
+      "tier": "standard",
+      "paymentStatus": "pending",
+      "assignedTeacherId": "NULL",
+      "enrolledAt": "2026-03-14 15:13:31"
+    },
+    {
+      "id": "330001",
+      "studentName": "Joe Pidial",
+      "tier": "standard",
+      "paymentStatus": "pending",
+      "assignedTeacherId": "NULL",
+      "enrolledAt": "2026-03-14 14:51:30"
+    },
+    {
+      "id": "300003",
+      "studentName": "Alice Student",
+      "tier": "elite",
+      "paymentStatus": "paid",
+      "assignedTeacherId": "1440001",
+      "enrolledAt": "2026-02-01 04:06:29"
+    },
+    {
+      "id": "270001",
+      "studentName": "Edward Pidial",
+      "tier": "elite",
+      "paymentStatus": "paid",
+      "assignedTeacherId": "330003",
+      "enrolledAt": "2026-01-27 23:32:04"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tstudentName\ttier\tpaymentStatus\tassignedTeacherId\tenrolledAt\n360002\tJoe Pidial\tstandard\tpending\tNULL\t2026-03-14 15:16:20\n360001\tJoe Pidial\tstandard\tpending\tNULL\t2026-03-14 15:13:31\n330001\tJoe Pidial\tstandard\tpending\tNULL\t2026-03-14 14:51:30\n300003\tAlice Student\telite\tpaid\t1440001\t2026-02-01 04:06:29\n270001\tEdward Pidial\telite\tpaid\t330003\t2026-01-27 23:32:04\n",
+  "stderr": "",
+  "execution_time_ms": 1546
+}

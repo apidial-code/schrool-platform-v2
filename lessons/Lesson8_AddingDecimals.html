@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adding Decimals - SCHROOL Math</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Aptos', 'Aptos (Body)', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            width: 100%;
+            padding: 40px;
+            min-height: 600px;
+        }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { color: #2563eb; font-size: 2.5em; margin-bottom: 10px; }
+        .header .lesson-title { color: #64748b; font-size: 1.2em; }
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2563eb, #1d4ed8);
+            transition: width 0.3s ease;
+        }
+        .level-selector {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .level-btn {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+        .level-btn.active {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            border-color: #2563eb;
+        }
+        .level-btn.locked {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .level-btn.completed {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border-color: #10b981;
+        }
+        .question-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .question-number { font-size: 1.1em; color: #475569; }
+        .difficulty-badge {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+        .difficulty-easy { background: #dcfce7; color: #166534; }
+        .difficulty-medium { background: #fef3c7; color: #92400e; }
+        .difficulty-challenging { background: #fee2e2; color: #991b1b; }
+        .question-text {
+            font-size: 1.8em;
+            text-align: center;
+            margin: 30px 0;
+            color: #1e293b;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            will-change: contents;
+        }
+        .question-text.rendering {
+            opacity: 0;
+        }
+        .question-text.rendered {
+            opacity: 1;
+            transition: opacity 0.2s ease;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 30px 0;
+            min-height: 475px;
+        }.option {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+            text-align: center;
+            font-size: 1.1em;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            will-change: background-color, border-color;
+        }
+        .option.rendering {
+            opacity: 0;
+        }
+        .option.rendered {
+            opacity: 1;
+            transition: opacity 0.2s ease;
+        }
+        .option:hover {
+            border-color: #2563eb;
+            background: #eff6ff;
+            transform: translateX(5px);
+        }
+        .option.selected {
+            border-color: #2563eb; !important;
+            background: #dbeafe; !important;
+            border-width: 3px; !important;
+        }
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+        }
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #475569;
+        }
+        .btn-secondary:hover { background: #e2e8f0; }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        .submit-btn {
+            width: 100%;
+            margin-top: 20px;
+        }
+        .results {
+            text-align: center;
+            padding: 40px;
+        }
+        .results h2 {
+            color: #2563eb;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        .score {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .score.pass { color: #10b981; }
+        .score.fail { color: #ef4444; }
+        .results-message {
+            font-size: 1.3em;
+            color: #64748b;
+            margin: 20px 0;
+        }
+        .no-video-notice {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 0.85em;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .video-btn-wrapper {
+            flex: 1;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            animation: fadeIn 0.3s;
+        }
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            position: relative;
+            width: 90%;
+            max-width: 1000px;
+            background: #1e293b;
+            border-radius: 15px;
+            padding: 20px;
+            animation: slideIn 0.3s;
+        }
+        .modal-close {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            z-index: 1001;
+        }
+        .modal-close:hover {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 10px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Adding Decimals</h1>
+            <div class="lesson-title"><span id="dynamic-lesson-title">Adding Decimals</span></div>
+        </div>
+        
+        <div class="level-selector" id="levelSelector">
+            <button class="level-btn active" onclick="selectLevel('easy')" id="btn-easy">
+                Easy (Q1-10)
+            </button>
+            <button class="level-btn locked" onclick="selectLevel('medium')" id="btn-medium">
+                🔒 Medium (Q11-20)
+            </button>
+            <button class="level-btn locked" onclick="selectLevel('challenging')" id="btn-challenging">
+                🔒 Challenging (Q21-30)
+            </button>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+        <div id="exerciseContent"></div>
+    </div>
+    
+    <!-- Video Modal -->
+    <div id="videoModal" class="modal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="video-container">
+                <iframe id="videoPlayer" src="" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script>
+        const exerciseData = {"lessonTitle":"Adding Decimals","totalQuestions":30,"questions":[{"id":1,"difficulty":"easy","question":"0.2 + 0.3","correctAnswer":"0.5","options":["0.5","0.3","0.4","0.6","0.7"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/ca97d743-6a6d-4973-9ba9-b280a51704d8","solutionVideoId":"ca97d743-6a6d-4973-9ba9-b280a51704d8"},{"id":2,"difficulty":"easy","question":"0.8 + 0.5","correctAnswer":"1.3","options":["0.31","1.3","13","0.3","0.13"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/e5b9c1de-0ecf-4776-b673-cc6116be1664","solutionVideoId":"e5b9c1de-0ecf-4776-b673-cc6116be1664"},{"id":3,"difficulty":"easy","question":"4.2 + 6.3","correctAnswer":"10.5","options":["1.5","0.15","10.5","0.015","1.05"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/6416ff44-11c5-433b-8445-96420ee0f0e3","solutionVideoId":"6416ff44-11c5-433b-8445-96420ee0f0e3"},{"id":4,"difficulty":"easy","question":"4.1 + 5","correctAnswer":"9.1","options":["6.8","9.1","6.7","7.8","7.5"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/48e20d85-e752-42f5-8952-a735695b73e7","solutionVideoId":"48e20d85-e752-42f5-8952-a735695b73e7"},{"id":5,"difficulty":"easy","question":"3 + 6.1","correctAnswer":"9.1","options":["9.5","8.8","9.3","9.1","9.8"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/00bea2d2-b04e-482c-aa3d-b55f2cf4ce6c","solutionVideoId":"00bea2d2-b04e-482c-aa3d-b55f2cf4ce6c"},{"id":6,"difficulty":"easy","question":"7.0 + 8.9","correctAnswer":"15.9","options":["8.8","9.3","9.5","15.9","9.8"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/3e4c02fe-e0fc-4d7e-bfad-c00cd112a82a","solutionVideoId":"3e4c02fe-e0fc-4d7e-bfad-c00cd112a82a"},{"id":7,"difficulty":"easy","question":"16.5 + 2.8","correctAnswer":"19.3","options":["15.7","19.3","14.8","13.9","15.9"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/5afe3988-f7e4-4ec0-984d-ae63e07aed2d","solutionVideoId":"5afe3988-f7e4-4ec0-984d-ae63e07aed2d"},{"id":8,"difficulty":"easy","question":"5.9 + 2.8","correctAnswer":"8.7","options":["7.7","6.1","9.1","8.7","7.8"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/78393b3f-b4b4-45d3-aff2-eef50b464a63","solutionVideoId":"78393b3f-b4b4-45d3-aff2-eef50b464a63"},{"id":9,"difficulty":"easy","question":"9.5 + 8.7 + 6.3","correctAnswer":"24.5","options":["11.13","23.4","24.5","20.71","21.8"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/82640322-f5e3-4221-86b8-896384522d85","solutionVideoId":"82640322-f5e3-4221-86b8-896384522d85"},{"id":10,"difficulty":"easy","question":"2.5 + 7.3 + 8.9","correctAnswer":"18.7","options":["20.1","14.8","23.8","18.7","19.8"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/ac2981e3-d4ab-411c-b12c-1190b48e1a07","solutionVideoId":"ac2981e3-d4ab-411c-b12c-1190b48e1a07"},{"id":11,"difficulty":"medium","question":"9.7 + 5.4 + 7.8","correctAnswer":"22.9","options":["22.9","19.9","19.8","20.1","15.8"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/93d24e8e-973a-47d9-96b1-b7cf3dc1b168","solutionVideoId":"93d24e8e-973a-47d9-96b1-b7cf3dc1b168"},{"id":12,"difficulty":"medium","question":"Add together: 1.8 + 9.56 + 11.6","correctAnswer":"22.96","options":["17.9","18.9","19.8","21.9","22.96"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/1e9ca26f-61c0-42eb-8f8c-ef9ade029e54","solutionVideoId":"1e9ca26f-61c0-42eb-8f8c-ef9ade029e54"},{"id":13,"difficulty":"medium","question":"the total of 7.8 + 3.4 + 9.4","correctAnswer":"20.6","options":["20.6","21.9","17.8","18.9","14.91"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/31009b24-09f8-4875-9e78-7e0445836191","solutionVideoId":"31009b24-09f8-4875-9e78-7e0445836191"},{"id":14,"difficulty":"medium","question":"the sum of 4.2 + 5.3 + 8.1","correctAnswer":"17.6","options":["19.81","16.5","19.8","20.6","17.6"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/848cfa31-3ebd-4f22-b3c1-39f332463f22","solutionVideoId":"848cfa31-3ebd-4f22-b3c1-39f332463f22"},{"id":15,"difficulty":"medium","question":"the total of 3.8 + 2.7 + 5.6 + 3.8","correctAnswer":"15.9","options":["15.9","15.6","17.9","14.8","7.8"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/ca802800-7cd6-4737-b3a9-8f0e1f13c649","solutionVideoId":"ca802800-7cd6-4737-b3a9-8f0e1f13c649"},{"id":16,"difficulty":"medium","question":"7.3 + 8.2 + 9.4","correctAnswer":"24.9","options":["18.9","24.9","19.9","14.8","19.8"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/54e31c97-ab3a-4373-8e2d-98308e52d571","solutionVideoId":"54e31c97-ab3a-4373-8e2d-98308e52d571"},{"id":17,"difficulty":"medium","question":"2.8 + 3.5 + 4.8","correctAnswer":"11.1","options":["22.8","14.8","11.1","9.8","23.6"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/4fecc603-7d03-4fba-b085-817b247f5455","solutionVideoId":"4fecc603-7d03-4fba-b085-817b247f5455"},{"id":18,"difficulty":"medium","question":"Add together: 4.2 + 2.8 + 3.2","correctAnswer":"10.2","options":["9.8","12.6","10.2","7.9","13.4"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/5abe56ff-3b6a-4c1b-a257-6cddf3a211f7","solutionVideoId":"5abe56ff-3b6a-4c1b-a257-6cddf3a211f7"},{"id":19,"difficulty":"medium","question":"5.8 + 5.2 + 4.9","correctAnswer":"15.9","options":["18.4","14.7","17.6","15.7","15.9"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/f1b7cb56-8699-4331-a4ee-e605d39bd4b9","solutionVideoId":"f1b7cb56-8699-4331-a4ee-e605d39bd4b9"},{"id":20,"difficulty":"medium","question":"4.3 + 9.1 + 8.5","correctAnswer":"21.9","options":["17.8","18.7","13.6","21.9","18.9"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/cbba13ed-b486-4c98-9a1e-ce9e00718faf","solutionVideoId":"cbba13ed-b486-4c98-9a1e-ce9e00718faf"},{"id":21,"difficulty":"challenging","question":"Add together 11.7, 14.8 and 32.9","correctAnswer":"59.4","options":["54.5","59.4","55.8","57.8","58.9"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/5ed593cc-84ac-425a-a7b7-c14a6adb458b","solutionVideoId":"5ed593cc-84ac-425a-a7b7-c14a6adb458b"},{"id":22,"difficulty":"challenging","question":"Add: 7.5 + 8.3 + 2.6 + 9.5","correctAnswer":"27.9","options":["16.8","25.9","57.8","27.9","61.1"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/72890daa-9826-4b69-8c55-4eb02c32f202","solutionVideoId":"72890daa-9826-4b69-8c55-4eb02c32f202"},{"id":23,"difficulty":"challenging","question":"8.6 + 4.9 + 3.5 + 1.4","correctAnswer":"18.4","options":["15.8","17.5","14.5","23.4","18.4"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/33db0a1f-f85b-440a-a8cf-67994f8daee2","solutionVideoId":"33db0a1f-f85b-440a-a8cf-67994f8daee2"},{"id":24,"difficulty":"challenging","question":"What do we get when we add 5.8, 3.6, 2.6 and 1.8 together","correctAnswer":"13.8","options":["18.8","13.8","11.9","12.8","17.1"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/aa778848-6b76-40d8-b1a9-92b336cac63b","solutionVideoId":"aa778848-6b76-40d8-b1a9-92b336cac63b"},{"id":25,"difficulty":"challenging","question":"Calculate: 12.8 + 15.9 + 11.5 + 71.89","correctAnswer":"112.09","options":["118.9","112.09","110.09","113.09","111.09"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/12464c91-0fe5-4af8-86a5-10ce05326d76","solutionVideoId":"12464c91-0fe5-4af8-86a5-10ce05326d76"},{"id":26,"difficulty":"challenging","question":"Add together: 14.25 + 62.891 + 45.92","correctAnswer":"123.061","options":["114.081","111.861","113.071","123.061","112.861"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/428baa04-b3f7-4448-b9d2-20e7116a21fd","solutionVideoId":"428baa04-b3f7-4448-b9d2-20e7116a21fd"},{"id":27,"difficulty":"challenging","question":"23.18 + 42.313 + 71.82","correctAnswer":"137.313","options":["137.823","137.313","110.713","91.813","90.713"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/3319db65-eba3-4445-892c-0e6000416b82","solutionVideoId":"3319db65-eba3-4445-892c-0e6000416b82"},{"id":28,"difficulty":"challenging","question":"What do you get when you add the following: 53.78 + 71.82 + 93.675","correctAnswer":"219.275","options":["219.275","182.525","192.255","281.525","912.525"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/5efc263e-4943-422f-b0c7-6e38d3252cf8","solutionVideoId":"5efc263e-4943-422f-b0c7-6e38d3252cf8"},{"id":29,"difficulty":"challenging","question":"81.57 + 92.732 + 35.101 + 34.828","correctAnswer":"244.231","options":["244.321","424.231","442.231","424.321","244.231"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/db25f9d1-cc29-4fb6-89aa-9398274d8a4a","solutionVideoId":"db25f9d1-cc29-4fb6-89aa-9398274d8a4a"},{"id":30,"difficulty":"challenging","question":"Add together the following: 72.818, 91.484, 101.82, 32.87","correctAnswer":"298.992","options":["289.992","298.992","424.321","892.992","829.992"],"videoUrl":"https://iframe.mediadelivery.net/embed/360729/f376cef6-0078-475b-953b-8e4196502462","solutionVideoId":"f376cef6-0078-475b-953b-8e4196502462"}],"description":"Master the art of adding decimal numbers! This comprehensive lesson will teach you the essential techniques for adding decimals, including aligning decimal points, adding whole numbers and decimals, and working with different decimal places. You'll learn systematic methods and apply them to real-world problems."};
+        
+        let currentLevel = 'easy';
+        let currentQuestion = 0;
+        let answers = {};
+        let levelStatus = {
+            easy: { unlocked: true, completed: false, score: 0 },
+            medium: { unlocked: false, completed: false, score: 0 },
+            challenging: { unlocked: false, completed: false, score: 0 }
+        };
+
+        function getLevelQuestions(level) {
+            return exerciseData.questions.filter(q => q.difficulty === level);
+        }
+
+        function selectLevel(level) {
+            if (!levelStatus[level].unlocked) return;
+            currentLevel = level;
+            currentQuestion = 0;
+            answers = {};
+            updateLevelButtons();
+            renderQuestion();
+        }
+
+        function updateLevelButtons() {
+            ['easy', 'medium', 'challenging'].forEach(level => {
+                const btn = document.getElementById('btn-' + level);
+                btn.className = 'level-btn';
+                if (levelStatus[level].completed) {
+                    btn.className += ' completed';
+                    btn.innerHTML = level.charAt(0).toUpperCase() + level.slice(1) + ' ✓';
+                } else if (levelStatus[level].unlocked) {
+                    if (level === currentLevel) {
+                        btn.className += ' active';
+                    }
+                    const ranges = { easy: '(Q1-10)', medium: '(Q11-20)', challenging: '(Q21-30)' };
+                    btn.innerHTML = level.charAt(0).toUpperCase() + level.slice(1) + ' ' + ranges[level];
+                } else {
+                    btn.className += ' locked';
+                    const ranges = { easy: '(Q1-10)', medium: '(Q11-20)', challenging: '(Q21-30)' };
+                    btn.innerHTML = '🔒 ' + level.charAt(0).toUpperCase() + level.slice(1) + ' ' + ranges[level];
+                }
+            });
+        }
+
+        function renderQuestion() {
+            const questions = getLevelQuestions(currentLevel);
+            const question = questions[currentQuestion];
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            const hasVideo = question.videoUrl !== null;
+            const videoButton = hasVideo ? 
+                '<div class="video-btn-wrapper"><button class="btn btn-primary" onclick="showSolution()">📺 Show Solution</button></div>' :
+                '<div class="video-btn-wrapper"><div class="no-video-notice">⚠️ No solution video available</div></div>';
+            
+            let optionsHtml = '';
+            for (let i = 0; i < question.options.length; i++) {
+                const option = question.options[i];
+                const isSelected = answers[currentQuestion] === option;
+                const selectedClass = isSelected ? ' selected' : '';
+                optionsHtml += '<div class="option' + selectedClass + '" onclick="selectAnswer(' + i + ')" id="opt-' + i + '">\\[' + option + '\\]</div>';
+            }
+            
+            const content = `
+                <div class="question-info">
+                    <div class="question-number">Question ${currentQuestion + 1} of ${questions.length}</div>
+                    <div class="difficulty-badge difficulty-${question.difficulty}">${question.difficulty}</div>
+                </div>
+                <div class="question-text" id="questionText">\\[${question.question}\\]</div>
+                <div class="options" id="options">
+                    ${optionsHtml}
+                </div>
+                <div class="controls">
+                    <button class="btn btn-secondary" onclick="previousQuestion()" ${currentQuestion === 0 ? 'disabled' : ''}>
+                        ← Previous
+                    </button>
+                    ${videoButton}
+                    <button class="btn btn-success" onclick="nextQuestion()" ${currentQuestion === questions.length - 1 ? 'disabled' : ''}>
+                        Next →
+                    </button>
+                </div>
+                <button class="btn btn-success submit-btn" onclick="submitLevel()">
+                    ✓ Submit ${currentLevel.charAt(0).toUpperCase() + currentLevel.slice(1)} Level
+                </button>
+            `;
+            document.getElementById('exerciseContent').innerHTML = content;
+            
+            // Add rendering class to hide content
+            const questionEl = document.getElementById('questionText');
+            const optionEls = document.querySelectorAll('.option');
+            
+            if (questionEl) questionEl.classList.add('rendering');
+            optionEls.forEach(el => el.classList.add('rendering'));
+            
+            // Render math after DOM update
+            setTimeout(function() {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        {left: '\\[', right: '\\]', display: true},
+                        {left: '\\(', right: '\\)', display: false}
+                    ],
+                    throwOnError: false
+                });
+                
+                // Show content after rendering
+                setTimeout(function() {
+                    if (questionEl) {
+                        questionEl.classList.remove('rendering');
+                        questionEl.classList.add('rendered');
+                    }
+                    optionEls.forEach(el => {
+                        el.classList.remove('rendering');
+                        el.classList.add('rendered');
+                    });
+                }, 50);
+            }, 10);
+        }
+
+        function selectAnswer(optionIndex) {
+            const questions = getLevelQuestions(currentLevel);
+            const question = questions[currentQuestion];
+            answers[currentQuestion] = question.options[optionIndex];
+            
+            // Update highlighting immediately without full re-render
+            const allOptions = document.querySelectorAll('.option');
+            allOptions.forEach((opt, idx) => {
+                if (idx === optionIndex) {
+                    opt.classList.add('selected');
+                } else {
+                    opt.classList.remove('selected');
+                }
+            });
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            const questions = getLevelQuestions(currentLevel);
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                renderQuestion();
+            }
+        }
+
+        function showSolution() {
+            const questions = getLevelQuestions(currentLevel);
+            const question = questions[currentQuestion];
+            if (question.videoUrl) {
+                document.getElementById('videoPlayer').src = question.videoUrl;
+                document.getElementById('videoModal').classList.add('active');
+            }
+        }
+
+        function closeModal(event) {
+            if (event && event.target !== event.currentTarget) return;
+            document.getElementById('videoModal').classList.remove('active');
+            document.getElementById('videoPlayer').src = '';
+        }
+
+        function submitLevel() {
+            const questions = getLevelQuestions(currentLevel);
+            let correct = 0;
+            questions.forEach((q, index) => {
+                if (answers[index] === q.correctAnswer) {
+                    correct++;
+                }
+            });
+            
+            const passed = correct >= 8;
+            levelStatus[currentLevel].score = correct;
+            levelStatus[currentLevel].completed = passed;
+            
+            if (passed) {
+                if (currentLevel === 'easy') {
+                    levelStatus.medium.unlocked = true;
+                } else if (currentLevel === 'medium') {
+                    levelStatus.challenging.unlocked = true;
+                }
+            }
+            
+            const nextLevel = currentLevel === 'easy' ? 'Medium' : (currentLevel === 'medium' ? 'Challenging' : '');
+            const percentage = (correct / questions.length) * 100;
+            
+            document.getElementById('exerciseContent').innerHTML = `
+                <div class="results">
+                    <h2>${passed ? '🎉 Congratulations!' : '📚 Keep Practicing!'}</h2>
+                    <div class="score ${passed ? 'pass' : 'fail'}">${correct}/${questions.length}</div>
+                    <div class="results-message">
+                        <p style="font-size: 1.5em; font-weight: bold; margin-bottom: 15px;">
+                            ${currentLevel.charAt(0).toUpperCase() + currentLevel.slice(1)} Level
+                        </p>
+                        <p>Correct Answers: ${correct}</p>
+                        <p>Percentage: ${percentage.toFixed(1)}%</p>
+                        <p style="margin-top: 20px; font-weight: bold; font-size: 1.2em;">
+                            ${passed ? 
+                                (nextLevel ? 'Great job! You may now try the ' + nextLevel + ' level.' : 'Excellent! You completed all levels!') : 
+                                "You need 8 correct answers to pass. You're nearly there, try again!"}
+                        </p>
+                    </div>
+                    <div style="display: flex; gap: 15px; margin-top: 30px; justify-content: center;">
+                        <button class="btn btn-secondary" onclick="retryLevel()" style="width: auto; padding: 15px 40px;">
+                            Try Again
+                        </button>
+                        ${passed && nextLevel ? '<button class="btn btn-primary" onclick="goToNextLevel()" style="width: auto; padding: 15px 40px;">Go to ' + nextLevel + ' Level →</button>' : ''}
+                    </div>
+                </div>
+            `;
+            updateLevelButtons();
+        }
+
+        function retryLevel() {
+            currentQuestion = 0;
+            answers = {};
+            renderQuestion();
+        }
+
+        function goToNextLevel() {
+            if (currentLevel === 'easy') {
+                selectLevel('medium');
+            } else if (currentLevel === 'medium') {
+                selectLevel('challenging');
+            }
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', function() {
+            renderQuestion();
+        });
+    </script>
+
+<script>
+// Update page title and subtitle from exerciseData
+document.addEventListener('DOMContentLoaded', function() {
+    if (typeof exerciseData !== 'undefined') {
+        const lessonTitle = exerciseData.lessonTitle || 'Math Exercise';
+        document.getElementById('page-title').textContent = lessonTitle + ' - 3 Level Exercise';
+        
+    // Update lesson title dynamically
+    const titleElem = document.getElementById('dynamic-lesson-title');
+    if (titleElem && typeof exerciseData !== 'undefined') {
+        titleElem.textContent = exerciseData.lessonTitle || 'Math Exercise';
+    }
+    
+        document.getElementById('lesson-subtitle').textContent = lessonTitle;
+    }
+});
+</script>
+</body>
+</html>

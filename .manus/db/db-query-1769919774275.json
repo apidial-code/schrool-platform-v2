@@ -1,0 +1,25 @@
+{
+  "query": "\n-- First, get the user IDs for all demo users\nSELECT id, email, role FROM users WHERE email IN ('student@schrool.com', 'parent@schrool.com', 'teacher@schrool.com', 'admin@schrool.com');\n\n-- Create magic links for each demo user (valid for 24 hours)\nINSERT INTO magicLinkTokens (token, userId, expiresAt, used, createdAt) \nSELECT \n  CONCAT('demo_', LOWER(role), '_', HEX(RAND())) as token,\n  id,\n  DATE_ADD(NOW(), INTERVAL 24 HOUR) as expiresAt,\n  0 as used,\n  NOW() as createdAt\nFROM users \nWHERE email IN ('student@schrool.com', 'parent@schrool.com', 'teacher@schrool.com', 'admin@schrool.com');\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute \n-- First, get the user IDs for all demo users\nSELECT id, email, role FROM users WHERE email IN ('student@schrool.com', 'parent@schrool.com', 'teacher@schrool.com', 'admin@schrool.com');\n\n-- Create magic links for each demo user (valid for 24 hours)\nINSERT INTO magicLinkTokens (token, userId, expiresAt, used, createdAt) \nSELECT \n  CONCAT('demo_', LOWER(role), '_', HEX(RAND())) as token,\n  id,\n  DATE_ADD(NOW(), INTERVAL 24 HOUR) as expiresAt,\n  0 as used,\n  NOW() as createdAt\nFROM users \nWHERE email IN ('student@schrool.com', 'parent@schrool.com', 'teacher@schrool.com', 'admin@schrool.com');\n",
+  "rows": [
+    {
+      "id": "2",
+      "email": "student@schrool.com",
+      "role": "student"
+    },
+    {
+      "id": "1410001",
+      "email": "parent@schrool.com",
+      "role": "parent"
+    },
+    {
+      "id": "1440001",
+      "email": "teacher@schrool.com",
+      "role": "teacher"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\temail\trole\n2\tstudent@schrool.com\tstudent\n1410001\tparent@schrool.com\tparent\n1440001\tteacher@schrool.com\tteacher\n",
+  "stderr": "",
+  "execution_time_ms": 2763
+}

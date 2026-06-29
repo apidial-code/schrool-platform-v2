@@ -1,0 +1,9 @@
+{
+  "query": "SELECT id, studentName, parentEmail, status, createdAt FROM enrollments WHERE studentName='Emma' ORDER BY createdAt DESC LIMIT 1; SELECT id, recipientEmail, subject, status, scheduledFor FROM emailQueue WHERE recipientEmail='sarah.johnson@test.com' ORDER BY scheduledFor;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT id, studentName, parentEmail, status, createdAt FROM enrollments WHERE studentName='Emma' ORDER BY createdAt DESC LIMIT 1; SELECT id, recipientEmail, subject, status, scheduledFor FROM emailQueue WHERE recipientEmail='sarah.johnson@test.com' ORDER BY scheduledFor;",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1873
+}

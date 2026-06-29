@@ -1,0 +1,1 @@
+ALTER TABLE `enrollments` MODIFY COLUMN `studentGrade` varchar(50);

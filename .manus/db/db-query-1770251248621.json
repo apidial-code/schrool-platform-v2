@@ -1,0 +1,125 @@
+{
+  "query": "SELECT l.id, l.title, COUNT(e.id) as exercise_count FROM lessons l LEFT JOIN exercises e ON l.id = e.lessonId GROUP BY l.id, l.title ORDER BY l.id;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT l.id, l.title, COUNT(e.id) as exercise_count FROM lessons l LEFT JOIN exercises e ON l.id = e.lessonId GROUP BY l.id, l.title ORDER BY l.id;",
+  "rows": [
+    {
+      "id": "1",
+      "title": "What is a Fraction?",
+      "exercise_count": "10"
+    },
+    {
+      "id": "2",
+      "title": "Equivalent Fractions",
+      "exercise_count": "30"
+    },
+    {
+      "id": "3",
+      "title": "Addition and Subtraction of Fractions",
+      "exercise_count": "30"
+    },
+    {
+      "id": "4",
+      "title": "Multiplication of Fractions",
+      "exercise_count": "30"
+    },
+    {
+      "id": "5",
+      "title": "Division of Fractions",
+      "exercise_count": "30"
+    },
+    {
+      "id": "6",
+      "title": "What is a Decimal?",
+      "exercise_count": "30"
+    },
+    {
+      "id": "7",
+      "title": "Adding Decimals",
+      "exercise_count": "30"
+    },
+    {
+      "id": "8",
+      "title": "Subtraction of Decimals",
+      "exercise_count": "30"
+    },
+    {
+      "id": "9",
+      "title": "Ordering Decimals",
+      "exercise_count": "30"
+    },
+    {
+      "id": "10",
+      "title": "Change Easy Fractions to Decimals",
+      "exercise_count": "30"
+    },
+    {
+      "id": "11",
+      "title": "Percentages are Special Fractions",
+      "exercise_count": "30"
+    },
+    {
+      "id": "12",
+      "title": "Directed Numbers",
+      "exercise_count": "30"
+    },
+    {
+      "id": "13",
+      "title": "Factors and Multiples",
+      "exercise_count": "30"
+    },
+    {
+      "id": "14",
+      "title": "Prime and Composite Numbers",
+      "exercise_count": "30"
+    },
+    {
+      "id": "15",
+      "title": "The Factor Tree",
+      "exercise_count": "30"
+    },
+    {
+      "id": "16",
+      "title": "Highest Common Factor",
+      "exercise_count": "30"
+    },
+    {
+      "id": "17",
+      "title": "Lowest Common Multiple",
+      "exercise_count": "30"
+    },
+    {
+      "id": "18",
+      "title": "HCF and LCM of Large Numbers",
+      "exercise_count": "30"
+    },
+    {
+      "id": "19",
+      "title": "Square and Cube Roots",
+      "exercise_count": "30"
+    },
+    {
+      "id": "20",
+      "title": "Multiplication by Two Digits",
+      "exercise_count": "30"
+    },
+    {
+      "id": "21",
+      "title": "Multiplication of Directed Numbers",
+      "exercise_count": "30"
+    },
+    {
+      "id": "22",
+      "title": "Combination of All Principles (BODMAS)",
+      "exercise_count": "30"
+    },
+    {
+      "id": "23",
+      "title": "The Number Line",
+      "exercise_count": "30"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\texercise_count\n1\tWhat is a Fraction?\t10\n2\tEquivalent Fractions\t30\n3\tAddition and Subtraction of Fractions\t30\n4\tMultiplication of Fractions\t30\n5\tDivision of Fractions\t30\n6\tWhat is a Decimal?\t30\n7\tAdding Decimals\t30\n8\tSubtraction of Decimals\t30\n9\tOrdering Decimals\t30\n10\tChange Easy Fractions to Decimals\t30\n11\tPercentages are Special Fractions\t30\n12\tDirected Numbers\t30\n13\tFactors and Multiples\t30\n14\tPrime and Composite Numbers\t30\n15\tThe Factor Tree\t30\n16\tHighest Common Factor\t30\n17\tLowest Common Multiple\t30\n18\tHCF and LCM of Large Numbers\t30\n19\tSquare and Cube Roots\t30\n20\tMultiplication by Two Digits\t30\n21\tMultiplication of Directed Numbers\t30\n22\tCombination of All Principles (BODMAS)\t30\n23\tThe Number Line\t30\n",
+  "stderr": "",
+  "execution_time_ms": 1680
+}

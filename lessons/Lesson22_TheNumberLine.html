@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 22: The Number Line</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f5; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 8px; margin-bottom: 30px; }
+        .header h1 { font-size: 28px; margin-bottom: 10px; }
+        .level-selector { display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .level-btn { padding: 12px 24px; border: 2px solid #ddd; background: white; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .level-btn.active { background: #667eea; color: white; border-color: #667eea; }
+        .level-btn.locked { opacity: 0.5; cursor: not-allowed; }
+        .progress-bar { width: 100%; height: 8px; background: #e0e0e0; border-radius: 4px; margin-bottom: 30px; overflow: hidden; }
+        .progress-fill { height: 100%; background: #667eea; transition: width 0.3s; }
+        .question-container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .question-text { font-size: 18px; margin-bottom: 25px; }
+        .options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 25px; }
+        .option { padding: 15px; border: 2px solid #e0e0e0; border-radius: 6px; cursor: pointer; }
+        .option:hover { border-color: #667eea; background: #f9f9ff; }
+        .option.selected { border-color: #667eea; background: #f0f4ff; }
+        .option.correct { border-color: #28a745; background: #d4edda; }
+        .option.incorrect { border-color: #dc3545; background: #f8d7da; }
+        .buttons { display: flex; gap: 12px; margin-top: 25px; }
+        .btn { padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-secondary { background: #28a745; color: white; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; align-items: center; justify-content: center; }
+        .modal.active { display: flex; }
+        .modal-content { background: white; border-radius: 8px; width: 90%; max-width: 800px; position: relative; }
+        .modal-close { position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 24px; cursor: pointer; }
+        .video-container { width: 100%; padding-bottom: 56.25%; position: relative; background: #000; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 The Number Line</h1>
+            <p>Master the number line through progressive exercises</p>
+        </div>
+        <div class="level-selector">
+            <button class="level-btn active" onclick="selectLevel('easy')">Easy (Q1-10)</button>
+            <button class="level-btn locked" onclick="selectLevel('medium')">🔒 Medium (Q11-20)</button>
+            <button class="level-btn locked" onclick="selectLevel('challenging')">🔒 Challenging (Q21-30)</button>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width: 0%"></div></div>
+        <div class="question-container" id="questionContainer"></div>
+    </div>
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div id="videoPlayer"></div>
+        </div>
+    </div>
+    <script>
+        const videoIds = {intro:"1546dfa1-03d9-477e-b4d0-9b703ac8fb0b",solutions:{1:"94be4b99-a4eb-4077-8d9d-1a7c3e9be64c",2:"4663bb61-da96-4b1c-a9be-3f865ca32c01",3:"2cd79a7f-60b5-4f3d-94e1-b1c593c43fef",4:"5eccc882-ec2b-4981-ad47-687849036cf3",5:"0117231f-3292-4ee4-b153-d66f92f0bc30",6:"67330f09-e20e-40c2-8f8e-5f758fff8e63",7:"253cb500-a134-4af1-b4a5-21dd9cb14db9",8:"8e618daf-415e-4827-a139-957fd1e3560f",9:"77af0724-5afd-43b2-835d-132e4eb8feef",10:"0e6c3700-9097-4d05-b9fa-7d3776f22249",11:"ead57b23-0ed1-4a67-813b-7f30a073e1dc",12:"8585bdf3-b85a-428e-a2d3-4f63611ff1d3",13:"43192838-83bd-40ec-8b10-ac50492e3f45",14:"1b9b6a5f-6b79-49be-9d8b-edaafba1c569",15:"7567d7eb-a863-4f81-966f-7784bd37ac12",16:"75df50d9-a176-45cf-9ca4-6be5716993ff",17:"afed91f9-24f0-4426-bda3-b3e2a13afefc",18:"e29652f4-9cce-4387-83f6-6bec3909f5f6",19:"f27b4d96-bac7-47c0-b1bc-b1cbb42ae252",20:"f8168dd5-b8bd-45e9-8f3c-e9d747c4c454",21:"462b5cfb-7b55-4404-8ad0-3f9833e8d917",22:"78a82d70-fdf8-4d91-856e-2a47ed09bf94",23:"24afcf07-ef7d-446b-bc5c-2ea69f5318c4",24:"a0c0c8a2-bca7-47bc-bad9-73cc25d125ee",25:"45411eb1-8832-4a43-8114-63bdf6db0407",26:"5897ad20-4ba9-431f-a3bf-91874f8bccb1",27:"e1dd369e-ee92-4d25-8685-d9ad8615358c",28:"0a7d8d75-f3e8-4fcc-922b-1493783ffcad",29:"b2a885f3-0df4-4518-93f3-d4185e871e3b",30:"e42828d3-d01a-49b9-aa0f-8a3af9bce4dd"}};
+        const questions = [{id:1,difficulty:"easy",text:"Which number is to the right of 0 on a number line?",correct:"1",options:["1","-1","-2","-3","-5"]},{id:2,difficulty:"easy",text:"Which number is to the left of 0 on a number line?",correct:"-1",options:["-1","1","2","3","5"]},{id:3,difficulty:"easy",text:"Which number is greater: 3 or -3?",correct:"3",options:["3","-3","They are equal","Cannot tell","Both"]},{id:4,difficulty:"easy",text:"Which number is smaller: 5 or -5?",correct:"-5",options:["-5","5","They are equal","Cannot tell","Both"]},{id:5,difficulty:"easy",text:"Is 2 to the right of 1 on a number line?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:6,difficulty:"easy",text:"Is -2 to the left of -1 on a number line?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:7,difficulty:"easy",text:"Which is greater: 0 or -5?",correct:"0",options:["0","-5","They are equal","Cannot tell","Both"]},{id:8,difficulty:"easy",text:"Which is smaller: 0 or 3?",correct:"0",options:["0","3","They are equal","Cannot tell","Both"]},{id:9,difficulty:"easy",text:"Order from smallest to largest: 2, -1, 0",correct:"-1, 0, 2",options:["-1, 0, 2","0, -1, 2","2, 0, -1","2, -1, 0","-1, 2, 0"]},{id:10,difficulty:"easy",text:"Order from smallest to largest: 1, -2, 3",correct:"-2, 1, 3",options:["-2, 1, 3","1, -2, 3","3, 1, -2","3, -2, 1","-2, 3, 1"]},{id:11,difficulty:"medium",text:"Which number is greater: -5 or -10?",correct:"-5",options:["-5","-10","They are equal","Cannot tell","Both"]},{id:12,difficulty:"medium",text:"Which is smaller: -3 or -8?",correct:"-8",options:["-8","-3","They are equal","Cannot tell","Both"]},{id:13,difficulty:"medium",text:"Order from smallest to largest: -2, 3, -5, 1",correct:"-5, -2, 1, 3",options:["-5, -2, 1, 3","-2, -5, 1, 3","3, 1, -2, -5","3, 1, -5, -2","-5, 1, -2, 3"]},{id:14,difficulty:"medium",text:"Order from smallest to largest: 4, -3, 0, 2",correct:"-3, 0, 2, 4",options:["-3, 0, 2, 4","0, -3, 2, 4","4, 2, 0, -3","4, 2, -3, 0","-3, 2, 0, 4"]},{id:15,difficulty:"medium",text:"Is -7 to the left of -3?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:16,difficulty:"medium",text:"Is -1 to the right of -5?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:17,difficulty:"medium",text:"Which is greater: -4 or -6?",correct:"-4",options:["-4","-6","They are equal","Cannot tell","Both"]},{id:18,difficulty:"medium",text:"Which is smaller: -2 or -9?",correct:"-9",options:["-9","-2","They are equal","Cannot tell","Both"]},{id:19,difficulty:"medium",text:"Order from largest to smallest: -1, 2, -4, 0",correct:"2, 0, -1, -4",options:["2, 0, -1, -4","0, 2, -1, -4","2, -1, 0, -4","2, -1, -4, 0","2, 0, -4, -1"]},{id:20,difficulty:"medium",text:"Order from largest to smallest: 5, -2, 3, -5",correct:"5, 3, -2, -5",options:["5, 3, -2, -5","5, 3, -5, -2","3, 5, -2, -5","3, 5, -5, -2","5, -2, 3, -5"]}];
+        questions.push({id:21,difficulty:"challenging",text:"Order from smallest to largest: -10, 5, -3, 0, 8",correct:"-10, -3, 0, 5, 8",options:["-10, -3, 0, 5, 8","-3, -10, 0, 5, 8","0, -3, -10, 5, 8","8, 5, 0, -3, -10","8, 5, -3, 0, -10"]});
+        questions.push({id:22,difficulty:"challenging",text:"Order from largest to smallest: -6, 2, -1, 4, -8",correct:"4, 2, -1, -6, -8",options:["4, 2, -1, -6, -8","2, 4, -1, -6, -8","4, 2, -6, -1, -8","4, 2, -1, -8, -6","2, 4, -8, -6, -1"]});
+        questions.push({id:23,difficulty:"challenging",text:"Which number is between -5 and -1?",correct:"-3",options:["-3","-6","-1","-5","0"]});
+        questions.push({id:24,difficulty:"challenging",text:"Which number is between 2 and 6?",correct:"4",options:["4","1","7","2","6"]});
+        questions.push({id:25,difficulty:"challenging",text:"How many integers are between -3 and 3?",correct:"5",options:["5","6","7","4","3"]});
+        questions.push({id:26,difficulty:"challenging",text:"How many integers are between -5 and 0?",correct:"4",options:["4","5","6","3","2"]});
+        questions.push({id:27,difficulty:"challenging",text:"Order from smallest to largest: 0, -7, 3, -2, 5, -4",correct:"-7, -4, -2, 0, 3, 5",options:["-7, -4, -2, 0, 3, 5","-4, -7, -2, 0, 3, 5","0, -2, -4, -7, 3, 5","5, 3, 0, -2, -4, -7","5, 3, -2, 0, -4, -7"]});
+        questions.push({id:28,difficulty:"challenging",text:"Order from largest to smallest: -3, 6, -8, 1, 4, -1",correct:"6, 4, 1, -1, -3, -8",options:["6, 4, 1, -1, -3, -8","4, 6, 1, -1, -3, -8","6, 4, -1, 1, -3, -8","6, 4, 1, -8, -3, -1","4, 6, -8, -3, -1, 1"]});
+        questions.push({id:29,difficulty:"challenging",text:"Is -10 to the left of -15?",correct:"No",options:["No","Yes","Maybe","Sometimes","Always"]});
+        questions.push({id:30,difficulty:"challenging",text:"Is 7 to the right of 3?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]});
+        let currentLevel = "easy", currentQuestionIndex = 0, levelScores = {easy:0,medium:0,challenging:0}, selectedAnswer = null;
+        function getQuestionsForLevel(level) { return questions.filter(q => q.difficulty === level); }
+        function selectLevel(level) { if (level === "medium" && levelScores.easy < 8) return; if (level === "challenging" && levelScores.medium < 8) return; currentLevel = level; currentQuestionIndex = 0; selectedAnswer = null; renderQuestion(); }
+        function renderQuestion() { const levelQuestions = getQuestionsForLevel(currentLevel); if (currentQuestionIndex >= levelQuestions.length) { showResults(); return; } const question = levelQuestions[currentQuestionIndex]; const progress = ((currentQuestionIndex + 1) / levelQuestions.length) * 100; document.getElementById("progressFill").style.width = progress + "%"; let html = `<div><span>Q${currentQuestionIndex + 1}/${levelQuestions.length}</span></div><div class="question-text">${question.text}</div><div class="options">`; question.options.forEach((option) => { const isSelected = selectedAnswer === option; const isCorrect = option === question.correct; let className = "option"; if (isSelected && selectedAnswer !== null) { className += isCorrect ? " correct" : " incorrect"; } else if (isSelected) { className += " selected"; } html += `<div class="${className}" onclick="selectOption('${option}')">${option}</div>`; }); html += `</div><div class="buttons">`; if (selectedAnswer === null) { html += `<button class="btn btn-primary" onclick="submitAnswer()">Submit</button>`; } else { html += `<button class="btn btn-secondary" onclick="watchSolution(${question.id})">▶ Video</button><button class="btn btn-primary" onclick="nextQuestion()">Next →</button>`; } html += `</div>`; document.getElementById("questionContainer").innerHTML = html; }
+        function selectOption(option) { if (selectedAnswer === null) { selectedAnswer = option; renderQuestion(); } }
+        function submitAnswer() { const levelQuestions = getQuestionsForLevel(currentLevel); const question = levelQuestions[currentQuestionIndex]; if (selectedAnswer === question.correct) { levelScores[currentLevel]++; } renderQuestion(); }
+        function watchSolution(questionId) { const videoId = videoIds.solutions[questionId]; if (videoId) { document.getElementById("videoPlayer").innerHTML = `<div class="video-container"><iframe src="https://iframe.mediadelivery.net/embed/360729/${videoId}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe></div>`; document.getElementById("videoModal").classList.add("active"); } }
+        function closeModal() { document.getElementById("videoModal").classList.remove("active"); }
+        function nextQuestion() { currentQuestionIndex++; selectedAnswer = null; renderQuestion(); }
+        function showResults() { const score = levelScores[currentLevel]; const total = getQuestionsForLevel(currentLevel).length; document.getElementById("questionContainer").innerHTML = `<div style="text-align:center;padding:40px"><h2>Complete!</h2><div style="font-size:48px;color:#667eea;margin:20px 0">${score}/${total}</div><button class="btn btn-primary" onclick="retryLevel()">Retry</button>${score >= 8 ? `<button class="btn btn-secondary" onclick="nextLevel()">Next →</button>` : ""}</div>`; }
+        function retryLevel() { currentQuestionIndex = 0; selectedAnswer = null; levelScores[currentLevel] = 0; renderQuestion(); }
+        function nextLevel() { if (currentLevel === "easy") { selectLevel("medium"); } else if (currentLevel === "medium") { selectLevel("challenging"); } }
+        renderQuestion();
+    </script>
+</body>
+</html>

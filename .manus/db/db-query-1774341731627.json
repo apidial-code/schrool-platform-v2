@@ -1,0 +1,220 @@
+{
+  "query": "SELECT id as questionId, difficulty, question, correctAnswer, options FROM exercises WHERE lessonId = 2 ORDER BY difficulty, id;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT id as questionId, difficulty, question, correctAnswer, options FROM exercises WHERE lessonId = 2 ORDER BY difficulty, id;",
+  "rows": [
+    {
+      "questionId": "90061",
+      "difficulty": "easy",
+      "question": "Fill in the blank: 4/5 = ?/15",
+      "correctAnswer": "12",
+      "options": "[\"10\", \"16\", \"20\", \"12\", \"15\"]"
+    },
+    {
+      "questionId": "90062",
+      "difficulty": "easy",
+      "question": "Fill in the blank: 3/4 = 18/?",
+      "correctAnswer": "24",
+      "options": "[\"28\", \"24\", \"20\", \"15\", \"22\"]"
+    },
+    {
+      "questionId": "90063",
+      "difficulty": "easy",
+      "question": "Fill in the blank: 11/3 = 44/?",
+      "correctAnswer": "12",
+      "options": "[\"20\", \"10\", \"15\", \"6\", \"12\"]"
+    },
+    {
+      "questionId": "90064",
+      "difficulty": "easy",
+      "question": "Fill in the blank: 15/16 = ?/48",
+      "correctAnswer": "45",
+      "options": "[\"35\", \"30\", \"48\", \"40\", \"45\"]"
+    },
+    {
+      "questionId": "90065",
+      "difficulty": "easy",
+      "question": "Fill in the blanks: 5/8 = ?/6 = 30/?",
+      "correctAnswer": "10,48",
+      "options": "[\"25,30\", \"25,35\", \"20,30\", \"45,33\", \"10,48\"]"
+    },
+    {
+      "questionId": "90066",
+      "difficulty": "easy",
+      "question": "Fill in the blanks: 7/10 = 21/? = ?/40",
+      "correctAnswer": "30,28",
+      "options": "[\"25,30\", \"30,28\", \"20,32\", \"22,30\", \"30,20\"]"
+    },
+    {
+      "questionId": "90067",
+      "difficulty": "easy",
+      "question": "Fill in the blanks: 11/12 = 33/? = 55/?",
+      "correctAnswer": "36,60",
+      "options": "[\"20,35\", \"36,60\", \"30,60\", \"20,36\", \"25,30\"]"
+    },
+    {
+      "questionId": "90068",
+      "difficulty": "easy",
+      "question": "Fill in the blanks: 3/5 = 6/? = 9/? = 27/45",
+      "correctAnswer": "10,15",
+      "options": "[\"20,10\", \"10,15\", \"25,30\", \"20,15\", \"15,20\"]"
+    },
+    {
+      "questionId": "90069",
+      "difficulty": "easy",
+      "question": "Fill in the blanks: 4/7 = ?/21 = 16/? = 20/35",
+      "correctAnswer": "12,28",
+      "options": "[\"28,15\", \"28,32\", \"12,28\", \"25,30\", \"26,15\"]"
+    },
+    {
+      "questionId": "90070",
+      "difficulty": "easy",
+      "question": "Fill in the blanks: 9/15 = 18/? = ?/45 = 36/60",
+      "correctAnswer": "30,27",
+      "options": "[\"27,35\", \"20,30\", \"30,25\", \"32,27\", \"30,27\"]"
+    },
+    {
+      "questionId": "90071",
+      "difficulty": "medium",
+      "question": "6/15",
+      "correctAnswer": "2/5",
+      "options": "[\"2/5\", \"1/7\", \"1/5\", \"5/7\", \"3/8\"]"
+    },
+    {
+      "questionId": "90072",
+      "difficulty": "medium",
+      "question": "25/45",
+      "correctAnswer": "5/9",
+      "options": "[\"5/9\", \"4/9\", \"6/9\", \"3/5\", \"2/9\"]"
+    },
+    {
+      "questionId": "90073",
+      "difficulty": "medium",
+      "question": "27/33",
+      "correctAnswer": "9/11",
+      "options": "[\"5/11\", \"3/11\", \"2/11\", \"7/11\", \"9/11\"]"
+    },
+    {
+      "questionId": "90074",
+      "difficulty": "medium",
+      "question": "30/50",
+      "correctAnswer": "3/5",
+      "options": "[\"6/5\", \"5/3\", \"2/5\", \"5/6\", \"3/5\"]"
+    },
+    {
+      "questionId": "90075",
+      "difficulty": "medium",
+      "question": "100/1000",
+      "correctAnswer": "1/10",
+      "options": "[\"8/10\", \"3/10\", \"7/10\", \"1/10\", \"9/10\"]"
+    },
+    {
+      "questionId": "90076",
+      "difficulty": "medium",
+      "question": "25/75",
+      "correctAnswer": "1/3",
+      "options": "[\"2/5\", \"1/3\", \"3/5\", \"2/3\", \"3/7\"]"
+    },
+    {
+      "questionId": "90077",
+      "difficulty": "medium",
+      "question": "5/70",
+      "correctAnswer": "1/14",
+      "options": "[\"1/14\", \"3/14\", \"4/19\", \"5/11\", \"5/14\"]"
+    },
+    {
+      "questionId": "90078",
+      "difficulty": "medium",
+      "question": "6/19",
+      "correctAnswer": "6/19",
+      "options": "[\"6/19\", \"4/19\", \"2/19\", \"5/19\", \"3/19\"]"
+    },
+    {
+      "questionId": "90079",
+      "difficulty": "medium",
+      "question": "36/30",
+      "correctAnswer": "6/5",
+      "options": "[\"2/6\", \"2/5\", \"2/8\", \"3/5\", \"6/5\"]"
+    },
+    {
+      "questionId": "90080",
+      "difficulty": "medium",
+      "question": "77/99",
+      "correctAnswer": "7/9",
+      "options": "[\"7/9\", \"2/9\", \"1/9\", \"5/9\", \"11/9\"]"
+    },
+    {
+      "questionId": "90081",
+      "difficulty": "challenging",
+      "question": "8/40",
+      "correctAnswer": "1/5",
+      "options": "[\"2/5\", \"2/7\", \"3/5\", \"1/5\", \"4/5\"]"
+    },
+    {
+      "questionId": "90082",
+      "difficulty": "challenging",
+      "question": "55/66",
+      "correctAnswer": "5/6",
+      "options": "[\"2/7\", \"3/7\", \"7/9\", \"1/6\", \"5/6\"]"
+    },
+    {
+      "questionId": "90083",
+      "difficulty": "challenging",
+      "question": "14/56",
+      "correctAnswer": "1/4",
+      "options": "[\"5/12\", \"9/14\", \"1/4\", \"5/14\", \"3/14\"]"
+    },
+    {
+      "questionId": "90084",
+      "difficulty": "challenging",
+      "question": "132/144",
+      "correctAnswer": "11/12",
+      "options": "[\"12/15\", \"11/13\", \"13/15\", \"11/12\", \"12/13\"]"
+    },
+    {
+      "questionId": "90085",
+      "difficulty": "challenging",
+      "question": "121/132",
+      "correctAnswer": "11/12",
+      "options": "[\"5/12\", \"13/12\", \"11/12\", \"6/12\", \"7/12\"]"
+    },
+    {
+      "questionId": "90086",
+      "difficulty": "challenging",
+      "question": "45/63",
+      "correctAnswer": "5/7",
+      "options": "[\"5/7\", \"2/7\", \"4/7\", \"1/7\", \"3/7\"]"
+    },
+    {
+      "questionId": "90087",
+      "difficulty": "challenging",
+      "question": "26/52",
+      "correctAnswer": "1/2",
+      "options": "[\"2/3\", \"1/5\", \"1/4\", \"1/3\", \"1/2\"]"
+    },
+    {
+      "questionId": "90088",
+      "difficulty": "challenging",
+      "question": "54/72",
+      "correctAnswer": "3/4",
+      "options": "[\"3/5\", \"3/4\", \"1/5\", \"2/5\", \"2/3\"]"
+    },
+    {
+      "questionId": "90089",
+      "difficulty": "challenging",
+      "question": "84/98",
+      "correctAnswer": "6/7",
+      "options": "[\"1/3\", \"2/5\", \"6/7\", \"3/2\", \"2/3\"]"
+    },
+    {
+      "questionId": "90090",
+      "difficulty": "challenging",
+      "question": "120/180",
+      "correctAnswer": "2/3",
+      "options": "[\"1/2\", \"3/2\", \"3/4\", \"2/3\", \"4/3\"]"
+    }
+  ],
+  "messages": [],
+  "stdout": "questionId\tdifficulty\tquestion\tcorrectAnswer\toptions\n90061\teasy\tFill in the blank: 4/5 = ?/15\t12\t[\"10\", \"16\", \"20\", \"12\", \"15\"]\n90062\teasy\tFill in the blank: 3/4 = 18/?\t24\t[\"28\", \"24\", \"20\", \"15\", \"22\"]\n90063\teasy\tFill in the blank: 11/3 = 44/?\t12\t[\"20\", \"10\", \"15\", \"6\", \"12\"]\n90064\teasy\tFill in the blank: 15/16 = ?/48\t45\t[\"35\", \"30\", \"48\", \"40\", \"45\"]\n90065\teasy\tFill in the blanks: 5/8 = ?/6 = 30/?\t10,48\t[\"25,30\", \"25,35\", \"20,30\", \"45,33\", \"10,48\"]\n90066\teasy\tFill in the blanks: 7/10 = 21/? = ?/40\t30,28\t[\"25,30\", \"30,28\", \"20,32\", \"22,30\", \"30,20\"]\n90067\teasy\tFill in the blanks: 11/12 = 33/? = 55/?\t36,60\t[\"20,35\", \"36,60\", \"30,60\", \"20,36\", \"25,30\"]\n90068\teasy\tFill in the blanks: 3/5 = 6/? = 9/? = 27/45\t10,15\t[\"20,10\", \"10,15\", \"25,30\", \"20,15\", \"15,20\"]\n90069\teasy\tFill in the blanks: 4/7 = ?/21 = 16/? = 20/35\t12,28\t[\"28,15\", \"28,32\", \"12,28\", \"25,30\", \"26,15\"]\n90070\teasy\tFill in the blanks: 9/15 = 18/? = ?/45 = 36/60\t30,27\t[\"27,35\", \"20,30\", \"30,25\", \"32,27\", \"30,27\"]\n90071\tmedium\t6/15\t2/5\t[\"2/5\", \"1/7\", \"1/5\", \"5/7\", \"3/8\"]\n90072\tmedium\t25/45\t5/9\t[\"5/9\", \"4/9\", \"6/9\", \"3/5\", \"2/9\"]\n90073\tmedium\t27/33\t9/11\t[\"5/11\", \"3/11\", \"2/11\", \"7/11\", \"9/11\"]\n90074\tmedium\t30/50\t3/5\t[\"6/5\", \"5/3\", \"2/5\", \"5/6\", \"3/5\"]\n90075\tmedium\t100/1000\t1/10\t[\"8/10\", \"3/10\", \"7/10\", \"1/10\", \"9/10\"]\n90076\tmedium\t25/75\t1/3\t[\"2/5\", \"1/3\", \"3/5\", \"2/3\", \"3/7\"]\n90077\tmedium\t5/70\t1/14\t[\"1/14\", \"3/14\", \"4/19\", \"5/11\", \"5/14\"]\n90078\tmedium\t6/19\t6/19\t[\"6/19\", \"4/19\", \"2/19\", \"5/19\", \"3/19\"]\n90079\tmedium\t36/30\t6/5\t[\"2/6\", \"2/5\", \"2/8\", \"3/5\", \"6/5\"]\n90080\tmedium\t77/99\t7/9\t[\"7/9\", \"2/9\", \"1/9\", \"5/9\", \"11/9\"]\n90081\tchallenging\t8/40\t1/5\t[\"2/5\", \"2/7\", \"3/5\", \"1/5\", \"4/5\"]\n90082\tchallenging\t55/66\t5/6\t[\"2/7\", \"3/7\", \"7/9\", \"1/6\", \"5/6\"]\n90083\tchallenging\t14/56\t1/4\t[\"5/12\", \"9/14\", \"1/4\", \"5/14\", \"3/14\"]\n90084\tchallenging\t132/144\t11/12\t[\"12/15\", \"11/13\", \"13/15\", \"11/12\", \"12/13\"]\n90085\tchallenging\t121/132\t11/12\t[\"5/12\", \"13/12\", \"11/12\", \"6/12\", \"7/12\"]\n90086\tchallenging\t45/63\t5/7\t[\"5/7\", \"2/7\", \"4/7\", \"1/7\", \"3/7\"]\n90087\tchallenging\t26/52\t1/2\t[\"2/3\", \"1/5\", \"1/4\", \"1/3\", \"1/2\"]\n90088\tchallenging\t54/72\t3/4\t[\"3/5\", \"3/4\", \"1/5\", \"2/5\", \"2/3\"]\n90089\tchallenging\t84/98\t6/7\t[\"1/3\", \"2/5\", \"6/7\", \"3/2\", \"2/3\"]\n90090\tchallenging\t120/180\t2/3\t[\"1/2\", \"3/2\", \"3/4\", \"2/3\", \"4/3\"]\n",
+  "stderr": "",
+  "execution_time_ms": 1570
+}

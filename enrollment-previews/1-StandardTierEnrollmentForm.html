@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Standard Tier Enrollment Form - SCHROOL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #f9fafb; }
+    .schrool-blue { color: #4169E1; }
+    .schrool-blue-bg { background-color: #4169E1; }
+    .schrool-blue-border { border-color: #4169E1; }
+    .schrool-blue-light-bg { background-color: #EEF2FF; }
+    .schrool-green { color: #22C55E; }
+  </style>
+</head>
+<body class="min-h-screen py-8">
+  <div class="w-full max-w-2xl mx-auto p-6">
+    <div class="bg-white rounded-lg shadow-lg p-8">
+      <!-- Header -->
+      <div class="mb-8">
+        <h1 class="text-3xl font-bold mb-2 schrool-blue">
+          Mathematics Excellence - Standard Tier
+        </h1>
+        <p class="text-gray-600">
+          12-month access to student dashboard with weekly phone teacher support
+        </p>
+      </div>
+
+      <!-- Year Selection -->
+      <div class="mb-8">
+        <label class="font-semibold mb-4 block">Select Year Level *</label>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="flex items-center space-x-2 p-3 border-2 rounded-lg hover:bg-gray-50 cursor-pointer schrool-blue-light-bg schrool-blue-border">
+            <input type="radio" name="yearLevel" value="5-6" checked class="w-4 h-4 accent-[#4169E1]">
+            <label class="cursor-pointer font-medium">Year 5/6</label>
+          </div>
+          <div class="flex items-center space-x-2 p-3 border rounded-lg hover:bg-gray-50 cursor-pointer">
+            <input type="radio" name="yearLevel" value="7" class="w-4 h-4 accent-[#4169E1]">
+            <label class="cursor-pointer font-medium">Year 7</label>
+          </div>
+          <div class="flex items-center space-x-2 p-3 border rounded-lg hover:bg-gray-50 cursor-pointer">
+            <input type="radio" name="yearLevel" value="8" class="w-4 h-4 accent-[#4169E1]">
+            <label class="cursor-pointer font-medium">Year 8</label>
+          </div>
+          <div class="flex items-center space-x-2 p-3 border rounded-lg hover:bg-gray-50 cursor-pointer">
+            <input type="radio" name="yearLevel" value="9" class="w-4 h-4 accent-[#4169E1]">
+            <label class="cursor-pointer font-medium">Year 9</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features -->
+      <div class="mb-8 p-4 schrool-blue-light-bg rounded-lg border schrool-blue-border">
+        <h3 class="font-semibold mb-3 schrool-blue">What's Included:</h3>
+        <ul class="space-y-2 text-sm">
+          <li class="flex items-start">
+            <span class="mr-2 schrool-green">✓</span>
+            <span>Student Dashboard access (12 months)</span>
+          </li>
+          <li class="flex items-start">
+            <span class="mr-2 schrool-green">✓</span>
+            <span>Phone teacher access every Wednesday (6pm - 7pm) for 3 months</span>
+          </li>
+          <li class="flex items-start">
+            <span class="mr-2 schrool-green">✓</span>
+            <span>Interactive lessons and exercises</span>
+          </li>
+          <li class="flex items-start">
+            <span class="mr-2 schrool-green">✓</span>
+            <span>Progress tracking</span>
+          </li>
+          <li class="flex items-start">
+            <span class="mr-2 schrool-green">✓</span>
+            <span>Email support</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Payment Options -->
+      <div class="mb-8">
+        <h3 class="font-semibold mb-4">Payment Options:</h3>
+        <div class="space-y-4">
+          <!-- Upfront Payment -->
+          <div class="flex items-start space-x-3 p-4 border-2 rounded-lg hover:bg-gray-50 cursor-pointer schrool-blue-light-bg schrool-blue-border">
+            <input type="radio" name="paymentType" value="upfront" checked class="mt-1 w-4 h-4 accent-[#4169E1]">
+            <div class="flex-1">
+              <div class="font-semibold">Full Payment</div>
+              <div class="text-sm text-gray-600">Pay the full amount upfront</div>
+              <div class="text-lg font-bold schrool-blue mt-1">$997.00</div>
+            </div>
+          </div>
+
+          <!-- Installment Payment -->
+          <div class="flex items-start space-x-3 p-4 border rounded-lg hover:bg-gray-50 cursor-pointer">
+            <input type="radio" name="paymentType" value="installment" class="mt-1 w-4 h-4 accent-[#4169E1]">
+            <div class="flex-1">
+              <div class="font-semibold">Payment Plan</div>
+              <div class="text-sm text-gray-600">50% deposit now, then 2 equal monthly payments</div>
+              <div class="text-sm text-gray-700 mt-1">
+                <div>Deposit: $548.50</div>
+                <div>Monthly: $274.25 × 2 months</div>
+              </div>
+              <div class="text-lg font-bold schrool-blue mt-1">Total: $1,097.00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form class="space-y-6">
+        <!-- Student Name -->
+        <div>
+          <label class="font-semibold block mb-1">Student Name *</label>
+          <input type="text" placeholder="Enter student's full name" required
+            class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#4169E1]">
+        </div>
+
+        <!-- Parent Name -->
+        <div>
+          <label class="font-semibold block mb-1">Parent/Guardian Name *</label>
+          <input type="text" placeholder="Enter parent/guardian's full name" required
+            class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#4169E1]">
+        </div>
+
+        <!-- Parent Email -->
+        <div>
+          <label class="font-semibold block mb-1">Parent/Guardian Email *</label>
+          <input type="email" placeholder="Enter email address" required
+            class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#4169E1]">
+        </div>
+
+        <!-- Parent Phone -->
+        <div>
+          <label class="font-semibold block mb-1">Parent/Guardian Phone *</label>
+          <input type="tel" placeholder="Enter phone number" required
+            class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#4169E1]">
+        </div>
+
+        <!-- Terms & Conditions -->
+        <div class="flex items-start space-x-2 p-4 bg-gray-50 rounded-lg">
+          <input type="checkbox" id="agreeToTerms" class="mt-1 w-4 h-4 accent-[#4169E1]">
+          <label for="agreeToTerms" class="text-sm cursor-pointer">
+            I agree to the
+            <a href="/terms" class="schrool-blue hover:underline">Terms and Conditions</a>
+            and
+            <a href="/privacy" class="schrool-blue hover:underline">Privacy Policy</a>
+          </label>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit"
+          class="w-full schrool-blue-bg hover:bg-[#3358C4] text-white font-semibold py-3 rounded-lg transition-colors">
+          Proceed to Payment
+        </button>
+
+        <p class="text-xs text-gray-500 text-center">
+          Your payment information is secure and encrypted
+        </p>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

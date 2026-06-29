@@ -1,0 +1,8 @@
+{
+  "query": "\n-- Create enrollment linking teacher to student\nINSERT INTO enrollments (userId, courseId, tier, status, paymentStatus, teacherId, createdAt)\nSELECT u.id, c.id, 'elite', 'active', 'paid', t.id, NOW()\nFROM users u, courses c, users t\nWHERE u.email = 'student@schrool.com' AND c.yearLevel = 'Year 7' AND t.email = 'teacher@schrool.com'\nAND NOT EXISTS (\n  SELECT 1 FROM enrollments e \n  WHERE e.userId = u.id AND e.courseId = c.id AND e.teacherId = t.id\n);\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute \n-- Create enrollment linking teacher to student\nINSERT INTO enrollments (userId, courseId, tier, status, paymentStatus, teacherId, createdAt)\nSELECT u.id, c.id, 'elite', 'active', 'paid', t.id, NOW()\nFROM users u, courses c, users t\nWHERE u.email = 'student@schrool.com' AND c.yearLevel = 'Year 7' AND t.email = 'teacher@schrool.com'\nAND NOT EXISTS (\n  SELECT 1 FROM enrollments e \n  WHERE e.userId = u.id AND e.courseId = c.id AND e.teacherId = t.id\n);\n",
+  "returncode": 1,
+  "logs": [
+    "ERROR 1054 (42S22) at line 3: Unknown column 'teacherId' in 'field list'"
+  ]
+}

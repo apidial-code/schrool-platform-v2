@@ -1,0 +1,19 @@
+{
+  "query": "SELECT COUNT(*) as total_exercises FROM exercises; SELECT lessonId, COUNT(*) as count FROM exercises GROUP BY lessonId;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT COUNT(*) as total_exercises FROM exercises; SELECT lessonId, COUNT(*) as count FROM exercises GROUP BY lessonId;",
+  "rows": [
+    {
+      "total_exercises": "10"
+    },
+    {
+      "total_exercises": "lessonId\tcount"
+    },
+    {
+      "total_exercises": "1\t10"
+    }
+  ],
+  "messages": [],
+  "stdout": "total_exercises\n10\nlessonId\tcount\n1\t10\n",
+  "stderr": "",
+  "execution_time_ms": 1753
+}

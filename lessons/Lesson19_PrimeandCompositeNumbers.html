@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 19: Prime and Composite Numbers</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f5; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 8px; margin-bottom: 30px; }
+        .header h1 { font-size: 28px; margin-bottom: 10px; }
+        .level-selector { display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .level-btn { padding: 12px 24px; border: 2px solid #ddd; background: white; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .level-btn.active { background: #667eea; color: white; border-color: #667eea; }
+        .level-btn.locked { opacity: 0.5; cursor: not-allowed; }
+        .progress-bar { width: 100%; height: 8px; background: #e0e0e0; border-radius: 4px; margin-bottom: 30px; overflow: hidden; }
+        .progress-fill { height: 100%; background: #667eea; transition: width 0.3s; }
+        .question-container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .question-text { font-size: 18px; margin-bottom: 25px; }
+        .options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 25px; }
+        .option { padding: 15px; border: 2px solid #e0e0e0; border-radius: 6px; cursor: pointer; }
+        .option:hover { border-color: #667eea; background: #f9f9ff; }
+        .option.selected { border-color: #667eea; background: #f0f4ff; }
+        .option.correct { border-color: #28a745; background: #d4edda; }
+        .option.incorrect { border-color: #dc3545; background: #f8d7da; }
+        .buttons { display: flex; gap: 12px; margin-top: 25px; }
+        .btn { padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-secondary { background: #28a745; color: white; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; align-items: center; justify-content: center; }
+        .modal.active { display: flex; }
+        .modal-content { background: white; border-radius: 8px; width: 90%; max-width: 800px; position: relative; }
+        .modal-close { position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 24px; cursor: pointer; }
+        .video-container { width: 100%; padding-bottom: 56.25%; position: relative; background: #000; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Prime and Composite Numbers</h1>
+            <p>Master prime and composite numbers through progressive exercises</p>
+        </div>
+        <div class="level-selector">
+            <button class="level-btn active" onclick="selectLevel('easy')">Easy (Q1-10)</button>
+            <button class="level-btn locked" onclick="selectLevel('medium')">🔒 Medium (Q11-20)</button>
+            <button class="level-btn locked" onclick="selectLevel('challenging')">🔒 Challenging (Q21-30)</button>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width: 0%"></div></div>
+        <div class="question-container" id="questionContainer"></div>
+    </div>
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div id="videoPlayer"></div>
+        </div>
+    </div>
+    <script>
+        const videoIds = {intro:"306b7570-8e9c-4225-b421-8944379ada3b",solutions:{1:"c814e208-e2a4-4367-807a-1c6f80af27c9",2:"6f51441d-5719-4d17-931c-000bd2cc5b19",3:"fa48061a-4f0e-4fb5-96ee-7ecc8a225d6c",4:"1ba563db-c1ad-4147-beff-779ede62e1b4",5:"d3fea8a9-7198-4c2b-a84b-ba0a6a39e625",6:"17196fb6-89ff-4a1e-bd80-13a110c1c791",7:"fb4a52f1-fdf0-4a02-a044-381de0d5fe4b",8:"c1d97151-036f-46e9-9476-19821354ba8e",9:"083aa28d-ceea-4ff6-b81d-40e2e2c5412c",10:"19bd6eb1-5285-472c-8b8f-3819d8394df4",11:"5e30ad86-ed4f-4125-8c74-063024a6412b",12:"405d80ed-dc9a-4dbe-a43d-3c1a1815733c",13:"a6dc470b-2a0b-43f7-b08f-c1307689772e",14:"cb37456f-bf3c-4b85-8ece-2344cf03293c",15:"56514c2b-109a-4270-ad7a-bd8d6a0f1fda",16:"01893a0c-71de-4d97-b301-1e387412f114",17:"9002a06a-1724-4266-b5e8-569fde6adf6a",18:"5160f9cc-de05-4293-9949-0f472ea22974",19:"954a0256-0370-40b0-8449-be7d204c0574",20:"15a03044-c5c8-4fe9-96fc-02bd802bbf17",21:"b2d918e9-cdf4-46a7-bef1-5728694396cb",22:"ea97ed8e-5e93-49fa-aaff-cf911936bf9c",23:"343b1276-9b0e-4a31-b4f2-d7f151f5af15",24:"11277bdd-f71f-400e-8961-67e9e0eabfb2",25:"6144ff6d-d1c1-43ee-8da5-60bad0b192e1",26:"2488eb70-3f40-4937-b009-6b62d3b18c06",27:"18a3b22d-c749-41b4-b441-94dfe3c0505f",28:"feb3ec1f-287d-42d2-9ab5-7c5cf2f9cf64",29:"0c2ac17b-557c-41b6-8dba-b8a33b7f0081",30:"8b3f7d82-cf64-4181-ae8d-682bf7ea15e6"}};
+        const questions = [{id:1,difficulty:"easy",text:"Is 2 a prime number?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:2,difficulty:"easy",text:"Is 4 a composite number?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:3,difficulty:"easy",text:"Is 5 a prime number?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:4,difficulty:"easy",text:"Is 6 a composite number?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:5,difficulty:"easy",text:"Is 7 a prime number?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:6,difficulty:"easy",text:"Is 8 a composite number?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:7,difficulty:"easy",text:"Is 9 a composite number?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:8,difficulty:"easy",text:"Is 11 a prime number?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:9,difficulty:"easy",text:"Is 12 a composite number?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:10,difficulty:"easy",text:"Is 13 a prime number?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:11,difficulty:"medium",text:"List all prime numbers between 1 and 10",correct:"2, 3, 5, 7",options:["2, 3, 5, 7","2, 3, 5, 7, 9","2, 4, 6, 8","1, 2, 3, 5, 7","3, 5, 7, 9"]},{id:12,difficulty:"medium",text:"How many prime numbers are there between 1 and 20?",correct:"8",options:["8","10","12","6","15"]},{id:13,difficulty:"medium",text:"Is 17 a prime number?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:14,difficulty:"medium",text:"Is 18 a composite number?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:15,difficulty:"medium",text:"Is 19 a prime number?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:16,difficulty:"medium",text:"Is 20 a composite number?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:17,difficulty:"medium",text:"Is 23 a prime number?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:18,difficulty:"medium",text:"Is 24 a composite number?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:19,difficulty:"medium",text:"Is 25 a composite number?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:20,difficulty:"medium",text:"Is 29 a prime number?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:21,difficulty:"challenging",text:"List all prime numbers between 20 and 30",correct:"23, 29",options:["23, 29","23, 25, 29","20, 23, 29","21, 23, 29","23, 27, 29"]},{id:22,difficulty:"challenging",text:"Is 31 a prime number?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:23,difficulty:"challenging",text:"Is 32 a composite number?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:24,difficulty:"challenging",text:"Is 37 a prime number?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:25,difficulty:"challenging",text:"Is 39 a composite number?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:26,difficulty:"challenging",text:"Is 41 a prime number?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:27,difficulty:"challenging",text:"Is 42 a composite number?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:28,difficulty:"challenging",text:"Is 47 a prime number?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:29,difficulty:"challenging",text:"Is 49 a composite number?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]},{id:30,difficulty:"challenging",text:"Is 53 a prime number?",correct:"Yes",options:["Yes","No","Maybe","Sometimes","Always"]}];
+        let currentLevel = "easy", currentQuestionIndex = 0, levelScores = {easy:0,medium:0,challenging:0}, selectedAnswer = null;
+        function getQuestionsForLevel(level) { return questions.filter(q => q.difficulty === level); }
+        function selectLevel(level) { if (level === "medium" && levelScores.easy < 8) return; if (level === "challenging" && levelScores.medium < 8) return; currentLevel = level; currentQuestionIndex = 0; selectedAnswer = null; renderQuestion(); }
+        function renderQuestion() { const levelQuestions = getQuestionsForLevel(currentLevel); if (currentQuestionIndex >= levelQuestions.length) { showResults(); return; } const question = levelQuestions[currentQuestionIndex]; const progress = ((currentQuestionIndex + 1) / levelQuestions.length) * 100; document.getElementById("progressFill").style.width = progress + "%"; let html = `<div><span>Q${currentQuestionIndex + 1}/${levelQuestions.length}</span></div><div class="question-text">${question.text}</div><div class="options">`; question.options.forEach((option) => { const isSelected = selectedAnswer === option; const isCorrect = option === question.correct; let className = "option"; if (isSelected && selectedAnswer !== null) { className += isCorrect ? " correct" : " incorrect"; } else if (isSelected) { className += " selected"; } html += `<div class="${className}" onclick="selectOption('${option}')">${option}</div>`; }); html += `</div><div class="buttons">`; if (selectedAnswer === null) { html += `<button class="btn btn-primary" onclick="submitAnswer()">Submit</button>`; } else { html += `<button class="btn btn-secondary" onclick="watchSolution(${question.id})">▶ Video</button><button class="btn btn-primary" onclick="nextQuestion()">Next →</button>`; } html += `</div>`; document.getElementById("questionContainer").innerHTML = html; }
+        function selectOption(option) { if (selectedAnswer === null) { selectedAnswer = option; renderQuestion(); } }
+        function submitAnswer() { const levelQuestions = getQuestionsForLevel(currentLevel); const question = levelQuestions[currentQuestionIndex]; if (selectedAnswer === question.correct) { levelScores[currentLevel]++; } renderQuestion(); }
+        function watchSolution(questionId) { const videoId = videoIds.solutions[questionId]; if (videoId) { document.getElementById("videoPlayer").innerHTML = `<div class="video-container"><iframe src="https://iframe.mediadelivery.net/embed/360729/${videoId}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe></div>`; document.getElementById("videoModal").classList.add("active"); } }
+        function closeModal() { document.getElementById("videoModal").classList.remove("active"); }
+        function nextQuestion() { currentQuestionIndex++; selectedAnswer = null; renderQuestion(); }
+        function showResults() { const score = levelScores[currentLevel]; const total = getQuestionsForLevel(currentLevel).length; document.getElementById("questionContainer").innerHTML = `<div style="text-align:center;padding:40px"><h2>Complete!</h2><div style="font-size:48px;color:#667eea;margin:20px 0">${score}/${total}</div><button class="btn btn-primary" onclick="retryLevel()">Retry</button>${score >= 8 ? `<button class="btn btn-secondary" onclick="nextLevel()">Next →</button>` : ""}</div>`; }
+        function retryLevel() { currentQuestionIndex = 0; selectedAnswer = null; levelScores[currentLevel] = 0; renderQuestion(); }
+        function nextLevel() { if (currentLevel === "easy") { selectLevel("medium"); } else if (currentLevel === "medium") { selectLevel("challenging"); } }
+        renderQuestion();
+    </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "query": "SELECT id, userId, courseId, studentName, studentAge, parentName, parentEmail, tier, paymentStatus, status, assignedTeacherId, enrolledAt FROM enrollments WHERE id = 180003;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT id, userId, courseId, studentName, studentAge, parentName, parentEmail, tier, paymentStatus, status, assignedTeacherId, enrolledAt FROM enrollments WHERE id = 180003;",
+  "rows": [
+    {
+      "id": "180003",
+      "userId": "1320001",
+      "courseId": "1",
+      "studentName": "Bilal Pidial",
+      "studentAge": "11",
+      "parentName": "Richard Pidial",
+      "parentEmail": "apidial@gmail.com",
+      "tier": "elite",
+      "paymentStatus": "paid",
+      "status": "active",
+      "assignedTeacherId": "330003",
+      "enrolledAt": "2026-01-27 22:08:25"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tuserId\tcourseId\tstudentName\tstudentAge\tparentName\tparentEmail\ttier\tpaymentStatus\tstatus\tassignedTeacherId\tenrolledAt\n180003\t1320001\t1\tBilal Pidial\t11\tRichard Pidial\tapidial@gmail.com\telite\tpaid\tactive\t330003\t2026-01-27 22:08:25\n",
+  "stderr": "",
+  "execution_time_ms": 1544
+}

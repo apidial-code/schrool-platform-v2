@@ -1,0 +1,13 @@
+{
+  "query": "SELECT COUNT(*) as medium_count FROM exercises WHERE lessonId = 1 AND difficulty = 'medium'",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT COUNT(*) as medium_count FROM exercises WHERE lessonId = 1 AND difficulty = 'medium'",
+  "rows": [
+    {
+      "medium_count": "7"
+    }
+  ],
+  "messages": [],
+  "stdout": "medium_count\n7\n",
+  "stderr": "",
+  "execution_time_ms": 1539
+}

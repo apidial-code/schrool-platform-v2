@@ -1,0 +1,54 @@
+{
+  "query": "SELECT lessonId, COUNT(*) as question_count FROM exercises GROUP BY lessonId ORDER BY lessonId;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT lessonId, COUNT(*) as question_count FROM exercises GROUP BY lessonId ORDER BY lessonId;",
+  "rows": [
+    {
+      "lessonId": "1",
+      "question_count": "30"
+    },
+    {
+      "lessonId": "2",
+      "question_count": "30"
+    },
+    {
+      "lessonId": "3",
+      "question_count": "30"
+    },
+    {
+      "lessonId": "4",
+      "question_count": "10"
+    },
+    {
+      "lessonId": "5",
+      "question_count": "10"
+    },
+    {
+      "lessonId": "6",
+      "question_count": "10"
+    },
+    {
+      "lessonId": "7",
+      "question_count": "10"
+    },
+    {
+      "lessonId": "8",
+      "question_count": "10"
+    },
+    {
+      "lessonId": "9",
+      "question_count": "10"
+    },
+    {
+      "lessonId": "10",
+      "question_count": "10"
+    },
+    {
+      "lessonId": "11",
+      "question_count": "10"
+    }
+  ],
+  "messages": [],
+  "stdout": "lessonId\tquestion_count\n1\t30\n2\t30\n3\t30\n4\t10\n5\t10\n6\t10\n7\t10\n8\t10\n9\t10\n10\t10\n11\t10\n",
+  "stderr": "",
+  "execution_time_ms": 1616
+}

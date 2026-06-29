@@ -1,0 +1,21 @@
+CREATE TABLE `assignments` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`enrollmentId` int NOT NULL,
+	`studentId` int NOT NULL,
+	`teacherId` int NOT NULL,
+	`lessonId` int,
+	`title` varchar(255) NOT NULL,
+	`description` text,
+	`dueDate` timestamp,
+	`status` enum('assigned','submitted','graded','returned') NOT NULL DEFAULT 'assigned',
+	`submissionFileUrl` text,
+	`submissionFileKey` text,
+	`submissionNotes` text,
+	`submittedAt` timestamp,
+	`grade` int,
+	`feedback` text,
+	`gradedAt` timestamp,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `assignments_id` PRIMARY KEY(`id`)
+);

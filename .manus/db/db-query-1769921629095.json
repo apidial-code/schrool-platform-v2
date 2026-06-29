@@ -1,0 +1,9 @@
+{
+  "query": "\nINSERT INTO lessons (title, description, videoId, duration, orderIndex, category, createdAt) VALUES\n('Introduction to Fractions', 'Learn the basics of fractions', 'demo-video-1', 600, 1, 'Fractions', NOW()),\n('Equivalent Fractions', 'Understanding equivalent fractions', 'demo-video-2', 720, 2, 'Fractions', NOW()),\n('Adding Fractions', 'How to add fractions with same denominators', 'demo-video-3', 800, 3, 'Fractions', NOW()),\n('Subtracting Fractions', 'How to subtract fractions with same denominators', 'demo-video-4', 750, 4, 'Fractions', NOW()),\n('Multiplying Fractions', 'How to multiply fractions', 'demo-video-5', 850, 5, 'Fractions', NOW());\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute \nINSERT INTO lessons (title, description, videoId, duration, orderIndex, category, createdAt) VALUES\n('Introduction to Fractions', 'Learn the basics of fractions', 'demo-video-1', 600, 1, 'Fractions', NOW()),\n('Equivalent Fractions', 'Understanding equivalent fractions', 'demo-video-2', 720, 2, 'Fractions', NOW()),\n('Adding Fractions', 'How to add fractions with same denominators', 'demo-video-3', 800, 3, 'Fractions', NOW()),\n('Subtracting Fractions', 'How to subtract fractions with same denominators', 'demo-video-4', 750, 4, 'Fractions', NOW()),\n('Multiplying Fractions', 'How to multiply fractions', 'demo-video-5', 850, 5, 'Fractions', NOW());\n",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1553
+}

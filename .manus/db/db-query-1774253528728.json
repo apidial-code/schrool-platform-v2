@@ -1,0 +1,64 @@
+{
+  "query": "SELECT l.id, l.title, COUNT(e.id) as exercise_count, GROUP_CONCAT(DISTINCT e.difficulty) as difficulties FROM lessons l LEFT JOIN exercises e ON l.id = e.lessonId WHERE l.title = 'Test Lesson' GROUP BY l.id ORDER BY l.id;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT l.id, l.title, COUNT(e.id) as exercise_count, GROUP_CONCAT(DISTINCT e.difficulty) as difficulties FROM lessons l LEFT JOIN exercises e ON l.id = e.lessonId WHERE l.title = 'Test Lesson' GROUP BY l.id ORDER BY l.id;",
+  "rows": [
+    {
+      "id": "210001",
+      "title": "Test Lesson",
+      "exercise_count": "0",
+      "difficulties": "NULL"
+    },
+    {
+      "id": "210002",
+      "title": "Test Lesson",
+      "exercise_count": "0",
+      "difficulties": "NULL"
+    },
+    {
+      "id": "210003",
+      "title": "Test Lesson",
+      "exercise_count": "0",
+      "difficulties": "NULL"
+    },
+    {
+      "id": "210004",
+      "title": "Test Lesson",
+      "exercise_count": "0",
+      "difficulties": "NULL"
+    },
+    {
+      "id": "210005",
+      "title": "Test Lesson",
+      "exercise_count": "0",
+      "difficulties": "NULL"
+    },
+    {
+      "id": "210006",
+      "title": "Test Lesson",
+      "exercise_count": "0",
+      "difficulties": "NULL"
+    },
+    {
+      "id": "210007",
+      "title": "Test Lesson",
+      "exercise_count": "0",
+      "difficulties": "NULL"
+    },
+    {
+      "id": "210008",
+      "title": "Test Lesson",
+      "exercise_count": "0",
+      "difficulties": "NULL"
+    },
+    {
+      "id": "210009",
+      "title": "Test Lesson",
+      "exercise_count": "0",
+      "difficulties": "NULL"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\texercise_count\tdifficulties\n210001\tTest Lesson\t0\tNULL\n210002\tTest Lesson\t0\tNULL\n210003\tTest Lesson\t0\tNULL\n210004\tTest Lesson\t0\tNULL\n210005\tTest Lesson\t0\tNULL\n210006\tTest Lesson\t0\tNULL\n210007\tTest Lesson\t0\tNULL\n210008\tTest Lesson\t0\tNULL\n210009\tTest Lesson\t0\tNULL\n",
+  "stderr": "",
+  "execution_time_ms": 1685
+}

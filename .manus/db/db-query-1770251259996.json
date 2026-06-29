@@ -1,0 +1,14 @@
+{
+  "query": "SELECT COUNT(DISTINCT lessonId) as lessons_with_exercises, COUNT(*) as total_exercises FROM exercises;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT COUNT(DISTINCT lessonId) as lessons_with_exercises, COUNT(*) as total_exercises FROM exercises;",
+  "rows": [
+    {
+      "lessons_with_exercises": "23",
+      "total_exercises": "670"
+    }
+  ],
+  "messages": [],
+  "stdout": "lessons_with_exercises\ttotal_exercises\n23\t670\n",
+  "stderr": "",
+  "execution_time_ms": 1586
+}

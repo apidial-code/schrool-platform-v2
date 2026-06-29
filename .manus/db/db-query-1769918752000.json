@@ -1,0 +1,9 @@
+{
+  "query": "\n-- Create teacher@schrool.com user if not exists\nINSERT INTO users (openId, name, email, loginMethod, role, roleSelected, createdAt, updatedAt, lastSignedIn)\nSELECT 'teacher-demo-id', 'Demo Teacher', 'teacher@schrool.com', 'demo', 'teacher', 1, NOW(), NOW(), NOW()\nWHERE NOT EXISTS (SELECT 1 FROM users WHERE email = 'teacher@schrool.com');\n\n-- Create teacher profile for demo teacher\nINSERT INTO teacherProfiles (userId, qualifications, experience, specializations, timezone, bio, status, isActive, createdAt)\nSELECT u.id, 'B.Sc Mathematics, M.Ed', '8 years teaching experience', 'Year 7,Year 8,Year 9', 'Australia/Sydney', 'Experienced mathematics educator', 'approved', 1, NOW()\nFROM users u\nWHERE u.email = 'teacher@schrool.com' AND NOT EXISTS (SELECT 1 FROM teacherProfiles WHERE userId = u.id);\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute \n-- Create teacher@schrool.com user if not exists\nINSERT INTO users (openId, name, email, loginMethod, role, roleSelected, createdAt, updatedAt, lastSignedIn)\nSELECT 'teacher-demo-id', 'Demo Teacher', 'teacher@schrool.com', 'demo', 'teacher', 1, NOW(), NOW(), NOW()\nWHERE NOT EXISTS (SELECT 1 FROM users WHERE email = 'teacher@schrool.com');\n\n-- Create teacher profile for demo teacher\nINSERT INTO teacherProfiles (userId, qualifications, experience, specializations, timezone, bio, status, isActive, createdAt)\nSELECT u.id, 'B.Sc Mathematics, M.Ed', '8 years teaching experience', 'Year 7,Year 8,Year 9', 'Australia/Sydney', 'Experienced mathematics educator', 'approved', 1, NOW()\nFROM users u\nWHERE u.email = 'teacher@schrool.com' AND NOT EXISTS (SELECT 1 FROM teacherProfiles WHERE userId = u.id);\n",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1840
+}

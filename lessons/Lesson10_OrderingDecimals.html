@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 10: Ordering Decimals</title>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; background: #f5f5f5; color: #333; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 8px; margin-bottom: 30px; }
+        .header h1 { font-size: 28px; margin-bottom: 10px; }
+        .header p { font-size: 14px; opacity: 0.9; }
+        .level-selector { display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .level-btn { padding: 12px 24px; border: 2px solid #ddd; background: white; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.3s; }
+        .level-btn.active { background: #667eea; color: white; border-color: #667eea; }
+        .level-btn.locked { opacity: 0.5; cursor: not-allowed; }
+        .progress-bar { width: 100%; height: 8px; background: #e0e0e0; border-radius: 4px; margin-bottom: 30px; overflow: hidden; }
+        .progress-fill { height: 100%; background: #667eea; transition: width 0.3s; }
+        .question-container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .question-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .question-number { font-size: 14px; color: #666; }
+        .difficulty-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .difficulty-badge.easy { background: #d4edda; color: #155724; }
+        .difficulty-badge.medium { background: #fff3cd; color: #856404; }
+        .difficulty-badge.challenging { background: #f8d7da; color: #721c24; }
+        .question-text { font-size: 18px; margin-bottom: 25px; line-height: 1.6; }
+        .options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 25px; }
+        .option { padding: 15px; border: 2px solid #e0e0e0; border-radius: 6px; cursor: pointer; transition: all 0.3s; background: white; }
+        .option:hover { border-color: #667eea; background: #f9f9ff; }
+        .option.selected { border-color: #667eea; background: #f0f4ff; }
+        .option.correct { border-color: #28a745; background: #d4edda; }
+        .option.incorrect { border-color: #dc3545; background: #f8d7da; }
+        .buttons { display: flex; gap: 12px; margin-top: 25px; }
+        .btn { padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.3s; }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-primary:hover { background: #5568d3; }
+        .btn-secondary { background: #28a745; color: white; }
+        .btn-secondary:hover { background: #218838; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; align-items: center; justify-content: center; }
+        .modal.active { display: flex; }
+        .modal-content { background: white; border-radius: 8px; width: 90%; max-width: 800px; max-height: 90vh; overflow-y: auto; position: relative; }
+        .modal-close { position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 24px; cursor: pointer; color: #666; z-index: 10; }
+        .video-container { width: 100%; padding-bottom: 56.25%; position: relative; background: #000; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        .results-screen { text-align: center; padding: 40px; }
+        .results-screen h2 { font-size: 24px; margin-bottom: 20px; }
+        .results-screen .score { font-size: 48px; font-weight: bold; color: #667eea; margin-bottom: 20px; }
+        .results-screen .message { font-size: 16px; margin-bottom: 30px; }
+        .results-screen .btn { margin: 0 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Ordering Decimals</h1>
+            <p>Master ordering decimals from smallest to largest through progressive exercises</p>
+        </div>
+
+        <div class="level-selector">
+            <button class="level-btn active" onclick="selectLevel('easy')">Easy (Q1-10)</button>
+            <button class="level-btn locked" onclick="selectLevel('medium')">🔒 Medium (Q11-20)</button>
+            <button class="level-btn locked" onclick="selectLevel('challenging')">🔒 Challenging (Q21-30)</button>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+
+        <div class="question-container" id="questionContainer">
+            <!-- Questions will be loaded here -->
+        </div>
+    </div>
+
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div id="videoPlayer"></div>
+        </div>
+    </div>
+
+    <script>
+        const LESSON_ID = 10;
+        const LESSON_TITLE = "Ordering Decimals";
+        
+        const videoIds = {
+            intro: "b3433d9b-5d2f-4d83-a571-5d5651a56159",
+            solutions: {
+                1: "65d5aebd-5e70-4ecd-82fc-b0012678e89c",
+                2: "2c567eb4-0494-4644-b557-0bb5124739bc",
+                3: "140b8fcf-8f1d-4cc2-86ba-58f07ac63faf",
+                4: "6150af2d-9c59-4527-ba39-5b42c75cd9a4",
+                5: "d7db40b7-b3fb-4599-aa97-67b1f3e1cd50",
+                6: "997c30e2-5602-4fcf-99da-259cf5ecbefc",
+                7: "092c2733-df12-4885-92dc-1f0609f95efa",
+                8: "cc546a1c-6212-4589-b4cf-a41c3da31d89",
+                9: "744447f9-dc7a-4c36-ac2c-f81556fdac58",
+                10: "156628f1-793e-4542-930a-0276643b58b2",
+                11: "0d8ed500-5307-4acb-9d19-a09710e3ad5e",
+                12: "7823b6c4-1584-4356-b5ed-8ab739d6a569",
+                13: "d5c720cc-2169-424c-89a4-504523871a9e",
+                14: "1925980e-62d3-42b6-8486-81cb069b61d7",
+                15: "2d98e69a-579b-454b-869b-4a322fcc2e46",
+                16: "e86b45e6-04e4-401f-8ffd-5e0996833194",
+                17: "24e2380f-b678-4936-9bc0-c5b8a20d36f6",
+                18: "67788a2f-535d-4fea-a955-744227c361eb",
+                19: "e05ff7ba-6505-4a58-ba9f-77b8ebd6385e",
+                20: "2e81692e-a0bb-4079-843a-733ef285d6eb",
+                21: "2ad1def7-32aa-48e1-b1cb-133d4a0e57fe",
+                22: "77e388bd-d173-4af2-ba26-e9aec4367f95",
+                23: "60958522-516d-435d-833a-925da2d10890",
+                24: "9fb71e9a-2893-4df1-95bc-6cf47dc16806",
+                25: "de2839d7-d0a8-4083-bd64-ab65754c0012",
+                26: "4785993a-31b4-4372-aeff-de7ece04eb79",
+                27: "0bf6df24-f799-41d7-95c3-040467d0a8c3",
+                28: "578e708f-5260-4d69-a51c-e76cc2f4899f",
+                29: "83e0bd82-12f9-46c0-b4dd-bab47bd0a3b0",
+                30: "77010e25-7e9e-489f-bd2e-f6e9c78313c0"
+            }
+        };
+
+        const questions = [
+            { id: 1, difficulty: "easy", text: "Order from smallest to largest: 0.2, 0.5, 0.1", correct: "0.1, 0.2, 0.5", options: ["0.1, 0.2, 0.5", "0.5, 0.2, 0.1", "0.2, 0.1, 0.5", "0.1, 0.5, 0.2", "0.5, 0.1, 0.2"] },
+            { id: 2, difficulty: "easy", text: "Order from smallest to largest: 0.3, 0.7, 0.5", correct: "0.3, 0.5, 0.7", options: ["0.3, 0.5, 0.7", "0.7, 0.5, 0.3", "0.5, 0.3, 0.7", "0.3, 0.7, 0.5", "0.7, 0.3, 0.5"] },
+            { id: 3, difficulty: "easy", text: "Order from smallest to largest: 0.4, 0.2, 0.6", correct: "0.2, 0.4, 0.6", options: ["0.2, 0.4, 0.6", "0.6, 0.4, 0.2", "0.4, 0.2, 0.6", "0.2, 0.6, 0.4", "0.6, 0.2, 0.4"] },
+            { id: 4, difficulty: "easy", text: "Order from smallest to largest: 0.8, 0.3, 0.5", correct: "0.3, 0.5, 0.8", options: ["0.3, 0.5, 0.8", "0.8, 0.5, 0.3", "0.5, 0.3, 0.8", "0.3, 0.8, 0.5", "0.8, 0.3, 0.5"] },
+            { id: 5, difficulty: "easy", text: "Order from smallest to largest: 0.1, 0.9, 0.5", correct: "0.1, 0.5, 0.9", options: ["0.1, 0.5, 0.9", "0.9, 0.5, 0.1", "0.5, 0.1, 0.9", "0.1, 0.9, 0.5", "0.9, 0.1, 0.5"] },
+            { id: 6, difficulty: "easy", text: "Order from smallest to largest: 0.6, 0.4, 0.2", correct: "0.2, 0.4, 0.6", options: ["0.2, 0.4, 0.6", "0.6, 0.4, 0.2", "0.4, 0.2, 0.6", "0.2, 0.6, 0.4", "0.6, 0.2, 0.4"] },
+            { id: 7, difficulty: "easy", text: "Order from smallest to largest: 0.7, 0.1, 0.4", correct: "0.1, 0.4, 0.7", options: ["0.1, 0.4, 0.7", "0.7, 0.4, 0.1", "0.4, 0.1, 0.7", "0.1, 0.7, 0.4", "0.7, 0.1, 0.4"] },
+            { id: 8, difficulty: "easy", text: "Order from smallest to largest: 0.9, 0.2, 0.6", correct: "0.2, 0.6, 0.9", options: ["0.2, 0.6, 0.9", "0.9, 0.6, 0.2", "0.6, 0.2, 0.9", "0.2, 0.9, 0.6", "0.9, 0.2, 0.6"] },
+            { id: 9, difficulty: "easy", text: "Order from smallest to largest: 0.5, 0.3, 0.8", correct: "0.3, 0.5, 0.8", options: ["0.3, 0.5, 0.8", "0.8, 0.5, 0.3", "0.5, 0.3, 0.8", "0.3, 0.8, 0.5", "0.8, 0.3, 0.5"] },
+            { id: 10, difficulty: "easy", text: "Order from smallest to largest: 0.4, 0.7, 0.1", correct: "0.1, 0.4, 0.7", options: ["0.1, 0.4, 0.7", "0.7, 0.4, 0.1", "0.4, 0.1, 0.7", "0.1, 0.7, 0.4", "0.7, 0.1, 0.4"] },
+            { id: 11, difficulty: "medium", text: "Order from smallest to largest: 1.5, 1.2, 1.8", correct: "1.2, 1.5, 1.8", options: ["1.2, 1.5, 1.8", "1.8, 1.5, 1.2", "1.5, 1.2, 1.8", "1.2, 1.8, 1.5", "1.8, 1.2, 1.5"] },
+            { id: 12, difficulty: "medium", text: "Order from smallest to largest: 2.3, 2.7, 2.1", correct: "2.1, 2.3, 2.7", options: ["2.1, 2.3, 2.7", "2.7, 2.3, 2.1", "2.3, 2.1, 2.7", "2.1, 2.7, 2.3", "2.7, 2.1, 2.3"] },
+            { id: 13, difficulty: "medium", text: "Order from smallest to largest: 3.4, 3.9, 3.2", correct: "3.2, 3.4, 3.9", options: ["3.2, 3.4, 3.9", "3.9, 3.4, 3.2", "3.4, 3.2, 3.9", "3.2, 3.9, 3.4", "3.9, 3.2, 3.4"] },
+            { id: 14, difficulty: "medium", text: "Order from smallest to largest: 4.5, 4.8, 4.3", correct: "4.3, 4.5, 4.8", options: ["4.3, 4.5, 4.8", "4.8, 4.5, 4.3", "4.5, 4.3, 4.8", "4.3, 4.8, 4.5", "4.8, 4.3, 4.5"] },
+            { id: 15, difficulty: "medium", text: "Order from smallest to largest: 5.6, 5.2, 5.9", correct: "5.2, 5.6, 5.9", options: ["5.2, 5.6, 5.9", "5.9, 5.6, 5.2", "5.6, 5.2, 5.9", "5.2, 5.9, 5.6", "5.9, 5.2, 5.6"] },
+            { id: 16, difficulty: "medium", text: "Order from smallest to largest: 6.7, 6.1, 6.4", correct: "6.1, 6.4, 6.7", options: ["6.1, 6.4, 6.7", "6.7, 6.4, 6.1", "6.4, 6.1, 6.7", "6.1, 6.7, 6.4", "6.7, 6.1, 6.4"] },
+            { id: 17, difficulty: "medium", text: "Order from smallest to largest: 7.8, 7.3, 7.6", correct: "7.3, 7.6, 7.8", options: ["7.3, 7.6, 7.8", "7.8, 7.6, 7.3", "7.6, 7.3, 7.8", "7.3, 7.8, 7.6", "7.8, 7.3, 7.6"] },
+            { id: 18, difficulty: "medium", text: "Order from smallest to largest: 8.9, 8.5, 8.2", correct: "8.2, 8.5, 8.9", options: ["8.2, 8.5, 8.9", "8.9, 8.5, 8.2", "8.5, 8.2, 8.9", "8.2, 8.9, 8.5", "8.9, 8.2, 8.5"] },
+            { id: 19, difficulty: "medium", text: "Order from smallest to largest: 9.5, 9.7, 9.1", correct: "9.1, 9.5, 9.7", options: ["9.1, 9.5, 9.7", "9.7, 9.5, 9.1", "9.5, 9.1, 9.7", "9.1, 9.7, 9.5", "9.7, 9.1, 9.5"] },
+            { id: 20, difficulty: "medium", text: "Order from smallest to largest: 10.0, 9.8, 10.2", correct: "9.8, 10.0, 10.2", options: ["9.8, 10.0, 10.2", "10.2, 10.0, 9.8", "10.0, 9.8, 10.2", "9.8, 10.2, 10.0", "10.2, 9.8, 10.0"] },
+            { id: 21, difficulty: "challenging", text: "Order from smallest to largest: 5.25, 5.52, 5.05", correct: "5.05, 5.25, 5.52", options: ["5.05, 5.25, 5.52", "5.52, 5.25, 5.05", "5.25, 5.05, 5.52", "5.05, 5.52, 5.25", "5.52, 5.05, 5.25"] },
+            { id: 22, difficulty: "challenging", text: "Order from smallest to largest: 6.75, 6.57, 6.07", correct: "6.07, 6.57, 6.75", options: ["6.07, 6.57, 6.75", "6.75, 6.57, 6.07", "6.57, 6.07, 6.75", "6.07, 6.75, 6.57", "6.75, 6.07, 6.57"] },
+            { id: 23, difficulty: "challenging", text: "Order from smallest to largest: 7.50, 7.05, 7.55", correct: "7.05, 7.50, 7.55", options: ["7.05, 7.50, 7.55", "7.55, 7.50, 7.05", "7.50, 7.05, 7.55", "7.05, 7.55, 7.50", "7.55, 7.05, 7.50"] },
+            { id: 24, difficulty: "challenging", text: "Order from smallest to largest: 8.75, 8.57, 8.75", correct: "8.57, 8.75, 8.75", options: ["8.57, 8.75, 8.75", "8.75, 8.75, 8.57", "8.75, 8.57, 8.75", "8.57, 8.75, 8.75", "8.75, 8.57, 8.75"] },
+            { id: 25, difficulty: "challenging", text: "Order from smallest to largest: 9.99, 9.09, 9.90", correct: "9.09, 9.90, 9.99", options: ["9.09, 9.90, 9.99", "9.99, 9.90, 9.09", "9.90, 9.09, 9.99", "9.09, 9.99, 9.90", "9.99, 9.09, 9.90"] },
+            { id: 26, difficulty: "challenging", text: "Order from smallest to largest: 10.50, 10.05, 10.55", correct: "10.05, 10.50, 10.55", options: ["10.05, 10.50, 10.55", "10.55, 10.50, 10.05", "10.50, 10.05, 10.55", "10.05, 10.55, 10.50", "10.55, 10.05, 10.50"] },
+            { id: 27, difficulty: "challenging", text: "Order from smallest to largest: 12.75, 12.57, 12.07", correct: "12.07, 12.57, 12.75", options: ["12.07, 12.57, 12.75", "12.75, 12.57, 12.07", "12.57, 12.07, 12.75", "12.07, 12.75, 12.57", "12.75, 12.07, 12.57"] },
+            { id: 28, difficulty: "challenging", text: "Order from smallest to largest: 15.50, 15.05, 15.55", correct: "15.05, 15.50, 15.55", options: ["15.05, 15.50, 15.55", "15.55, 15.50, 15.05", "15.50, 15.05, 15.55", "15.05, 15.55, 15.50", "15.55, 15.05, 15.50"] },
+            { id: 29, difficulty: "challenging", text: "Order from smallest to largest: 20.75, 20.57, 20.07", correct: "20.07, 20.57, 20.75", options: ["20.07, 20.57, 20.75", "20.75, 20.57, 20.07", "20.57, 20.07, 20.75", "20.07, 20.75, 20.57", "20.75, 20.07, 20.57"] },
+            { id: 30, difficulty: "challenging", text: "Order from smallest to largest: 25.99, 25.09, 25.90", correct: "25.09, 25.90, 25.99", options: ["25.09, 25.90, 25.99", "25.99, 25.90, 25.09", "25.90, 25.09, 25.99", "25.09, 25.99, 25.90", "25.99, 25.09, 25.90"] }
+        ];
+
+        let currentLevel = "easy";
+        let currentQuestionIndex = 0;
+        let levelScores = { easy: 0, medium: 0, challenging: 0 };
+        let levelAnswered = { easy: 0, medium: 0, challenging: 0 };
+        let selectedAnswer = null;
+
+        function getQuestionsForLevel(level) {
+            return questions.filter(q => q.difficulty === level);
+        }
+
+        function selectLevel(level) {
+            if (level === "medium" && levelScores.easy < 8) return;
+            if (level === "challenging" && levelScores.medium < 8) return;
+            currentLevel = level;
+            currentQuestionIndex = 0;
+            selectedAnswer = null;
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const levelQuestions = getQuestionsForLevel(currentLevel);
+            if (currentQuestionIndex >= levelQuestions.length) {
+                showResults();
+                return;
+            }
+
+            const question = levelQuestions[currentQuestionIndex];
+            const progress = ((currentQuestionIndex + 1) / levelQuestions.length) * 100;
+            document.getElementById("progressFill").style.width = progress + "%";
+
+            let html = `
+                <div class="question-header">
+                    <span class="question-number">Question ${currentQuestionIndex + 1} of ${levelQuestions.length}</span>
+                    <span class="difficulty-badge ${currentLevel}">${currentLevel.charAt(0).toUpperCase() + currentLevel.slice(1)}</span>
+                </div>
+                <div class="question-text">${question.text}</div>
+                <div class="options">
+            `;
+
+            question.options.forEach((option, index) => {
+                const isSelected = selectedAnswer === option;
+                const isCorrect = option === question.correct;
+                let className = "option";
+                if (isSelected && selectedAnswer !== null) {
+                    className += isCorrect ? " correct" : " incorrect";
+                } else if (isSelected) {
+                    className += " selected";
+                }
+                html += `<div class="${className}" onclick="selectOption('${option}')">${option}</div>`;
+            });
+
+            html += `</div><div class="buttons">`;
+
+            if (selectedAnswer === null) {
+                html += `<button class="btn btn-primary" onclick="submitAnswer()">Submit Answer</button>`;
+            } else {
+                const isCorrect = selectedAnswer === question.correct;
+                html += `<button class="btn btn-secondary" onclick="watchSolution(${question.id})">▶ Watch Solution</button>`;
+                html += `<button class="btn btn-primary" onclick="nextQuestion()">Next Question →</button>`;
+            }
+
+            html += `</div>`;
+            document.getElementById("questionContainer").innerHTML = html;
+        }
+
+        function selectOption(option) {
+            if (selectedAnswer === null) {
+                selectedAnswer = option;
+                renderQuestion();
+            }
+        }
+
+        function submitAnswer() {
+            const levelQuestions = getQuestionsForLevel(currentLevel);
+            const question = levelQuestions[currentQuestionIndex];
+            
+            if (selectedAnswer === question.correct) {
+                levelScores[currentLevel]++;
+            }
+            levelAnswered[currentLevel]++;
+            renderQuestion();
+        }
+
+        function watchSolution(questionId) {
+            const videoId = videoIds.solutions[questionId];
+            if (videoId) {
+                document.getElementById("videoPlayer").innerHTML = `
+                    <div class="video-container">
+                        <iframe src="https://iframe.mediadelivery.net/embed/360729/${videoId}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                    </div>
+                `;
+                document.getElementById("videoModal").classList.add("active");
+            }
+        }
+
+        function closeModal() {
+            document.getElementById("videoModal").classList.remove("active");
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            selectedAnswer = null;
+            renderQuestion();
+        }
+
+        function showResults() {
+            const score = levelScores[currentLevel];
+            const total = getQuestionsForLevel(currentLevel).length;
+            const percentage = Math.round((score / total) * 100);
+            let message = "";
+
+            if (score >= 8) {
+                message = "🎉 Excellent! You've mastered this level!";
+            } else if (score >= 6) {
+                message = "👍 Good effort! Review and try again.";
+            } else {
+                message = "📚 Keep practicing! You'll improve.";
+            }
+
+            document.getElementById("questionContainer").innerHTML = `
+                <div class="results-screen">
+                    <h2>Level Complete!</h2>
+                    <div class="score">${score}/${total}</div>
+                    <div class="message">${message}</div>
+                    <div class="buttons">
+                        <button class="btn btn-primary" onclick="retryLevel()">Retry Level</button>
+                        ${score >= 8 ? `<button class="btn btn-secondary" onclick="nextLevel()">Next Level →</button>` : ""}
+                    </div>
+                </div>
+            `;
+        }
+
+        function retryLevel() {
+            currentQuestionIndex = 0;
+            selectedAnswer = null;
+            levelScores[currentLevel] = 0;
+            levelAnswered[currentLevel] = 0;
+            renderQuestion();
+        }
+
+        function nextLevel() {
+            if (currentLevel === "easy") {
+                selectLevel("medium");
+            } else if (currentLevel === "medium") {
+                selectLevel("challenging");
+            }
+        }
+
+        // Initialize
+        renderQuestion();
+    </script>
+</body>
+</html>

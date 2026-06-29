@@ -1,0 +1,102 @@
+{
+  "query": "SELECT lessonId, COUNT(*) as total_exercises FROM exercises GROUP BY lessonId ORDER BY lessonId;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3WDHskPL2zMjgDg.root --database athKxnRzr23ZuANMqu7Ap8 --execute SELECT lessonId, COUNT(*) as total_exercises FROM exercises GROUP BY lessonId ORDER BY lessonId;",
+  "rows": [
+    {
+      "lessonId": "1",
+      "total_exercises": "23"
+    },
+    {
+      "lessonId": "2",
+      "total_exercises": "30"
+    },
+    {
+      "lessonId": "3",
+      "total_exercises": "30"
+    },
+    {
+      "lessonId": "4",
+      "total_exercises": "30"
+    },
+    {
+      "lessonId": "5",
+      "total_exercises": "30"
+    },
+    {
+      "lessonId": "6",
+      "total_exercises": "30"
+    },
+    {
+      "lessonId": "7",
+      "total_exercises": "30"
+    },
+    {
+      "lessonId": "8",
+      "total_exercises": "30"
+    },
+    {
+      "lessonId": "9",
+      "total_exercises": "30"
+    },
+    {
+      "lessonId": "10",
+      "total_exercises": "30"
+    },
+    {
+      "lessonId": "11",
+      "total_exercises": "30"
+    },
+    {
+      "lessonId": "12",
+      "total_exercises": "30"
+    },
+    {
+      "lessonId": "13",
+      "total_exercises": "30"
+    },
+    {
+      "lessonId": "14",
+      "total_exercises": "30"
+    },
+    {
+      "lessonId": "15",
+      "total_exercises": "30"
+    },
+    {
+      "lessonId": "16",
+      "total_exercises": "30"
+    },
+    {
+      "lessonId": "17",
+      "total_exercises": "30"
+    },
+    {
+      "lessonId": "18",
+      "total_exercises": "30"
+    },
+    {
+      "lessonId": "19",
+      "total_exercises": "30"
+    },
+    {
+      "lessonId": "20",
+      "total_exercises": "30"
+    },
+    {
+      "lessonId": "21",
+      "total_exercises": "29"
+    },
+    {
+      "lessonId": "22",
+      "total_exercises": "30"
+    },
+    {
+      "lessonId": "23",
+      "total_exercises": "30"
+    }
+  ],
+  "messages": [],
+  "stdout": "lessonId\ttotal_exercises\n1\t23\n2\t30\n3\t30\n4\t30\n5\t30\n6\t30\n7\t30\n8\t30\n9\t30\n10\t30\n11\t30\n12\t30\n13\t30\n14\t30\n15\t30\n16\t30\n17\t30\n18\t30\n19\t30\n20\t30\n21\t29\n22\t30\n23\t30\n",
+  "stderr": "",
+  "execution_time_ms": 1631
+}
