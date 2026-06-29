@@ -100,7 +100,7 @@ export default function DemoLanding() {
                         }`}
                         size="lg"
                       >
-                        Open {role.name}
+                        {role.name}
                       </Button>
                     </a>
                   </CardContent>
