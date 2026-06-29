@@ -50,14 +50,14 @@ export default function DemoLanding() {
   ];
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 p-8">
-      <div className="w-full max-w-7xl">
-        <div className="text-center mb-12">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-16 px-8">
+      <div className="w-full max-w-7xl mx-auto">
+        <div className="text-center mb-16">
           <h1 className="text-7xl font-bold text-gray-900 mb-4">SCHROOL Learning Platform</h1>
-          <p className="text-3xl text-gray-700 mb-4">Year 5-9 Mathematics Excellence</p>
+          <p className="text-3xl text-gray-700">Year 5-9 Mathematics Excellence</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {roles.map((role) => {
             const Icon = role.icon;
             const isHovered = hoveredCard === role.value;
